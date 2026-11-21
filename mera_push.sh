@@ -188,19 +188,29 @@ APK_DIR="build/app/outputs/flutter-apk"
 echo ""
 echo "📦 Renaming APK files..."
 
-# Prefer arm64 build
-TARGET_APK=$(find "$APK_DIR" -name "*arm64-v8a*.apk" | head -n 1)
+ARM64_APK=$(find "$APK_DIR" -name "*arm64-v8a*.apk" | head -n 1)
+ARM32_APK=$(find "$APK_DIR" -name "*armeabi-v7a*.apk" | head -n 1)
 
-# fallback if arm64 not found
-if [ -z "$TARGET_APK" ]; then
-  TARGET_APK=$(find "$APK_DIR" -name "*.apk" | head -n 1)
+if [ -n "$ARM64_APK" ]; then
+  cp "$ARM64_APK" "$APK_DIR/${APP_NAME}-v${apk_version}-arm64.apk"
+  echo "✅ 64-bit APK (New phones) : ${APP_NAME}-v${apk_version}-arm64.apk"
 fi
 
-NEW_NAME="${APP_NAME}-v${apk_version}.apk"
+if [ -n "$ARM32_APK" ]; then
+  cp "$ARM32_APK" "$APK_DIR/${APP_NAME}-v${apk_version}-arm32.apk"
+  echo "✅ 32-bit APK (Budget Redmi): ${APP_NAME}-v${apk_version}-arm32.apk"
+fi
 
-cp "$TARGET_APK" "$APK_DIR/$NEW_NAME"
+# Build Universal APK that runs on ALL devices (both 32-bit & 64-bit)
+echo ""
+echo "⚙️ Building Universal APK (works on all devices)..."
+flutter build apk --release
 
-echo "✅ $NEW_NAME"
+if [ -f "$APK_DIR/app-release.apk" ]; then
+  cp "$APK_DIR/app-release.apk" "$APK_DIR/${APP_NAME}-v${apk_version}.apk"
+  cp "$APK_DIR/app-release.apk" "$APK_DIR/${APP_NAME}-v${apk_version}-universal.apk"
+  echo "✅ Universal APK (All phones): ${APP_NAME}-v${apk_version}.apk"
+fi
 # =====================================
 # GIT PUSH
 # =====================================
