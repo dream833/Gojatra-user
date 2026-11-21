@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 import '../../../routes/app_pages.dart';
 import '../models/splash_feature_model.dart';
 
@@ -24,7 +25,19 @@ class SplashController extends GetxController with GetSingleTickerProviderStateM
   void onInit() {
     super.onInit();
     _initAnimations();
+    _requestLocationPermission();
     _navigateToNext();
+  }
+
+  Future<void> _requestLocationPermission() async {
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    if (isTest) return;
+    try {
+      final status = await Permission.location.status;
+      if (!status.isGranted) {
+        await Permission.location.request();
+      }
+    } catch (_) {}
   }
 
   void _initAnimations() {

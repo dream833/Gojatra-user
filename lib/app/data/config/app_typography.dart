@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'appcolor.dart';
 
 class AppTypography {
-  // Primary Font Family: Manrope (Unified throughout the entire app)
   static TextStyle get font => GoogleFonts.manrope();
 
-  // Design System Typography Specifications
-  // Logo wordmark: Manrope 700 / 20 sp / Line height 24 sp
   static TextStyle logoWordmark({Color color = AppColors.textPrimary}) =>
       GoogleFonts.manrope(
         fontSize: 20.sp,
@@ -18,7 +16,6 @@ class AppTypography {
         letterSpacing: 0.5,
       );
 
-  // Main headline: 700 / 36 sp / Line height 44 sp
   static TextStyle mainHeadline({Color color = AppColors.textPrimary}) =>
       GoogleFonts.manrope(
         fontSize: 36.sp,
@@ -28,7 +25,6 @@ class AppTypography {
         letterSpacing: -0.5,
       );
 
-  // Supporting copy: 500 / 17 sp / Line height 25 sp
   static TextStyle supportingCopy({Color color = AppColors.textSecondary}) =>
       GoogleFonts.manrope(
         fontSize: 17.sp,
@@ -135,34 +131,42 @@ class AppTypography {
       );
 
   // Backward-compatible alias for rideType
-  static TextStyle rideType({Color color = AppColors.textPrimary, double? fontSize}) =>
-      GoogleFonts.manrope(
-        fontSize: fontSize ?? 17.sp,
-        fontWeight: FontWeight.w700,
-        color: color,
-        letterSpacing: -0.2,
-      );
+  static TextStyle rideType({
+    Color color = AppColors.textPrimary,
+    double? fontSize,
+  }) => GoogleFonts.manrope(
+    fontSize: fontSize ?? 17.sp,
+    fontWeight: FontWeight.w700,
+    color: color,
+    letterSpacing: -0.2,
+  );
 
   // 4. Fare (Weight 800, 28 px)
-  static TextStyle fare({Color color = AppColors.textPrimary, double? fontSize}) =>
-      GoogleFonts.manrope(
-        fontSize: fontSize ?? 28.sp,
-        fontWeight: FontWeight.w800,
-        color: color,
-        letterSpacing: -0.6,
-      );
+  static TextStyle fare({
+    Color color = AppColors.textPrimary,
+    double? fontSize,
+  }) => GoogleFonts.manrope(
+    fontSize: fontSize ?? 28.sp,
+    fontWeight: FontWeight.w800,
+    color: color,
+    letterSpacing: -0.6,
+  );
 
   // Backward-compatible alias for price
-  static TextStyle price({Color color = AppColors.textPrimary, double? fontSize}) =>
-      fare(color: color, fontSize: fontSize);
+  static TextStyle price({
+    Color color = AppColors.textPrimary,
+    double? fontSize,
+  }) => fare(color: color, fontSize: fontSize);
 
-  static TextStyle priceDiscount({Color color = AppColors.textMuted, double? fontSize}) =>
-      GoogleFonts.manrope(
-        fontSize: fontSize ?? 12.sp,
-        fontWeight: FontWeight.w500,
-        color: color,
-        decoration: TextDecoration.lineThrough,
-      );
+  static TextStyle priceDiscount({
+    Color color = AppColors.textMuted,
+    double? fontSize,
+  }) => GoogleFonts.manrope(
+    fontSize: fontSize ?? 12.sp,
+    fontWeight: FontWeight.w500,
+    color: color,
+    decoration: TextDecoration.lineThrough,
+  );
 
   // 5. Main button (Weight 700, 18 px)
   static TextStyle mainButton({Color color = Colors.white, double? fontSize}) =>
@@ -174,26 +178,32 @@ class AppTypography {
       );
 
   // Backward-compatible alias for primaryAction
-  static TextStyle primaryAction({Color color = Colors.white, double? fontSize}) =>
-      mainButton(color: color, fontSize: fontSize);
+  static TextStyle primaryAction({
+    Color color = Colors.white,
+    double? fontSize,
+  }) => mainButton(color: color, fontSize: fontSize);
 
   // 6. Card details / ETA (Weight 500, 15–16 px)
-  static TextStyle cardDetails({Color color = AppColors.textSecondary, double? fontSize}) =>
-      GoogleFonts.manrope(
-        fontSize: fontSize ?? 13.sp,
-        fontWeight: FontWeight.w500,
-        color: color,
-        letterSpacing: -0.1,
-      );
+  static TextStyle cardDetails({
+    Color color = AppColors.textSecondary,
+    double? fontSize,
+  }) => GoogleFonts.manrope(
+    fontSize: fontSize ?? 13.sp,
+    fontWeight: FontWeight.w500,
+    color: color,
+    letterSpacing: -0.1,
+  );
 
   // 7. Labels such as "Recommended" (Weight 700, 12–13 px)
-  static TextStyle recommendedBadge({Color color = AppColors.primary, double? fontSize}) =>
-      GoogleFonts.manrope(
-        fontSize: fontSize ?? 11.sp,
-        fontWeight: FontWeight.w700,
-        color: color,
-        letterSpacing: 0.2,
-      );
+  static TextStyle recommendedBadge({
+    Color color = AppColors.primary,
+    double? fontSize,
+  }) => GoogleFonts.manrope(
+    fontSize: fontSize ?? 11.sp,
+    fontWeight: FontWeight.w700,
+    color: color,
+    letterSpacing: 0.2,
+  );
 
   // Backward-compatible alias for badge
   static TextStyle badge({Color color = Colors.white, double? fontSize}) =>

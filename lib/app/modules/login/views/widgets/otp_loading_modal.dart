@@ -1,21 +1,12 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+
 import '../../../../data/config/appcolor.dart';
 import '../../controllers/login_controller.dart';
 
-/// System-style OTP Loading Modal adhering to exact design system specifications:
-/// Implemented strictly as `GetView<LoginController>` (zero StatefulWidget).
-/// - Dark overlay at 55–60% opacity
-/// - Modal width: screen width minus 48 px
-/// - Modal padding: 32 px
-/// - Modal radius: 24 px
-/// - Soft shadow only; no border
-/// - Spinner: 46 px circular partial ring in green
-/// - Spinner to title: 24 px
-/// - Title to description: 12 px
-/// - 1.2s smooth rotation with soft modal fade-in
 class OtpLoadingModal extends GetView<LoginController> {
   const OtpLoadingModal({super.key});
 
@@ -27,9 +18,7 @@ class OtpLoadingModal extends GetView<LoginController> {
       children: [
         // 1. Dark overlay at about 55–60% opacity
         Positioned.fill(
-          child: Container(
-            color: Colors.black.withOpacity(0.58),
-          ),
+          child: Container(color: Colors.black.withOpacity(0.58)),
         ),
 
         // 2. Centered System-style Modal
@@ -72,9 +61,7 @@ class OtpLoadingModal extends GetView<LoginController> {
                     child: SizedBox(
                       width: 46.w,
                       height: 46.w,
-                      child: CustomPaint(
-                        painter: _PartialRingPainter(),
-                      ),
+                      child: CustomPaint(painter: _PartialRingPainter()),
                     ),
                   ),
 

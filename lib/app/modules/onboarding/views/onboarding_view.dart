@@ -56,8 +56,8 @@ class OnboardingView extends GetView<OnboardingController> {
           Row(
             children: [
               SizedBox(
-                width: 30.w,
-                height: 30.w,
+                width: 48.w,
+                height: 24.h,
                 child: Image.asset(
                   AppImages.logoMark,
                   fit: BoxFit.contain,

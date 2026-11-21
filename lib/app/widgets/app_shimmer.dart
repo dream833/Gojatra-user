@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-/// GetX controller managing the continuous shimmer sheen animation
 class ShimmerAnimationController extends GetxController
     with GetSingleTickerProviderStateMixin {
   late final AnimationController controller;
@@ -36,8 +35,6 @@ class ShimmerAnimationController extends GetxController
   }
 }
 
-/// Premium shimmer effect widget for skeleton loaders.
-/// Implemented as `GetView<ShimmerAnimationController>` (zero StatefulWidget).
 class AppShimmer extends GetView<ShimmerAnimationController> {
   final Widget child;
   final Color? baseColor;
@@ -53,8 +50,8 @@ class AppShimmer extends GetView<ShimmerAnimationController> {
   @override
   ShimmerAnimationController get controller =>
       Get.isRegistered<ShimmerAnimationController>()
-          ? Get.find<ShimmerAnimationController>()
-          : Get.put(ShimmerAnimationController());
+      ? Get.find<ShimmerAnimationController>()
+      : Get.put(ShimmerAnimationController());
 
   @override
   Widget build(BuildContext context) {
@@ -71,11 +68,7 @@ class AppShimmer extends GetView<ShimmerAnimationController> {
             return LinearGradient(
               begin: const Alignment(-1.2, -0.3),
               end: const Alignment(1.2, 0.3),
-              colors: [
-                base,
-                highlight,
-                base,
-              ],
+              colors: [base, highlight, base],
               stops: const [0.2, 0.5, 0.8],
               transform: _SlidingGradientTransform(
                 slidePercent: controller.controller.value,

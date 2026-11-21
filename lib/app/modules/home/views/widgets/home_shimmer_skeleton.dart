@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import '../../../../widgets/app_shimmer.dart';
 import '../../controllers/home_controller.dart';
 
-/// Full-screen skeleton shimmer matching the exact layout of HomeView
+/// Full-screen skeleton shimmer matching the exact layout of the new HomeView
 class HomeShimmerSkeleton extends GetView<HomeController> {
   const HomeShimmerSkeleton({super.key});
 
@@ -13,358 +13,248 @@ class HomeShimmerSkeleton extends GetView<HomeController> {
     return AppShimmer(
       child: SingleChildScrollView(
         physics: const NeverScrollableScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 10.h),
+            SizedBox(height: 12.h),
 
-            // 1. PICKUP Section Skeleton
-            _buildPickupSkeleton(),
-
-            SizedBox(height: 14.h),
-
-            // 2. Hero Destination Card Skeleton
-            _buildHeroCardSkeleton(),
-
-            SizedBox(height: 22.h),
-
-            // 3. Saved Places Skeleton
-            _buildSavedPlacesSkeleton(),
-
-            SizedBox(height: 22.h),
-
-            // 4. Recent Searches Skeleton
-            _buildRecentSearchesSkeleton(),
+            // 1. Greeting & Current Pickup Skeleton
+            _buildGreetingAndPickupSkeleton(),
 
             SizedBox(height: 18.h),
+
+            // 2 & 3. Map Preview & Floating Search Card Skeleton
+            _buildMapAndSearchCardSkeleton(),
+
+            SizedBox(height: 28.h),
+
+            // 4. "Choose a way to go" Horizontal Rail Skeleton
+            _buildChooseWayToGoSkeleton(),
+
+            SizedBox(height: 24.h),
 
             // 5. Trust Banner Skeleton
             _buildTrustBannerSkeleton(),
 
-            SizedBox(height: 22.h),
+            SizedBox(height: 28.h),
 
             // 6. Offers Section Skeleton
             _buildOffersSkeleton(),
 
-            SizedBox(height: 32.h),
+            SizedBox(height: 36.h),
           ],
         ),
       ),
     );
   }
 
-  // PICKUP Skeleton
-  Widget _buildPickupSkeleton() {
+  // 1. Greeting & Pickup Skeleton
+  Widget _buildGreetingAndPickupSkeleton() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ShimmerBox(
-          width: 54.w,
-          height: 11.h,
-          borderRadius: 4.r,
-          margin: EdgeInsets.only(left: 4.w, bottom: 6.h),
+          width: 220.w,
+          height: 26.h,
+          borderRadius: 6.r,
         ),
-        Container(
-          width: double.infinity,
-          height: 52.h,
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16.r),
-          ),
-          child: Row(
-            children: [
-              ShimmerBox(
-                width: 10.w,
-                height: 10.w,
-                shape: BoxShape.circle,
-              ),
-              SizedBox(width: 12.w),
-              ShimmerBox(
-                width: 150.w,
-                height: 16.h,
-                borderRadius: 4.r,
-              ),
-              const Spacer(),
-              ShimmerBox(
-                width: 18.w,
-                height: 18.w,
-                borderRadius: 4.r,
-              ),
-            ],
-          ),
+        SizedBox(height: 10.h),
+        Row(
+          children: [
+            ShimmerBox(
+              width: 9.w,
+              height: 9.w,
+              shape: BoxShape.circle,
+            ),
+            SizedBox(width: 8.w),
+            ShimmerBox(
+              width: 140.w,
+              height: 14.h,
+              borderRadius: 4.r,
+            ),
+            SizedBox(width: 6.w),
+            ShimmerBox(
+              width: 12.w,
+              height: 12.h,
+              borderRadius: 3.r,
+            ),
+          ],
         ),
       ],
     );
   }
 
-  // Hero Card Skeleton
-  Widget _buildHeroCardSkeleton() {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(20.r),
-      decoration: BoxDecoration(
-        color: const Color(0xFF064324).withOpacity(0.85),
-        borderRadius: BorderRadius.circular(20.r),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ShimmerBox(
-            width: 220.w,
-            height: 24.h,
-            borderRadius: 6.r,
-            color: Colors.white.withOpacity(0.4),
-          ),
-          SizedBox(height: 16.h),
-          Container(
-            width: double.infinity,
-            height: 50.h,
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+  // 2 & 3. Map & Floating Search Card Skeleton
+  Widget _buildMapAndSearchCardSkeleton() {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        // Map Preview Box
+        ShimmerBox(
+          width: double.infinity,
+          height: 250.h,
+          borderRadius: 24.r,
+        ),
+
+        // Floating Search Card Placeholder
+        Positioned(
+          left: 12.w,
+          right: 12.w,
+          bottom: -22.h,
+          child: Container(
+            height: 72.h,
+            padding: EdgeInsets.symmetric(horizontal: 18.w),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(20.r),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.04),
+                  blurRadius: 16.r,
+                  offset: const Offset(0, 6),
+                ),
+              ],
             ),
             child: Row(
               children: [
                 ShimmerBox(
-                  width: 20.w,
-                  height: 20.w,
-                  shape: BoxShape.circle,
+                  width: 24.w,
+                  height: 24.w,
+                  borderRadius: 6.r,
                 ),
-                SizedBox(width: 12.w),
-                ShimmerBox(
-                  width: 140.w,
-                  height: 16.h,
-                  borderRadius: 4.r,
+                SizedBox(width: 14.w),
+                Container(
+                  width: 1.w,
+                  height: 36.h,
+                  color: const Color(0xFFEBE6DC),
+                ),
+                SizedBox(width: 16.w),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ShimmerBox(
+                      width: 150.w,
+                      height: 16.h,
+                      borderRadius: 4.r,
+                    ),
+                    SizedBox(height: 6.h),
+                    ShimmerBox(
+                      width: 110.w,
+                      height: 12.h,
+                      borderRadius: 4.r,
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  // Saved Places Skeleton
-  Widget _buildSavedPlacesSkeleton() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ShimmerBox(
-          width: 120.w,
-          height: 18.h,
-          borderRadius: 4.r,
         ),
-        SizedBox(height: 12.h),
-        _buildPlaceCardSkeleton(),
-        SizedBox(height: 10.h),
-        _buildPlaceCardSkeleton(),
       ],
     );
   }
 
-  Widget _buildPlaceCardSkeleton() {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14.r),
-      ),
-      child: Row(
-        children: [
-          ShimmerBox(
-            width: 24.w,
-            height: 24.w,
-            borderRadius: 6.r,
-          ),
-          Container(
-            width: 1.w,
-            height: 28.h,
-            color: const Color(0xFFE5E2D9),
-            margin: EdgeInsets.symmetric(horizontal: 14.w),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ShimmerBox(
-                width: 70.w,
-                height: 14.h,
-                borderRadius: 4.r,
-              ),
-              SizedBox(height: 6.h),
-              ShimmerBox(
-                width: 150.w,
-                height: 12.h,
-                borderRadius: 4.r,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  // Recent Searches Skeleton
-  Widget _buildRecentSearchesSkeleton() {
+  // 4. "Choose a way to go" Horizontal Rail Skeleton
+  Widget _buildChooseWayToGoSkeleton() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ShimmerBox(
-          width: 140.w,
+          width: 160.w,
           height: 18.h,
           borderRadius: 4.r,
         ),
-        SizedBox(height: 12.h),
-        Container(
-          width: double.infinity,
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(14.r),
-          ),
-          child: Row(
-            children: [
-              ShimmerBox(
-                width: 22.w,
-                height: 22.w,
-                borderRadius: 4.r,
-              ),
-              Container(
-                width: 1.w,
-                height: 24.h,
-                color: const Color(0xFFE5E2D9),
-                margin: EdgeInsets.symmetric(horizontal: 14.w),
-              ),
-              ShimmerBox(
-                width: 160.w,
-                height: 15.h,
-                borderRadius: 4.r,
-              ),
-            ],
+        SizedBox(height: 16.h),
+        SizedBox(
+          height: 112.h,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: 4,
+            separatorBuilder: (context, index) => SizedBox(width: 12.w),
+            itemBuilder: (context, index) {
+              return ShimmerBox(
+                width: 86.w,
+                height: 112.h,
+                borderRadius: 20.r,
+              );
+            },
           ),
         ),
       ],
     );
   }
 
-  // Trust Banner Skeleton
+  // 5. Trust Banner Skeleton
   Widget _buildTrustBannerSkeleton() {
     return Container(
       width: double.infinity,
+      height: 64.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
       decoration: BoxDecoration(
-        color: const Color(0xFF064324).withOpacity(0.85),
-        borderRadius: BorderRadius.circular(14.r),
+        color: const Color(0xFFF1EDE4),
+        borderRadius: BorderRadius.circular(18.r),
       ),
       child: Row(
         children: [
           ShimmerBox(
-            width: 32.w,
-            height: 32.w,
+            width: 26.w,
+            height: 26.w,
             shape: BoxShape.circle,
-            color: Colors.white.withOpacity(0.3),
           ),
+          SizedBox(width: 12.w),
           Container(
             width: 1.w,
             height: 28.h,
-            color: Colors.white.withOpacity(0.2),
-            margin: EdgeInsets.symmetric(horizontal: 12.w),
+            color: const Color(0xFFD8D2C4),
           ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ShimmerBox(
-                  width: 140.w,
-                  height: 14.h,
-                  borderRadius: 4.r,
-                  color: Colors.white.withOpacity(0.4),
-                ),
-                SizedBox(height: 6.h),
-                ShimmerBox(
-                  width: 170.w,
-                  height: 11.h,
-                  borderRadius: 4.r,
-                  color: Colors.white.withOpacity(0.3),
-                ),
-              ],
-            ),
+          SizedBox(width: 14.w),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ShimmerBox(
+                width: 160.w,
+                height: 14.h,
+                borderRadius: 4.r,
+              ),
+              SizedBox(height: 4.h),
+              ShimmerBox(
+                width: 120.w,
+                height: 10.h,
+                borderRadius: 3.r,
+              ),
+            ],
           ),
         ],
       ),
     );
   }
 
-  // Offers Skeleton
+  // 6. Offers Section Skeleton
   Widget _buildOffersSkeleton() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            ShimmerBox(
-              width: 120.w,
-              height: 18.h,
-              borderRadius: 4.r,
-            ),
-            ShimmerBox(
-              width: 50.w,
-              height: 14.h,
-              borderRadius: 4.r,
-            ),
-          ],
+        ShimmerBox(
+          width: 130.w,
+          height: 18.h,
+          borderRadius: 4.r,
+        ),
+        SizedBox(height: 16.h),
+        ShimmerBox(
+          width: double.infinity,
+          height: 64.h,
+          borderRadius: 18.r,
         ),
         SizedBox(height: 12.h),
-        _buildOfferCardSkeleton(const Color(0xFFEBF2ED)),
-        SizedBox(height: 10.h),
-        _buildOfferCardSkeleton(const Color(0xFFF6F0E6)),
+        ShimmerBox(
+          width: double.infinity,
+          height: 64.h,
+          borderRadius: 18.r,
+        ),
       ],
-    );
-  }
-
-  Widget _buildOfferCardSkeleton(Color bgColor) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(14.r),
-      ),
-      child: Row(
-        children: [
-          ShimmerBox(
-            width: 24.w,
-            height: 24.w,
-            borderRadius: 6.r,
-          ),
-          Container(
-            width: 1.w,
-            height: 36.h,
-            color: const Color(0xFFCAD8CE),
-            margin: EdgeInsets.symmetric(horizontal: 14.w),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ShimmerBox(
-                width: 160.w,
-                height: 14.h,
-                borderRadius: 4.r,
-              ),
-              SizedBox(height: 8.h),
-              ShimmerBox(
-                width: 60.w,
-                height: 16.h,
-                borderRadius: 5.r,
-              ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 }

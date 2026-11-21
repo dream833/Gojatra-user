@@ -411,8 +411,8 @@ class LoginView extends GetView<LoginController> {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         SizedBox(
-          width: 32.w, // Logo mark: 32 × 32 dp
-          height: 32.h,
+          width: 48.w,
+          height: 24.h,
           child: Image.asset(
             AppImages.logoMark,
             fit: BoxFit.contain,
