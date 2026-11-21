@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:gojtrauser/app/modules/bottom_nav/controllers/bottom_nav_controller.dart';
 import 'package:gojtrauser/app/modules/home/controllers/home_controller.dart';
 import 'package:gojtrauser/app/modules/home/views/widgets/home_shimmer_skeleton.dart';
 import 'package:gojtrauser/app/modules/login/controllers/login_controller.dart';
@@ -128,28 +129,71 @@ void main() {
     await tester.pump();
     expect(homeController.isLoading.value, false);
 
-    // 8. Verify Home Screen Content
+    // 8. Verify Home Screen Content matching new design
     expect(find.text('GO JATRA'), findsWidgets);
-    expect(find.text('PICKUP'), findsOneWidget);
     expect(find.text('Salt Lake, Kolkata'), findsWidgets);
     expect(find.text('Where are you going?'), findsOneWidget);
-    expect(find.text('Search destination'), findsOneWidget);
-    expect(find.text('Saved places'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Work'), findsOneWidget);
-    expect(find.text('Recent searches'), findsOneWidget);
-    expect(find.text('Park Street, Kolkata'), findsWidgets);
-    expect(find.text('Ride with confidence'), findsOneWidget);
+    expect(find.text('Search a destination'), findsOneWidget);
+    expect(find.text('Choose a way to go'), findsOneWidget);
+    expect(find.text('Go Bike'), findsOneWidget);
+    expect(find.text('Go Mini'), findsOneWidget);
+    expect(find.text('Go AC'), findsOneWidget);
+    expect(find.text('Go Sedan'), findsOneWidget);
+
+    // Select Go Sedan to verify category selection and Recommended badge
+    homeController.selectCategory(3);
+    await tester.pumpAndSettle();
+    expect(find.text('Recommended'), findsOneWidget);
+
+    // Release state: verify state release sets selectedCategoryIndex to -1
+    homeController.clearSelectedCategory();
+    await tester.pumpAndSettle();
+    expect(homeController.selectedCategoryIndex.value, -1);
+
+    expect(find.text('Reliable rides, clear fares.'), findsOneWidget);
+    expect(find.text('Verified captains · Upfront pricing'), findsOneWidget);
     expect(find.text('Offers for you'), findsOneWidget);
     expect(find.text('₹75 off your first ride'), findsOneWidget);
     expect(find.text('Save 20% on cab rides'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Activity'), findsOneWidget);
+    expect(find.text('Offers'), findsOneWidget);
+    expect(find.text('Profile'), findsOneWidget);
 
-    // 9. Tap destination search -> Navigates to Booking Flow
+    // 9. Verify Bottom Navigation Tab Switching via BottomNavController
+    final BottomNavController bottomNavController = Get.find<BottomNavController>();
+    // Switch to Activity Tab
+    bottomNavController.changeTab(1);
+    await tester.pumpAndSettle();
+    expect(find.text('Your Activity'), findsOneWidget);
+
+    // Switch to Offers Tab
+    bottomNavController.changeTab(2);
+    await tester.pumpAndSettle();
+    expect(find.text('Savings picked for your next ride'), findsOneWidget);
+
+    // Switch to Profile Tab
+    bottomNavController.changeTab(3);
+    await tester.pumpAndSettle();
+    expect(find.text('Profile & account'), findsOneWidget);
+    expect(find.text('SBS'), findsOneWidget);
+
+    // Return to Home Tab
+    bottomNavController.goToHome();
+    await tester.pumpAndSettle();
+    expect(find.text('Where are you going?'), findsOneWidget);
+
+    // 10. Tap destination search -> Navigates to Booking Flow
     homeController.openBooking();
     await tester.pumpAndSettle();
 
     // Verify Ride Booking Screen
     expect(find.text('Available Options'), findsOneWidget);
     expect(find.text('SOS & Safety'), findsOneWidget);
+
+    // 11. Navigate back to Home -> State is released, no car selected
+    Get.back();
+    await tester.pumpAndSettle();
+    expect(homeController.selectedCategoryIndex.value, -1);
   });
 }

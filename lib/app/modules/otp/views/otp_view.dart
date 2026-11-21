@@ -248,8 +248,8 @@ class OtpView extends GetView<OtpController> {
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
-          width: 32.w,
-          height: 32.w,
+          width: 48.w,
+          height: 24.h,
           child: Image.asset(
             AppImages.logoMark,
             fit: BoxFit.contain,

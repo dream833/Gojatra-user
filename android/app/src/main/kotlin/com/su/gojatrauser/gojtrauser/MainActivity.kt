@@ -1,4 +1,4 @@
-package com.su.gojatrauser.gojtrauser
+package com.su.gojatrauser
 
 import io.flutter.embedding.android.FlutterActivity
 

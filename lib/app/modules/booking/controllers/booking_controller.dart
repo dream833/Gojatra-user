@@ -70,8 +70,15 @@ class BookingController extends GetxController {
   void onInit() {
     super.onInit();
     final args = Get.arguments as Map<String, dynamic>?;
-    if (args != null && args['service'] != null) {
-      selectedService = (args['service'] as RideServiceModel).obs;
+    if (args != null) {
+      if (args['service'] != null) {
+        selectedService = (args['service'] as RideServiceModel).obs;
+      } else {
+        selectedService = availableVehicles.first.obs;
+      }
+      if (args['pickup'] != null) {
+        pickupAddress.value = args['pickup'] as String;
+      }
       if (args['destination'] != null) {
         dropoffAddress.value = args['destination'] as String;
       }
