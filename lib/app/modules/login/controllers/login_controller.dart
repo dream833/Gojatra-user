@@ -9,8 +9,9 @@ class LoginController extends GetxController with GetSingleTickerProviderStateMi
   // Step tracker: false = Welcome Screen, true = Mobile Number Screen
   final isPhoneInputStep = false.obs;
 
-  // Phone input controller
+  // Phone input controller and focus node
   final phoneController = TextEditingController();
+  final phoneFocusNode = FocusNode();
 
   // Selected Country
   final selectedCountry = const CountryCodeModel(
@@ -43,6 +44,9 @@ class LoginController extends GetxController with GetSingleTickerProviderStateMi
   // Switch to Phone Number Input Screen
   void goToPhoneInput() {
     isPhoneInputStep.value = true;
+    Future.delayed(const Duration(milliseconds: 300), () {
+      phoneFocusNode.requestFocus();
+    });
   }
 
   // Go back to Welcome Screen
@@ -99,6 +103,7 @@ class LoginController extends GetxController with GetSingleTickerProviderStateMi
     _delayTextTimer?.cancel();
     _sendCodeTimer?.cancel();
     spinnerRotationController.dispose();
+    phoneFocusNode.dispose();
     phoneController.dispose();
     super.onClose();
   }

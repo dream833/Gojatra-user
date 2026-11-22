@@ -315,6 +315,7 @@ class LoginView extends GetView<LoginController> {
                 Expanded(
                   child: TextField(
                     controller: controller.phoneController,
+                    focusNode: controller.phoneFocusNode,
                     keyboardType: TextInputType.phone,
                     maxLength: 10,
                     inputFormatters: [
