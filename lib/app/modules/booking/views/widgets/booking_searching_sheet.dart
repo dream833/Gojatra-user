@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../../../home/views/widgets/vehicle_art_icon.dart';
 import '../../controllers/booking_controller.dart';
 

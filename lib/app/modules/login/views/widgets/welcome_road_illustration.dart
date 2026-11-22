@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../../controllers/login_controller.dart';
 
 /// Flat vector route-and-location-pin illustration adhering to exact specifications:

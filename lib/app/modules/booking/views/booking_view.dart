@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../controllers/booking_controller.dart';
 import '../models/ride_booking_model.dart';
 import 'widgets/booking_assigned_sheet.dart';
@@ -24,12 +24,9 @@ class BookingView extends GetView<BookingController> {
 
           return Stack(
             children: [
-              // Top Map Simulation Background
-              const Column(
-                children: [
-                  BookingMapWidget(),
-                  Spacer(),
-                ],
+              // Seamless Full-Screen Map Background (Eliminates white gap)
+              const Positioned.fill(
+                child: BookingMapWidget(),
               ),
 
               // Back Button & Safety Header

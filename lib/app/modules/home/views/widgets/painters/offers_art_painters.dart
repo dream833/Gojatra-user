@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 
 // =============================================================================
 // VECTOR ILLUSTRATION 1: COUPON TICKET WITH % AND GOLD CELEBRATION SPARKLES

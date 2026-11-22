@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../../controllers/home_controller.dart';
 import 'vehicle_art_icon.dart';
 
@@ -51,7 +51,9 @@ class HomeCategoryRail extends GetView<HomeController> {
                     return GestureDetector(
                       onTap: () {
                         controller.selectCategory(index);
-                        controller.openDestinationSearch();
+                        if (cat.id != 'parcel') {
+                          controller.openDestinationSearch();
+                        }
                       },
                       behavior: HitTestBehavior.opaque,
                       child: AnimatedContainer(

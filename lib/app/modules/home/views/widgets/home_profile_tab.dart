@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
+import '../../../../routes/app_pages.dart';
 import '../../../../widgets/app_confirmation_dialog.dart';
 import '../../controllers/home_controller.dart';
 
@@ -179,7 +180,7 @@ class HomeProfileTab extends GetView<HomeController> {
 
           // Edit profile link
           GestureDetector(
-            onTap: () => _showEditProfileModal(context),
+            onTap: () => Get.toNamed(Routes.EDIT_PROFILE),
             behavior: HitTestBehavior.opaque,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -224,22 +225,61 @@ class HomeProfileTab extends GetView<HomeController> {
             icon: Iconsax.location,
             title: 'Saved places',
             subtitle: 'Home, Work & more',
-            onTap: () => _showSavedPlacesModal(context),
+            onTap: () => Get.toNamed(Routes.SAVED_PLACES),
           ),
           _buildDivider(),
           _buildActionRow(
             icon: Iconsax.card,
             title: 'Payment methods',
             subtitle: 'Add card or UPI',
-            onTap: () => _showPaymentsModal(context),
+            onTap: () => Get.toNamed(Routes.PAYMENT_METHODS),
           ),
           _buildDivider(),
-          _buildActionRow(
-            icon: Iconsax.setting_4,
-            title: 'Ride preferences',
-            subtitle: 'Accessibility & communication',
-            onTap: () => _showPreferencesModal(context),
+          _buildNotificationToggleRow(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNotificationToggleRow() {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      child: Row(
+        children: [
+          Icon(Iconsax.notification, color: AppColors.deepForestGreen, size: 22.sp),
+          SizedBox(width: 14.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Notifications',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 14.5.sp,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.nearBlack,
+                  ),
+                ),
+                SizedBox(height: 2.h),
+                Text(
+                  'Trip alerts & promotional offers',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.softSlate,
+                  ),
+                ),
+              ],
+            ),
           ),
+          Obx(() => Switch.adaptive(
+                value: controller.isNotificationEnabled.value,
+                activeColor: AppColors.deepForestGreen,
+                activeTrackColor: AppColors.deepForestGreen.withOpacity(0.35),
+                onChanged: (val) => controller.toggleNotifications(val),
+              )),
         ],
       ),
     );
@@ -345,75 +385,7 @@ class HomeProfileTab extends GetView<HomeController> {
   // ===========================================================================
   // MODALS & DIALOGS
   // ===========================================================================
-  void _showEditProfileModal(BuildContext context) {
-    final nameCtrl = TextEditingController(text: controller.userName.value);
-    Get.bottomSheet(
-      Container(
-        padding: EdgeInsets.all(24.r),
-        decoration: BoxDecoration(
-          color: AppColors.softWhite,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Edit Profile',
-              style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
-                fontWeight: FontWeight.w800,
-                color: AppColors.nearBlack,
-              ),
-            ),
-            SizedBox(height: 16.h),
-            TextField(
-              controller: nameCtrl,
-              autofocus: true,
-              style: TextStyle(fontFamily: 'Manrope', fontSize: 15.sp, color: AppColors.nearBlack),
-              decoration: InputDecoration(
-                labelText: 'Full Name',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(14.r)),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                  borderSide: const BorderSide(color: AppColors.deepForestGreen, width: 2),
-                ),
-              ),
-            ),
-            SizedBox(height: 20.h),
-            ElevatedButton(
-              onPressed: () {
-                if (nameCtrl.text.trim().isNotEmpty) {
-                  controller.userName.value = nameCtrl.text.trim();
-                  Get.back();
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.deepForestGreen,
-                minimumSize: Size(double.infinity, 50.h),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
-              ),
-              child: const Text('Save Changes', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700, color: Colors.white)),
-            ),
-          ],
-        ),
-      ),
-      isScrollControlled: true,
-    );
-  }
 
-  void _showSavedPlacesModal(BuildContext context) {
-    _showSimpleInfoModal('Saved Places', 'Manage your frequent pickup and dropoff destinations like Home and Work.');
-  }
-
-  void _showPaymentsModal(BuildContext context) {
-    _showSimpleInfoModal('Payment Methods', 'Manage UPI accounts, credit/debit cards, and GoPay Wallet balance.');
-  }
-
-  void _showPreferencesModal(BuildContext context) {
-    _showSimpleInfoModal('Ride Preferences', 'Set temperature, quiet ride, and captain accessibility preferences.');
-  }
 
   void _showSupportModal(BuildContext context) {
     _showSimpleInfoModal('Help & Support', 'Reach out to 24x7 customer assistance or browse ride FAQs.');

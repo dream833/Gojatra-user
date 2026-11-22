@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 
 /// Custom Painter for Realistic Animated Roaming Vehicles on Map Roads
 /// Dynamically tracks curved paths with tangential heading rotation:

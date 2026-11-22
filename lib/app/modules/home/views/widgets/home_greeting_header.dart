@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/routes/app_pages.dart';
 import '../../controllers/home_controller.dart';
 
 /// Greeting & Pickup Location Header: "Good evening, Arjun" + "Salt Lake, Kolkata"
@@ -30,9 +31,9 @@ class HomeGreetingHeader extends GetView<HomeController> {
 
         SizedBox(height: 4.h),
 
-        // Pickup Location Pill: "● Salt Lake, Kolkata >" - sleek & elegant
+        // Pickup Location Pill: "● Salt Lake, Kolkata >" - navigates to dedicated Pickup Location view
         GestureDetector(
-          onTap: () => controller.openDestinationSearch(isChangingPickup: true),
+          onTap: () => Get.toNamed(Routes.PICKUP_LOCATION),
           behavior: HitTestBehavior.opaque,
           child: Container(
             constraints: BoxConstraints(minHeight: 38.h), // Touch target >= 48 dp with hit test

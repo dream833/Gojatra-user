@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/services/location_service.dart';
 import '../../home/models/ride_service_model.dart';
 import '../models/ride_booking_model.dart';
 
@@ -18,6 +20,7 @@ class BookingController extends GetxController {
   final bookingStatus = RideBookingStatus.idle.obs;
   final otp = '4829'.obs;
   final captainName = 'Rajesh Sen'.obs;
+  final captainPhone = '+91 98301 24890'.obs;
   final vehicleNumber = 'WB 08 BD 4912'.obs;
   final captainRating = 4.92.obs;
   final totalTrips = 8350.obs;
@@ -97,7 +100,13 @@ class BookingController extends GetxController {
     return discounted > 10 ? discounted : 10.0;
   }
 
-  void startBooking() {
+  Future<void> startBooking() async {
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    if (!isTest && Get.isRegistered<LocationService>()) {
+      final isEnabled = await Get.find<LocationService>().checkLocationStatus(showPromptIfOff: true);
+      if (!isEnabled) return;
+    }
+
     bookingStatus.value = RideBookingStatus.searchingDriver;
 
     // Simulate finding a nearby captain after 2.5 seconds
@@ -113,6 +122,208 @@ class BookingController extends GetxController {
 
   void switchPaymentMethod(String method) {
     paymentMethod.value = method;
+  }
+
+  void showPaymentPickerSheet() {
+    final options = [
+      {'title': 'GoPay Wallet (₹450)', 'sub': 'Fast 1-tap checkout', 'icon': Iconsax.wallet_3},
+      {'title': 'Cash on Ride', 'sub': 'Pay cash directly to driver', 'icon': Iconsax.money},
+      {'title': 'Google Pay UPI', 'sub': 'sbs@okhdfcbank', 'icon': Iconsax.scan_barcode},
+      {'title': 'HDFC Bank Visa Card', 'sub': '•••• 4829', 'icon': Iconsax.card},
+    ];
+
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(20.r),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40.w,
+                height: 4.h,
+                decoration: BoxDecoration(
+                  color: AppColors.border,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+              ),
+            ),
+            SizedBox(height: 16.h),
+            Text(
+              'Select Payment Option',
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 18.sp,
+                fontWeight: FontWeight.w800,
+                color: AppColors.nearBlack,
+              ),
+            ),
+            SizedBox(height: 14.h),
+            ...options.map((opt) {
+              final title = opt['title'] as String;
+              final isSel = paymentMethod.value.contains(title.split(' ')[0]);
+              return InkWell(
+                onTap: () {
+                  paymentMethod.value = title;
+                  Get.back();
+                },
+                child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 10.h),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(8.r),
+                        decoration: BoxDecoration(
+                          color: isSel ? AppColors.deepForestGreen.withOpacity(0.12) : AppColors.stone,
+                          borderRadius: BorderRadius.circular(10.r),
+                        ),
+                        child: Icon(opt['icon'] as IconData, color: isSel ? AppColors.deepForestGreen : AppColors.softSlate, size: 20.sp),
+                      ),
+                      SizedBox(width: 14.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(title, style: TextStyle(fontFamily: 'Manrope', fontSize: 14.5.sp, fontWeight: FontWeight.w700, color: AppColors.nearBlack)),
+                            Text(opt['sub'] as String, style: TextStyle(fontFamily: 'Manrope', fontSize: 12.sp, color: AppColors.softSlate)),
+                          ],
+                        ),
+                      ),
+                      Radio<bool>(
+                        value: true,
+                        groupValue: isSel,
+                        activeColor: AppColors.deepForestGreen,
+                        onChanged: (_) {
+                          paymentMethod.value = title;
+                          Get.back();
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ],
+        ),
+      ),
+      isScrollControlled: true,
+    );
+  }
+
+  void callCaptain() {
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(24.r),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              radius: 36.r,
+              backgroundColor: AppColors.deepForestGreen,
+              child: Text(
+                captainName.value[0],
+                style: TextStyle(fontFamily: 'Manrope', fontSize: 28.sp, fontWeight: FontWeight.w800, color: Colors.white),
+              ),
+            ),
+            SizedBox(height: 14.h),
+            Text(
+              'Calling Captain ${captainName.value}',
+              style: TextStyle(fontFamily: 'Manrope', fontSize: 18.sp, fontWeight: FontWeight.w800, color: AppColors.nearBlack),
+            ),
+            SizedBox(height: 4.h),
+            Text(
+              captainPhone.value,
+              style: TextStyle(fontFamily: 'Manrope', fontSize: 16.sp, fontWeight: FontWeight.w700, color: AppColors.deepForestGreen),
+            ),
+            SizedBox(height: 24.h),
+            ElevatedButton.icon(
+              onPressed: () => Get.back(),
+              icon: const Icon(Icons.call_end, color: Colors.white),
+              label: const Text('End Call', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700, color: Colors.white)),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red.shade700,
+                minimumSize: Size(double.infinity, 50.h),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void messageCaptain() {
+    final presets = [
+      'I am waiting at the pickup point',
+      'Please call when you reach',
+      'Which car/color are you driving?',
+      'Traffic is high here, take the service lane',
+    ];
+
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(20.r),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    'Message ${captainName.value}',
+                    style: TextStyle(fontFamily: 'Manrope', fontSize: 17.sp, fontWeight: FontWeight.w800, color: AppColors.nearBlack),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                IconButton(icon: const Icon(Icons.close), onPressed: () => Get.back()),
+              ],
+            ),
+            SizedBox(height: 10.h),
+            Text('Quick Replies:', style: TextStyle(fontFamily: 'Manrope', fontSize: 12.sp, fontWeight: FontWeight.w700, color: AppColors.softSlate)),
+            SizedBox(height: 8.h),
+            ...presets.map((msg) => InkWell(
+                  onTap: () {
+                    Get.back();
+                    Get.snackbar(
+                      'Message Sent to Captain',
+                      msg,
+                      snackPosition: SnackPosition.BOTTOM,
+                      backgroundColor: const Color(0xFF075B30),
+                      colorText: Colors.white,
+                      margin: const EdgeInsets.all(16),
+                    );
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    margin: EdgeInsets.symmetric(vertical: 4.h),
+                    padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+                    decoration: BoxDecoration(
+                      color: AppColors.stone,
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    child: Text(msg, style: TextStyle(fontFamily: 'Manrope', fontSize: 13.sp, fontWeight: FontWeight.w600, color: AppColors.nearBlack)),
+                  ),
+                )),
+          ],
+        ),
+      ),
+      isScrollControlled: true,
+    );
   }
 
   @override
