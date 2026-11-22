@@ -66,89 +66,59 @@ class HomeMapSearchCard extends GetView<HomeController> {
             ),
           ),
 
-          // Floating Top Controls over the Map
+          // Floating Active Pickup Location Pill on Top Right (Tapping goes to PickupLocationView)
           Positioned(
             top: 14.h,
-            left: 14.w,
             right: 14.w,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // Menu Button
-                Material(
-                  color: Colors.white,
-                  shape: const CircleBorder(),
-                  elevation: 3,
-                  shadowColor: Colors.black.withOpacity(0.18),
-                  child: InkWell(
-                    onTap: () {
-                      HapticFeedback.lightImpact();
-                      Get.toNamed(Routes.EDIT_PROFILE);
-                    },
-                    customBorder: const CircleBorder(),
-                    child: Padding(
-                      padding: EdgeInsets.all(10.r),
-                      child: Icon(
-                        Icons.menu_rounded,
-                        color: AppColors.nearBlack,
-                        size: 22.sp,
+            child: Material(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(24.r),
+              elevation: 3,
+              shadowColor: Colors.black.withOpacity(0.18),
+              child: InkWell(
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  Get.toNamed(Routes.PICKUP_LOCATION);
+                },
+                borderRadius: BorderRadius.circular(24.r),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 8.r,
+                        height: 8.r,
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF159447),
+                          shape: BoxShape.circle,
+                        ),
                       ),
-                    ),
+                      SizedBox(width: 8.w),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: 165.w),
+                        child: Obx(() => Text(
+                              controller.pickupLocation.value,
+                              style: TextStyle(
+                                fontFamily: 'Manrope',
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.nearBlack,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            )),
+                      ),
+                      SizedBox(width: 6.w),
+                      Icon(
+                        Icons.favorite_border_rounded,
+                        size: 16.sp,
+                        color: AppColors.softSlate,
+                      ),
+                    ],
                   ),
                 ),
-
-                // Floating Active Pickup Location Pill (Tapping goes to PickupLocationView)
-                Material(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(24.r),
-                  elevation: 3,
-                  shadowColor: Colors.black.withOpacity(0.18),
-                  child: InkWell(
-                    onTap: () {
-                      HapticFeedback.lightImpact();
-                      Get.toNamed(Routes.PICKUP_LOCATION);
-                    },
-                    borderRadius: BorderRadius.circular(24.r),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 8.r,
-                            height: 8.r,
-                            decoration: const BoxDecoration(
-                              color: Color(0xFF159447),
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          SizedBox(width: 8.w),
-                          ConstrainedBox(
-                            constraints: BoxConstraints(maxWidth: 165.w),
-                            child: Obx(() => Text(
-                                  controller.pickupLocation.value,
-                                  style: TextStyle(
-                                    fontFamily: 'Manrope',
-                                    fontSize: 13.sp,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.nearBlack,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                )),
-                          ),
-                          SizedBox(width: 6.w),
-                          Icon(
-                            Icons.favorite_border_rounded,
-                            size: 16.sp,
-                            color: AppColors.softSlate,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
 
