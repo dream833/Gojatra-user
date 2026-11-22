@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:gojtrauser/app/data/services/connectivity_service.dart';
+import 'package:gojtrauser/app/data/services/location_service.dart';
+import 'package:gojtrauser/app/modules/booking/controllers/booking_controller.dart';
+import 'package:gojtrauser/app/modules/booking/models/ride_booking_model.dart';
 import 'package:gojtrauser/app/modules/bottom_nav/controllers/bottom_nav_controller.dart';
 import 'package:gojtrauser/app/modules/home/controllers/home_controller.dart';
 import 'package:gojtrauser/app/modules/home/views/widgets/home_shimmer_skeleton.dart';
@@ -8,6 +12,7 @@ import 'package:gojtrauser/app/modules/login/controllers/login_controller.dart';
 import 'package:gojtrauser/app/modules/login/views/widgets/otp_loading_modal.dart';
 import 'package:gojtrauser/app/modules/onboarding/controllers/onboarding_controller.dart';
 import 'package:gojtrauser/app/modules/otp/controllers/otp_controller.dart';
+import 'package:gojtrauser/app/routes/app_pages.dart';
 import 'package:gojtrauser/main.dart';
 
 void main() {
@@ -16,6 +21,9 @@ void main() {
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+
+    Get.put(ConnectivityService(), permanent: true);
+    Get.put(LocationService(), permanent: true);
 
     await tester.pumpWidget(const GoJatraApp());
     await tester.pump(const Duration(milliseconds: 200));
@@ -134,6 +142,9 @@ void main() {
     expect(find.text('Salt Lake, Kolkata'), findsWidgets);
     expect(find.text('Where are you going?'), findsOneWidget);
     expect(find.text('Search a destination'), findsOneWidget);
+    expect(find.text('Howrah Railway Station, Howrah Railway Sta...'), findsOneWidget);
+    expect(find.text('Sealdah Railway Station, Sealdah Railway St...'), findsOneWidget);
+    expect(find.text('Netaji Subhash Chandra Bose International A...'), findsOneWidget);
     expect(find.text('Choose a way to go'), findsOneWidget);
     expect(find.text('Go Bike'), findsOneWidget);
     expect(find.text('Go Mini'), findsOneWidget);
@@ -187,13 +198,218 @@ void main() {
     homeController.openBooking();
     await tester.pumpAndSettle();
 
-    // Verify Ride Booking Screen
+    // Verify Ride Booking Screen with compact options
     expect(find.text('Available Options'), findsOneWidget);
     expect(find.text('SOS & Safety'), findsOneWidget);
+    expect(find.text('Go Bike'), findsWidgets);
+    expect(find.text('Go Auto'), findsWidgets);
+    expect(find.text('Go Cab Mini'), findsWidgets);
+    expect(find.text('GoPay Balance / UPI'), findsOneWidget);
 
-    // 11. Navigate back to Home -> State is released, no car selected
+    final BookingController bookingController = Get.find<BookingController>();
+
+    // Select Go Auto
+    bookingController.selectVehicle(bookingController.availableVehicles[1]);
+    await tester.pumpAndSettle();
+    expect(bookingController.selectedService.value.name, 'Go Auto');
+
+    // Switch payment to Cash
+    bookingController.switchPaymentMethod('Cash on Ride');
+    await tester.pumpAndSettle();
+    expect(bookingController.paymentMethod.value, 'Cash on Ride');
+
+    // Start Booking -> transitions to searching
+    bookingController.startBooking();
+    await tester.pump();
+    expect(bookingController.bookingStatus.value, RideBookingStatus.searchingDriver);
+    expect(find.text('Finding Nearest Captain...'), findsOneWidget);
+
+    // Fast-forward past search simulation (2.5s) -> Assigned
+    await tester.pump(const Duration(milliseconds: 2600));
+    await tester.pumpAndSettle();
+    expect(bookingController.bookingStatus.value, RideBookingStatus.driverAssigned);
+    expect(find.text('Rajesh Sen'), findsOneWidget);
+    expect(find.text('4829'), findsOneWidget);
+    expect(find.text('+91 98301 24890'), findsOneWidget);
+
+    // Verify call & message functions
+    bookingController.callCaptain();
+    await tester.pumpAndSettle();
+    expect(find.text('Calling Captain Rajesh Sen'), findsOneWidget);
     Get.back();
     await tester.pumpAndSettle();
-    expect(homeController.selectedCategoryIndex.value, -1);
+
+    bookingController.messageCaptain();
+    await tester.pumpAndSettle();
+    expect(find.text('Message Rajesh Sen'), findsOneWidget);
+    Get.back();
+    await tester.pumpAndSettle();
+
+    // Cancel ride and return to home
+    bookingController.cancelBooking();
+    await tester.pumpAndSettle();
+    Get.back();
+    await tester.pumpAndSettle();
+
+    // 11. Profile Subpages Verification
+    bottomNavController.changeTab(3);
+    await tester.pumpAndSettle();
+    expect(find.text('Profile & account'), findsOneWidget);
+
+    // Verify Notification Switch toggle
+    expect(homeController.isNotificationEnabled.value, true);
+    homeController.toggleNotifications(false);
+    expect(homeController.isNotificationEnabled.value, false);
+    homeController.toggleNotifications(true);
+    expect(homeController.isNotificationEnabled.value, true);
+
+    // Test navigation to Saved Places
+    Get.toNamed(Routes.SAVED_PLACES);
+    await tester.pumpAndSettle();
+    expect(find.text('Saved Places'), findsOneWidget);
+
+    // Test navigation to Add New Place (Dedicated full-page, not a dialog)
+    Get.toNamed(Routes.ADD_NEW_PLACE);
+    await tester.pumpAndSettle();
+    expect(find.text('Add New Place'), findsOneWidget);
+    expect(find.text('Use Current Location'), findsOneWidget);
+    expect(find.text('Select Label Icon'), findsOneWidget);
+    expect(find.text('Place Name (e.g. Home, Office, Gym)'), findsOneWidget);
+    expect(find.text('Full Address'), findsOneWidget);
+    expect(find.text('Add Place'), findsOneWidget);
+    Get.back();
+    await tester.pumpAndSettle();
+
+    Get.back();
+    await tester.pumpAndSettle();
+
+    // Test navigation to Payment Methods
+    Get.toNamed(Routes.PAYMENT_METHODS);
+    await tester.pumpAndSettle();
+    expect(find.text('Payment & Wallets'), findsOneWidget);
+    Get.back();
+    await tester.pumpAndSettle();
+
+    // Test navigation to Edit Profile
+    Get.toNamed(Routes.EDIT_PROFILE);
+    await tester.pumpAndSettle();
+    expect(find.text('Edit Profile'), findsOneWidget);
+    Get.back();
+    await tester.pumpAndSettle();
+
+    // Test navigation to Notifications
+    Get.toNamed(Routes.NOTIFICATIONS);
+    await tester.pumpAndSettle();
+    expect(find.text('Notifications'), findsOneWidget);
+    Get.until((route) => route.settings.name == Routes.HOME);
+    await tester.pumpAndSettle();
+
+    // Test navigation to Trip Details & Invoice (Dedicated full-page, not a dialog)
+    Get.toNamed(Routes.TRIP_DETAILS);
+    await tester.pumpAndSettle();
+    expect(find.text('Trip Details & Invoice'), findsOneWidget);
+    expect(find.text('Go Sedan'), findsOneWidget);
+    expect(find.text('Route Taken'), findsOneWidget);
+    expect(find.text('Driver & Captain'), findsOneWidget);
+    expect(find.text('Rajesh Kumar'), findsOneWidget);
+    expect(find.text('Download Invoice (PDF)'), findsOneWidget);
+    Get.back();
+    await tester.pumpAndSettle();
+
+    // 12. Verify Location Service Check & Prompt Flow
+    bottomNavController.changeTab(0);
+    await tester.pumpAndSettle();
+    expect(find.text('Where are you going?'), findsOneWidget);
+
+    final LocationService locationService = Get.find<LocationService>();
+
+    // Test location OFF state: Banner appears
+    locationService.isLocationServiceEnabled.value = false;
+    await tester.pumpAndSettle();
+    expect(find.text('Device location is turned off'), findsWidgets);
+    expect(find.text('Turn ON'), findsOneWidget);
+
+    // Trigger prompt: Bottom sheet displays
+    locationService.promptEnableLocation();
+    await tester.pumpAndSettle();
+    expect(find.text('Turn on Location'), findsOneWidget);
+    expect(find.text('Enter Pickup Manually'), findsOneWidget);
+
+    // Dismiss prompt & simulate turning location ON
+    Get.back();
+    await tester.pumpAndSettle();
+    locationService.isLocationServiceEnabled.value = true;
+    await tester.pumpAndSettle();
+    expect(find.text('Turn ON'), findsNothing);
+
+    // 13. Verify Pickup Location Navigation Flow (Navigates to dedicated page, not a dialog)
+    expect(find.text('Salt Lake, Kolkata'), findsWidgets);
+    await tester.tap(find.text('Salt Lake, Kolkata').first);
+    await tester.pumpAndSettle();
+
+    // Verify on new PickupLocationView page
+    expect(find.text('Pickup Location'), findsOneWidget);
+    expect(find.text('Search pickup point or landmark'), findsOneWidget);
+    expect(find.text('Use current location'), findsOneWidget);
+    expect(find.text('Choose location on map'), findsOneWidget);
+    expect(find.text('City Centre 1, Salt Lake'), findsOneWidget);
+
+    // Select new pickup location
+    await tester.tap(find.text('City Centre 1, Salt Lake'));
+    Get.until((route) => route.settings.name == Routes.HOME);
+    await tester.pumpAndSettle();
+
+    // Verify returned to Home and pickup updated
+    expect(homeController.pickupLocation.value, 'City Centre 1, Salt Lake');
+    expect(find.text('City Centre 1, Salt Lake'), findsWidgets);
+
+    // 14. Verify Parcel Coming Soon Lottie Flow
+    homeController.selectCategory(6); // Category 6: Go Parcel
+    await tester.pumpAndSettle();
+
+    // Verify Parcel Coming Soon Sheet displays with Lottie animation
+    expect(find.text('GO PARCEL • COMING SOON'), findsOneWidget);
+    expect(find.text('Express Delivery in Kolkata'), findsOneWidget);
+    expect(find.text('Notify Me When Available'), findsOneWidget);
+
+    // Tap Notify Me button
+    await tester.ensureVisible(find.text('Notify Me When Available'));
+    await tester.tap(find.text('Notify Me When Available'));
+    await tester.pumpAndSettle();
+    expect(homeController.isParcelNotified.value, true);
+    expect(find.text("You're on the Priority List! ✓"), findsOneWidget);
+
+    // Dismiss sheet
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    if (Get.isBottomSheetOpen == true) {
+      Get.back();
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('GO PARCEL • COMING SOON'), findsNothing);
+
+    // 15. Verify No-Internet Lottie Flow
+    final connectivityService = Get.find<ConnectivityService>();
+    connectivityService.isOnline.value = false;
+    connectivityService.showNoInternetPrompt();
+    await tester.pumpAndSettle();
+
+    // Verify No Internet Sheet displays with Lottie animation
+    expect(find.text('NETWORK OFFLINE'), findsOneWidget);
+    expect(find.text('No Internet Connection'), findsOneWidget);
+    expect(find.text('Retry Connection'), findsOneWidget);
+
+    // Dismiss sheet
+    Get.back();
+    await tester.pumpAndSettle();
+    expect(find.text('NETWORK OFFLINE'), findsNothing);
+
+    // Verify persistent offline banner is visible
+    expect(find.text('No internet connection. Tap to reconnect.'), findsOneWidget);
+
+    // Restore connection
+    connectivityService.isOnline.value = true;
+    await tester.pumpAndSettle();
+    expect(find.text('No internet connection. Tap to reconnect.'), findsNothing);
   });
 }

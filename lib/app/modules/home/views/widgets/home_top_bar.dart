@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../data/config/appcolor.dart';
-import '../../../../data/config/appimages.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appimages.dart';
+import '../../../../routes/app_pages.dart';
 import '../../controllers/home_controller.dart';
 
 /// Top Bar for Home Screen: GO JATRA Brand Wordmark & Notification Bell
@@ -46,7 +47,7 @@ class HomeTopBar extends GetView<HomeController> {
 
           // Notification Icon on right (touch target >= 48 dp)
           GestureDetector(
-            onTap: () {},
+            onTap: () => Get.toNamed(Routes.NOTIFICATIONS),
             behavior: HitTestBehavior.opaque,
             child: SizedBox(
               width: 44.w,

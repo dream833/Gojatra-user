@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../../controllers/home_controller.dart';
 import 'painters/map_roaming_vehicles_painter.dart';
 
@@ -13,27 +13,36 @@ import 'painters/map_roaming_vehicles_painter.dart';
 /// - Center user location: small green dot (#159447) with faint outer pulse
 /// - Roaming vehicles moving realistically along curved roads with heading orientation
 class LiveMapPreviewWidget extends GetView<HomeController> {
-  const LiveMapPreviewWidget({super.key});
+  final double? height;
+  final bool isFullScreen;
+
+  const LiveMapPreviewWidget({
+    super.key,
+    this.height,
+    this.isFullScreen = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: 170.h,
+      height: height ?? (isFullScreen ? double.infinity : 170.h),
       decoration: BoxDecoration(
         color: const Color(0xFFF1EFEA),
-        borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: AppColors.warmBeige, width: 1.0),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 16.r,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: isFullScreen ? BorderRadius.zero : BorderRadius.circular(24.r),
+        border: isFullScreen ? null : Border.all(color: AppColors.warmBeige, width: 1.0),
+        boxShadow: isFullScreen
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.04),
+                  blurRadius: 16.r,
+                  offset: const Offset(0, 4),
+                ),
+              ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(23.r),
+        borderRadius: isFullScreen ? BorderRadius.zero : BorderRadius.circular(23.r),
         child: Stack(
           children: [
             // 1. Subtle Low-Contrast City Map Canvas

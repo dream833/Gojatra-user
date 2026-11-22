@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../../controllers/home_controller.dart';
 
 /// Modal Bottom Sheet to change pickup address

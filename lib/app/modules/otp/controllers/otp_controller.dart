@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../data/config/app_config.dart';
+import 'package:gojtrauser/app/data/config/app_config.dart';
 import '../../../routes/app_pages.dart';
 
 class OtpController extends GetxController {

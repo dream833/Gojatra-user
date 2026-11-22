@@ -3,174 +3,409 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/services/location_service.dart';
+import 'package:gojtrauser/app/routes/app_pages.dart';
 import '../../controllers/home_controller.dart';
 import 'home_journey_planner_sheet.dart';
 import 'live_map_preview_widget.dart';
 
-/// Live Map Preview with Floating "Where are you going?" Search Card
+/// Full-width expansive Map & Ola-style Round Green Corner Search Section.
+/// Strictly 100% GetView (< 500 lines).
 class HomeMapSearchCard extends GetView<HomeController> {
   const HomeMapSearchCard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Total height: Map height (170 dp) + card extension below map (40 dp) = 210 dp
-    // Wrapping in a SizedBox of full height ensures Flutter's RenderBox hit-testing
-    // accurately captures all clicks on the floating search card without clipping.
+    return Column(
+      children: [
+        // 1. Expansive Live Map with Floating Controls
+        _buildExpansiveMap(context),
+
+        SizedBox(height: 12.h),
+
+        // 2. Round Green Corner "Where are you going?" Search Bar (Ola Style)
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            children: [
+              _buildRoundGreenSearchBar(context),
+
+              SizedBox(height: 10.h),
+
+              // 3. Quick Destination Recommendations Card (Ola Style)
+              _buildQuickDestinationsCard(context),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ===========================================================================
+  // 1. EXPANSIVE FULL-WIDTH LIVE MAP
+  // ===========================================================================
+  Widget _buildExpansiveMap(BuildContext context) {
+    final locationService = Get.isRegistered<LocationService>()
+        ? Get.find<LocationService>()
+        : Get.put(LocationService());
+
     return SizedBox(
-      height: 210.h,
+      height: 310.h,
+      width: double.infinity,
       child: Stack(
-        clipBehavior: Clip.none,
         children: [
-          // 2. Map Preview: Height 170 dp, Corner radius 24 dp, Light subtle city map
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 170.h,
-            child: const LiveMapPreviewWidget(),
+          // Background Live Vector Map with Roaming Vehicles
+          Positioned.fill(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24.r),
+              child: const LiveMapPreviewWidget(
+                height: double.infinity,
+                isFullScreen: true,
+              ),
+            ),
           ),
 
-          // Floating Current Location button on top-right of map
+          // Floating Top Controls over the Map
           Positioned(
-            top: 12.h,
-            right: 12.w,
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () {
-                  controller.locateCurrentPosition();
-                },
-                borderRadius: BorderRadius.circular(20.r),
-                child: Container(
-                  width: 38.w,
-                  height: 38.w,
-                  decoration: BoxDecoration(
-                    color: AppColors.softWhite,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: AppColors.warmBeige.withOpacity(0.9),
-                      width: 1.0,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.10),
-                        blurRadius: 8.r,
-                        offset: const Offset(0, 2),
+            top: 14.h,
+            left: 14.w,
+            right: 14.w,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Menu Button
+                Material(
+                  color: Colors.white,
+                  shape: const CircleBorder(),
+                  elevation: 3,
+                  shadowColor: Colors.black.withOpacity(0.18),
+                  child: InkWell(
+                    onTap: () {
+                      HapticFeedback.lightImpact();
+                      Get.toNamed(Routes.EDIT_PROFILE);
+                    },
+                    customBorder: const CircleBorder(),
+                    child: Padding(
+                      padding: EdgeInsets.all(10.r),
+                      child: Icon(
+                        Icons.menu_rounded,
+                        color: AppColors.nearBlack,
+                        size: 22.sp,
                       ),
-                    ],
-                  ),
-                  child: Center(
-                    child: Icon(
-                      Icons.my_location_rounded,
-                      size: 20.sp,
-                      color: AppColors.deepForestGreen,
                     ),
+                  ),
+                ),
+
+                // Floating Active Pickup Location Pill (Tapping goes to PickupLocationView)
+                Material(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24.r),
+                  elevation: 3,
+                  shadowColor: Colors.black.withOpacity(0.18),
+                  child: InkWell(
+                    onTap: () {
+                      HapticFeedback.lightImpact();
+                      Get.toNamed(Routes.PICKUP_LOCATION);
+                    },
+                    borderRadius: BorderRadius.circular(24.r),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 8.r,
+                            height: 8.r,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFF159447),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          SizedBox(width: 8.w),
+                          ConstrainedBox(
+                            constraints: BoxConstraints(maxWidth: 165.w),
+                            child: Obx(() => Text(
+                                  controller.pickupLocation.value,
+                                  style: TextStyle(
+                                    fontFamily: 'Manrope',
+                                    fontSize: 13.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.nearBlack,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                )),
+                          ),
+                          SizedBox(width: 6.w),
+                          Icon(
+                            Icons.favorite_border_rounded,
+                            size: 16.sp,
+                            color: AppColors.softSlate,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // Floating Locate Current Position (GPS Crosshair) Button
+          Positioned(
+            right: 14.w,
+            bottom: 60.h,
+            child: Material(
+              color: Colors.white,
+              shape: const CircleBorder(),
+              elevation: 4,
+              shadowColor: Colors.black.withOpacity(0.18),
+              child: InkWell(
+                onTap: () => controller.locateCurrentPosition(),
+                customBorder: const CircleBorder(),
+                child: Padding(
+                  padding: EdgeInsets.all(11.r),
+                  child: Icon(
+                    Icons.my_location_rounded,
+                    size: 20.sp,
+                    color: AppColors.deepForestGreen,
                   ),
                 ),
               ),
             ),
           ),
 
-          // 3. Destination Search Card: Refined sleek floating card
-          Positioned(
-            left: 12.w,
-            right: 12.w,
-            bottom: 0,
-            height: 64.h,
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () {
-                  HapticFeedback.lightImpact();
-                  HomeJourneyPlannerSheet.show(context, controller);
-                },
-                borderRadius: BorderRadius.circular(18.r),
-                child: Container(
-                  height: 64.h,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  decoration: BoxDecoration(
-                    color: AppColors.softWhite,
-                    borderRadius: BorderRadius.circular(18.r),
-                    border: Border.all(
-                      color: AppColors.warmBeige.withOpacity(0.8),
-                      width: 1.0,
+          // Floating Location GPS Disabled Warning Banner (Ola Style)
+          Obx(() {
+            if (locationService.isLocationServiceEnabled.value) {
+              return const SizedBox.shrink();
+            }
+
+            return Positioned(
+              left: 12.w,
+              right: 12.w,
+              bottom: 8.h,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF171A18), // Dark pill as in Ola screenshot
+                  borderRadius: BorderRadius.circular(24.r),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.24),
+                      blurRadius: 10.r,
+                      offset: const Offset(0, 3),
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.06),
-                        blurRadius: 16.r,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      // Search icon on left (#075B30)
-                      Icon(
-                        Iconsax.search_normal_1,
-                        size: 20.sp,
-                        color: AppColors.deepForestGreen,
-                      ),
-
-                      SizedBox(width: 12.w),
-
-                      // Vertical divider
-                      Container(
-                        width: 1.w,
-                        height: 30.h,
-                        color: AppColors.warmBeige.withOpacity(0.8),
-                      ),
-
-                      SizedBox(width: 12.w),
-
-                      // Main & Supporting Text
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Main text: refined Manrope 700, 15.5 sp
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                'Where are you going?',
-                                style: TextStyle(
-                                  fontFamily: 'Manrope',
-                                  fontSize: 15.5.sp,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.nearBlack,
-                                  letterSpacing: -0.2,
-                                  height: 1.2,
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: 1.h),
-                            // Supporting text: Manrope 500, 12 sp
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                'Search a destination',
-                                style: TextStyle(
-                                  fontFamily: 'Manrope',
-                                  fontSize: 12.sp,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.softSlate,
-                                  height: 1.2,
-                                ),
-                              ),
-                            ),
-                          ],
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Confirm your location or turn on your phone GPS for accurate pickup',
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 11.5.sp,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                          height: 1.25,
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                    SizedBox(width: 8.w),
+                    ElevatedButton(
+                      onPressed: () => locationService.promptEnableLocation(),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: AppColors.nearBlack,
+                        elevation: 0,
+                        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        minimumSize: Size(65.w, 32.h),
+                      ),
+                      child: Text(
+                        'Turn On',
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 11.5.sp,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.nearBlack,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
+            );
+          }),
+        ],
+      ),
+    );
+  }
+
+  // ===========================================================================
+  // 2. ROUND GREEN CORNER SEARCH BAR (Ola Style)
+  // ===========================================================================
+  Widget _buildRoundGreenSearchBar(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () {
+          HapticFeedback.lightImpact();
+          HomeJourneyPlannerSheet.show(context, controller);
+        },
+        borderRadius: BorderRadius.circular(32.r),
+        child: Container(
+          height: 58.h,
+          padding: EdgeInsets.symmetric(horizontal: 18.w),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(32.r),
+            border: Border.all(
+              color: const Color(0xFF00D563), // Vibrant Round Green Corner
+              width: 2.2,
             ),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF00D563).withOpacity(0.16),
+                blurRadius: 14.r,
+                offset: const Offset(0, 4),
+              ),
+              BoxShadow(
+                color: Colors.black.withOpacity(0.06),
+                blurRadius: 12.r,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Icon(
+                Iconsax.search_normal_1,
+                size: 20.sp,
+                color: AppColors.nearBlack,
+              ),
+              SizedBox(width: 14.w),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        'Where are you going?',
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 16.5.sp,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.nearBlack,
+                          letterSpacing: -0.2,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 1.h),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        'Search a destination',
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 11.5.sp,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.softSlate,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ===========================================================================
+  // 3. QUICK DESTINATIONS CARD (Ola Style)
+  // ===========================================================================
+  Widget _buildQuickDestinationsCard(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(color: AppColors.warmBeige, width: 1.0),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 10.r,
+            offset: const Offset(0, 2),
           ),
         ],
+      ),
+      child: Column(
+        children: [
+          _buildDestinationItem(
+            title: 'Howrah Railway Station, Howrah Railway Sta...',
+            onTap: () => controller.selectDestinationAndBook('Howrah Railway Station'),
+          ),
+          Divider(height: 1, thickness: 0.8, indent: 50.w, color: AppColors.warmBeige.withOpacity(0.7)),
+          _buildDestinationItem(
+            title: 'Sealdah Railway Station, Sealdah Railway St...',
+            onTap: () => controller.selectDestinationAndBook('Sealdah Railway Station'),
+          ),
+          Divider(height: 1, thickness: 0.8, indent: 50.w, color: AppColors.warmBeige.withOpacity(0.7)),
+          _buildDestinationItem(
+            title: 'Netaji Subhash Chandra Bose International A...',
+            onTap: () => controller.selectDestinationAndBook('Netaji Subhash Chandra Bose Airport'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDestinationItem({required String title, required VoidCallback onTap}) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20.r),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 13.h),
+          child: Row(
+            children: [
+              Icon(
+                Icons.location_on_outlined,
+                size: 20.sp,
+                color: AppColors.nearBlack,
+              ),
+              SizedBox(width: 14.w),
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 13.5.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.nearBlack,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 20.sp,
+                color: AppColors.nearBlack,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

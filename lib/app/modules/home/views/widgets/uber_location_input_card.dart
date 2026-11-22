@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 
 /// Uber / Ola / Rapido style Dual Location Input Card:
 /// - Green circle (Pickup) connected via vertical dotted line to Deep Green square (Drop)

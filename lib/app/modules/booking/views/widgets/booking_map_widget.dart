@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../../controllers/booking_controller.dart';
 
 /// Top Map Simulation with Stylized Road Route & Nearby Vehicle Markers
@@ -13,23 +13,16 @@ class BookingMapWidget extends GetView<BookingController> {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: 380.h,
-      decoration: BoxDecoration(
-        color: const Color(0xFFE5ECE7),
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.border,
-            width: 1.w,
-          ),
-        ),
-      ),
+      height: double.infinity,
+      color: const Color(0xFFE5ECE7),
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // Stylized Road Lines
-          CustomPaint(
-            size: Size(double.infinity, 380.h),
-            painter: _RouteMapPainter(),
+          // Stylized Road Lines covering full viewport
+          Positioned.fill(
+            child: CustomPaint(
+              painter: _RouteMapPainter(),
+            ),
           ),
 
           // Pickup Pin

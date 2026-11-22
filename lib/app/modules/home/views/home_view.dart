@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/widgets/location_status_banner.dart';
+import 'package:gojtrauser/app/widgets/no_internet_banner.dart';
 import '../../../widgets/app_confirmation_dialog.dart';
 import '../../bottom_nav/controllers/bottom_nav_controller.dart';
 import '../../bottom_nav/views/bottom_nav_view.dart';
@@ -52,6 +54,9 @@ class HomeView extends GetView<HomeController> {
               // 1. Top App Bar (GO JATRA Logo Wordmark & Notification Bell)
               const HomeTopBar(),
 
+              // Offline Alert Banner (Visible globally across all tabs)
+              const NoInternetBanner(),
+
               // 2. Scrollable Body Content / Skeleton Shimmer
               Expanded(
                 child: Obx(() {
@@ -90,6 +95,9 @@ class HomeView extends GetView<HomeController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Device Location Alert (Visible when location/GPS is OFF)
+          const LocationStatusBanner(),
+
           // Section 1: Greeting & Current Pickup Location
           const HomeGreetingHeader(),
 

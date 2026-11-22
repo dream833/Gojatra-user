@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../../controllers/booking_controller.dart';
 
 /// Bottom Sheet: Driver Assigned, Start OTP & Live Status
@@ -33,40 +33,46 @@ class BookingAssignedSheet extends GetView<BookingController> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 8.w,
-                        height: 8.w,
-                        decoration: const BoxDecoration(
-                          color: AppColors.success,
-                          shape: BoxShape.circle,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 8.w,
+                          height: 8.w,
+                          decoration: const BoxDecoration(
+                            color: AppColors.success,
+                            shape: BoxShape.circle,
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 6.w),
-                      Text(
-                        'Captain Arriving in 2 mins',
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.primaryDark,
+                        SizedBox(width: 6.w),
+                        Flexible(
+                          child: Text(
+                            'Captain Arriving in 2 mins',
+                            style: TextStyle(
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.primaryDark,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 2.h),
-                  Text(
-                    'Arriving at pickup point',
-                    style: TextStyle(
-                      fontSize: 11.sp,
-                      color: AppColors.textMuted,
+                      ],
                     ),
-                  ),
-                ],
+                    SizedBox(height: 2.h),
+                    Text(
+                      'Arriving at pickup point',
+                      style: TextStyle(
+                        fontSize: 11.sp,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                  ],
+                ),
               ),
+              SizedBox(width: 8.w),
 
               // OTP Badge
               Container(
@@ -134,12 +140,15 @@ class BookingAssignedSheet extends GetView<BookingController> {
                     children: [
                       Row(
                         children: [
-                          Text(
-                            controller.captainName.value,
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.textPrimary,
+                          Flexible(
+                            child: Text(
+                              controller.captainName.value,
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.textPrimary,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           SizedBox(width: 6.w),
@@ -153,6 +162,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                               borderRadius: BorderRadius.circular(6.r),
                             ),
                             child: Row(
+                              mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
                                   Iconsax.star,
@@ -181,6 +191,26 @@ class BookingAssignedSheet extends GetView<BookingController> {
                           fontWeight: FontWeight.w700,
                           color: AppColors.textSecondary,
                         ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      SizedBox(height: 3.h),
+                      Row(
+                        children: [
+                          Icon(Iconsax.call, size: 12.sp, color: AppColors.primary),
+                          SizedBox(width: 4.w),
+                          Flexible(
+                            child: Text(
+                              controller.captainPhone.value,
+                              style: TextStyle(
+                                fontFamily: 'Manrope',
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primary,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -189,9 +219,15 @@ class BookingAssignedSheet extends GetView<BookingController> {
                 // Call & Message Quick Actions
                 Row(
                   children: [
-                    _buildCircleActionButton(Iconsax.call, AppColors.primary),
+                    GestureDetector(
+                      onTap: () => controller.callCaptain(),
+                      child: _buildCircleActionButton(Iconsax.call, AppColors.primary),
+                    ),
                     SizedBox(width: 8.w),
-                    _buildCircleActionButton(Iconsax.message, AppColors.info),
+                    GestureDetector(
+                      onTap: () => controller.messageCaptain(),
+                      child: _buildCircleActionButton(Iconsax.message, AppColors.info),
+                    ),
                   ],
                 ),
               ],

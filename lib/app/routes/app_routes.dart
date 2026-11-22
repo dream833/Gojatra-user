@@ -8,6 +8,13 @@ abstract class Routes {
   static const OTP = _Paths.OTP;
   static const HOME = _Paths.HOME;
   static const BOOKING = _Paths.BOOKING;
+  static const SAVED_PLACES = _Paths.SAVED_PLACES;
+  static const PAYMENT_METHODS = _Paths.PAYMENT_METHODS;
+  static const EDIT_PROFILE = _Paths.EDIT_PROFILE;
+  static const NOTIFICATIONS = _Paths.NOTIFICATIONS;
+  static const PICKUP_LOCATION = _Paths.PICKUP_LOCATION;
+  static const TRIP_DETAILS = _Paths.TRIP_DETAILS;
+  static const ADD_NEW_PLACE = _Paths.ADD_NEW_PLACE;
 }
 
 abstract class _Paths {
@@ -18,4 +25,11 @@ abstract class _Paths {
   static const OTP = '/otp';
   static const HOME = '/home';
   static const BOOKING = '/booking';
+  static const SAVED_PLACES = '/saved-places';
+  static const PAYMENT_METHODS = '/payment-methods';
+  static const EDIT_PROFILE = '/edit-profile';
+  static const NOTIFICATIONS = '/notifications';
+  static const PICKUP_LOCATION = '/pickup-location';
+  static const TRIP_DETAILS = '/trip-details';
+  static const ADD_NEW_PLACE = '/add-new-place';
 }

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../../controllers/home_controller.dart';
 import 'painters/offers_art_painters.dart';
 
@@ -315,51 +315,55 @@ class HomeOffersTab extends GetView<HomeController> {
   }
 
   Widget _buildParcelOfferCard(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.h),
-      decoration: BoxDecoration(
-        color: AppColors.softWhite,
-        borderRadius: BorderRadius.circular(22.r),
-        border: Border.all(color: AppColors.warmBeige.withOpacity(0.9), width: 1.0),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '₹40 off your next parcel',
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.nearBlack,
-                    letterSpacing: -0.2,
+    return GestureDetector(
+      onTap: () => controller.showParcelComingSoon(),
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 18.h),
+        decoration: BoxDecoration(
+          color: AppColors.softWhite,
+          borderRadius: BorderRadius.circular(22.r),
+          border: Border.all(color: AppColors.warmBeige.withOpacity(0.9), width: 1.0),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '₹40 off your next parcel',
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.nearBlack,
+                      letterSpacing: -0.2,
+                    ),
                   ),
-                ),
-                SizedBox(height: 3.h),
-                Text(
-                  'On city courier orders over ₹150',
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.softSlate,
+                  SizedBox(height: 3.h),
+                  Text(
+                    'On city courier orders over ₹150',
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.softSlate,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          SizedBox(width: 12.w),
-          SizedBox(
-            width: 58.w,
-            height: 52.w,
-            child: const CustomPaint(painter: ParcelBoxIllustrationPainter()),
-          ),
-        ],
+            SizedBox(width: 12.w),
+            SizedBox(
+              width: 58.w,
+              height: 52.w,
+              child: const CustomPaint(painter: ParcelBoxIllustrationPainter()),
+            ),
+          ],
+        ),
       ),
     );
   }

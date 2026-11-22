@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../routes/app_pages.dart';
 import '../../bottom_nav/controllers/bottom_nav_controller.dart';
 import '../../home/controllers/home_controller.dart';
 import '../models/activity_ride_model.dart';
-import '../views/widgets/ride_invoice_details_sheet.dart';
 
 /// Controller for Activity Screen managing Active & Completed rides
 class ActivityController extends GetxController {
@@ -95,6 +95,6 @@ class ActivityController extends GetxController {
   }
 
   void openRideDetails(BuildContext context, ActivityRideModel ride) {
-    RideInvoiceDetailsSheet.show(context, ride);
+    Get.toNamed(Routes.TRIP_DETAILS, arguments: ride);
   }
 }

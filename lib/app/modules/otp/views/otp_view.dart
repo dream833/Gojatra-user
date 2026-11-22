@@ -3,9 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../data/config/app_typography.dart';
-import '../../../../data/config/appcolor.dart';
-import '../../../../data/config/appimages.dart';
+import 'package:gojtrauser/app/data/config/app_typography.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appimages.dart';
 import '../controllers/otp_controller.dart';
 
 class OtpView extends GetView<OtpController> {
@@ -158,6 +158,7 @@ class OtpView extends GetView<OtpController> {
                 final isBusy = controller.isVerifying.value;
 
                 return GestureDetector(
+                  key: const ValueKey('verify_otp_button'),
                   onTap: isBusy ? null : () => controller.verifyOtp(),
                   child: Container(
                     width: double.infinity,
@@ -221,6 +222,7 @@ class OtpView extends GetView<OtpController> {
       ),
       child: Center(
         child: TextField(
+          key: ValueKey('otp_box_$index'),
           controller: controller.digitControllers[index],
           focusNode: controller.focusNodes[index],
           keyboardType: TextInputType.number,

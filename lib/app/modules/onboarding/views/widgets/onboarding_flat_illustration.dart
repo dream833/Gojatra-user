@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import '../../../../data/config/appcolor.dart';
-import '../../../../data/config/appimages.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appimages.dart';
 import '../../controllers/onboarding_controller.dart';
 
 class OnboardingFlatIllustration extends GetView<OnboardingController> {

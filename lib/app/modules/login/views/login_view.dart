@@ -5,9 +5,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
-import '../../../../data/config/app_typography.dart';
-import '../../../../data/config/appcolor.dart';
-import '../../../../data/config/appimages.dart';
+import 'package:gojtrauser/app/data/config/app_typography.dart';
+import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/appimages.dart';
 import '../controllers/login_controller.dart';
 import 'widgets/otp_loading_modal.dart';
 import 'widgets/welcome_road_illustration.dart';
