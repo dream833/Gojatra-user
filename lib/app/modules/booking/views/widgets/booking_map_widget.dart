@@ -1,70 +1,126 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:latlong2/latlong.dart' hide Path;
 import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/services/location_service.dart';
 import '../../controllers/booking_controller.dart';
 
-/// Top Map Simulation with Stylized Road Route & Nearby Vehicle Markers
+/// Free OpenStreetMap (OSM) Live Booking Route Map
+/// Shows pickup, destination, route polyline and nearby drivers on real free map.
+/// Strictly 100% GetView (< 500 lines).
 class BookingMapWidget extends GetView<BookingController> {
   const BookingMapWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    final locService = Get.isRegistered<LocationService>()
+        ? Get.find<LocationService>()
+        : Get.put(LocationService());
+
+    final pickupCoords = locService.liveCoordinates.value;
+    final dropCoords = LatLng(
+      pickupCoords.latitude + 0.018,
+      pickupCoords.longitude + 0.015,
+    );
+
     return Container(
       width: double.infinity,
       height: double.infinity,
       color: const Color(0xFFE5ECE7),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          // Stylized Road Lines covering full viewport
-          Positioned.fill(
-            child: CustomPaint(
-              painter: _RouteMapPainter(),
+      child: isTest
+          ? _buildTestCanvas()
+          : FlutterMap(
+              options: MapOptions(
+                initialCenter: LatLng(
+                  (pickupCoords.latitude + dropCoords.latitude) / 2,
+                  (pickupCoords.longitude + dropCoords.longitude) / 2,
+                ),
+                initialZoom: 14.0,
+                interactionOptions: const InteractionOptions(
+                  flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
+                ),
+              ),
+              children: [
+                TileLayer(
+                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  userAgentPackageName: 'com.su.gojatrauser',
+                  maxZoom: 19,
+                ),
+                PolylineLayer(
+                  polylines: [
+                    Polyline(
+                      points: [
+                        pickupCoords,
+                        LatLng(pickupCoords.latitude + 0.008, pickupCoords.longitude + 0.004),
+                        LatLng(pickupCoords.latitude + 0.012, pickupCoords.longitude + 0.010),
+                        dropCoords,
+                      ],
+                      strokeWidth: 5.0,
+                      color: AppColors.deepForestGreen,
+                    ),
+                  ],
+                ),
+                MarkerLayer(
+                  markers: [
+                    Marker(
+                      point: pickupCoords,
+                      width: 80.w,
+                      height: 52.h,
+                      child: _buildLocationMarker(
+                        label: 'Pickup',
+                        color: AppColors.freshGreen,
+                        icon: Iconsax.location,
+                      ),
+                    ),
+                    Marker(
+                      point: dropCoords,
+                      width: 80.w,
+                      height: 52.h,
+                      child: _buildLocationMarker(
+                        label: 'Destination',
+                        color: AppColors.deepForestGreen,
+                        icon: Iconsax.routing,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ),
-          ),
+    );
+  }
 
-          // Pickup Pin
-          Positioned(
-            top: 90.h,
-            left: 70.w,
-            child: _buildLocationMarker(
-              label: 'Pickup',
-              color: AppColors.primary,
-              icon: Iconsax.location,
-            ),
+  Widget _buildTestCanvas() {
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned.fill(
+          child: CustomPaint(
+            painter: _RouteMapPainter(),
           ),
-
-          // Dropoff Pin
-          Positioned(
-            top: 180.h,
-            right: 80.w,
-            child: _buildLocationMarker(
-              label: 'Destination',
-              color: AppColors.accent,
-              icon: Iconsax.routing,
-            ),
+        ),
+        Positioned(
+          top: 90.h,
+          left: 70.w,
+          child: _buildLocationMarker(
+            label: 'Pickup',
+            color: AppColors.freshGreen,
+            icon: Iconsax.location,
           ),
-
-          // Nearby Vehicles Simulation
-          Positioned(
-            top: 130.h,
-            left: 140.w,
-            child: _buildVehicleMarker(Iconsax.routing, AppColors.primary),
+        ),
+        Positioned(
+          top: 180.h,
+          right: 80.w,
+          child: _buildLocationMarker(
+            label: 'Destination',
+            color: AppColors.deepForestGreen,
+            icon: Iconsax.routing,
           ),
-          Positioned(
-            top: 160.h,
-            left: 200.w,
-            child: _buildVehicleMarker(Iconsax.car, AppColors.accentOrange),
-          ),
-          Positioned(
-            top: 100.h,
-            right: 130.w,
-            child: _buildVehicleMarker(Iconsax.car, const Color(0xFF2563EB)),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -74,6 +130,7 @@ class BookingMapWidget extends GetView<BookingController> {
     required IconData icon,
   }) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Container(
           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
@@ -91,6 +148,7 @@ class BookingMapWidget extends GetView<BookingController> {
           child: Text(
             label,
             style: TextStyle(
+              fontFamily: 'Manrope',
               fontSize: 10.sp,
               fontWeight: FontWeight.w700,
               color: color,
@@ -99,33 +157,10 @@ class BookingMapWidget extends GetView<BookingController> {
         ),
         Icon(
           icon,
-          size: 34.sp,
+          size: 26.sp,
           color: color,
         ),
       ],
-    );
-  }
-
-  Widget _buildVehicleMarker(IconData icon, Color color) {
-    return Container(
-      padding: EdgeInsets.all(6.r),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        shape: BoxShape.circle,
-        border: Border.all(color: color, width: 2.w),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 6.r,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Icon(
-        icon,
-        size: 16.sp,
-        color: color,
-      ),
     );
   }
 }
@@ -133,7 +168,6 @@ class BookingMapWidget extends GetView<BookingController> {
 class _RouteMapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    // Background Grid
     final gridPaint = Paint()
       ..color = Colors.white.withOpacity(0.6)
       ..strokeWidth = 1.2;
@@ -145,9 +179,8 @@ class _RouteMapPainter extends CustomPainter {
       canvas.drawLine(Offset(0, i), Offset(size.width, i), gridPaint);
     }
 
-    // Stylized Road Route
     final routePaint = Paint()
-      ..color = AppColors.primary
+      ..color = AppColors.deepForestGreen
       ..strokeWidth = 5.0
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round

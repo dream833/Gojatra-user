@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/services/location_service.dart';
 import '../../controllers/home_controller.dart';
 import 'live_map_preview_widget.dart';
 
@@ -176,9 +177,22 @@ class HomeMapPinPickerSheet extends GetView {
             child: ClipRRect(
               child: Stack(
                 children: [
-                  // City Map Canvas Simulation
-                  const Positioned.fill(
-                    child: LiveMapPreviewWidget(),
+                  // Free OpenStreetMap Interactive Canvas
+                  Positioned.fill(
+                    child: LiveMapPreviewWidget(
+                      interactive: true,
+                      showCenterPin: false,
+                      onPositionChanged: (coords) async {
+                        final loc = Get.isRegistered<LocationService>()
+                            ? Get.find<LocationService>()
+                            : Get.put(LocationService());
+                        final addr = await loc.reverseGeocode(
+                          coords.latitude,
+                          coords.longitude,
+                        );
+                        selectedLocation.value = addr;
+                      },
+                    ),
                   ),
 
                   // Center Location Pin
@@ -239,15 +253,23 @@ class HomeMapPinPickerSheet extends GetView {
                     child: Material(
                       color: Colors.transparent,
                       child: InkWell(
-                        onTap: () {
+                        onTap: () async {
                           HapticFeedback.lightImpact();
-                          final homeController =
-                              Get.isRegistered<HomeController>()
-                                  ? Get.find<HomeController>()
-                                  : null;
-                          final curr = homeController?.pickupLocation.value ??
-                              'Salt Lake, Kolkata';
-                          selectedLocation.value = curr;
+                          final loc = Get.isRegistered<LocationService>()
+                              ? Get.find<LocationService>()
+                              : Get.put(LocationService());
+                          final pos = await loc.fetchOriginalLocation();
+                          if (pos != null && loc.liveAddress.value.isNotEmpty) {
+                            selectedLocation.value = loc.liveAddress.value;
+                          } else {
+                            final homeController =
+                                Get.isRegistered<HomeController>()
+                                    ? Get.find<HomeController>()
+                                    : null;
+                            selectedLocation.value =
+                                homeController?.pickupLocation.value ??
+                                    'Salt Lake Sector 1, Kolkata';
+                          }
                         },
                         borderRadius: BorderRadius.circular(24.r),
                         child: Container(

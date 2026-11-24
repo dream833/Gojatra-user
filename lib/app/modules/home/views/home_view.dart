@@ -91,36 +91,51 @@ class HomeView extends GetView<HomeController> {
   Widget _buildHomeTab() {
     return SingleChildScrollView(
       physics: const ClampingScrollPhysics(),
-      padding: EdgeInsets.fromLTRB(20.w, 4.h, 20.w, 12.h),
+      padding: EdgeInsets.only(top: 4.h, bottom: 12.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Device Location Alert (Visible when location/GPS is OFF)
-          const LocationStatusBanner(),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: const LocationStatusBanner(),
+          ),
 
           // Section 1: Greeting & Current Pickup Location
-          const HomeGreetingHeader(),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: const HomeGreetingHeader(),
+          ),
 
           SizedBox(height: 10.h),
 
-          // Section 2 & 3: Live Map Preview with Floating Search Card
+          // Section 2 & 3: Live Map Preview with Floating Search Card (Full-Width Edge-to-Edge like Ola)
           const HomeMapSearchCard(),
 
           // Spacing to category heading (16 dp)
           SizedBox(height: 16.h),
 
           // Section 4: "Choose a way to go" Horizontal Carousel
-          const HomeCategoryRail(),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: const HomeCategoryRail(),
+          ),
 
           SizedBox(height: 18.h),
 
           // Section 5: Trust Banner ("Reliable rides, clear fares.")
-          const HomeTrustBanner(),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: const HomeTrustBanner(),
+          ),
 
           SizedBox(height: 20.h),
 
           // Section 6: "Offers for you" Section
-          const HomeOffersSection(),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: const HomeOffersSection(),
+          ),
 
           SizedBox(height: 6.h),
         ],

@@ -411,5 +411,18 @@ void main() {
     connectivityService.isOnline.value = true;
     await tester.pumpAndSettle();
     expect(find.text('No internet connection. Tap to reconnect.'), findsNothing);
+
+    // 16. Verify Dedicated PlanRideView & PlanRideController Page
+    Get.toNamed(Routes.PLAN_RIDE);
+    await tester.pumpAndSettle();
+    expect(find.text('Plan your ride'), findsOneWidget);
+    expect(find.text('For me'), findsOneWidget);
+    expect(find.byType(TextField), findsNWidgets(2)); // Pickup & Drop fields
+    expect(find.text('Set on map'), findsOneWidget);
+
+    // Tap back button
+    await tester.tap(find.byKey(const ValueKey('plan_ride_back_btn')));
+    await tester.pumpAndSettle();
+    expect(find.text('Plan your ride'), findsNothing);
   });
 }

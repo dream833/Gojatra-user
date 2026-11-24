@@ -26,6 +26,8 @@ import '../modules/splash/bindings/splash_binding.dart';
 import '../modules/splash/views/splash_view.dart';
 import '../modules/trip_details/bindings/trip_details_binding.dart';
 import '../modules/trip_details/views/trip_details_view.dart';
+import '../modules/plan_ride/bindings/plan_ride_binding.dart';
+import '../modules/plan_ride/views/plan_ride_view.dart';
 
 part 'app_routes.dart';
 
@@ -111,6 +113,12 @@ class AppPages {
       name: _Paths.ADD_NEW_PLACE,
       page: () => const AddNewPlaceView(),
       binding: AddNewPlaceBinding(),
+      transition: Transition.cupertino,
+    ),
+    GetPage(
+      name: _Paths.PLAN_RIDE,
+      page: () => const PlanRideView(),
+      binding: PlanRideBinding(),
       transition: Transition.cupertino,
     ),
   ];
