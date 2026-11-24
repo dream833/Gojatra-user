@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/config/app_config.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
 import '../../../routes/app_pages.dart';
 import '../../../widgets/app_shimmer.dart';
@@ -14,7 +14,6 @@ import '../models/recent_search_model.dart';
 import '../models/ride_service_model.dart';
 import '../models/saved_place_model.dart';
 import '../models/way_to_go_category.dart';
-import '../views/widgets/home_journey_planner_sheet.dart';
 import '../views/widgets/parcel_coming_soon_sheet.dart';
 
 class HomeController extends GetxController
@@ -103,6 +102,22 @@ class HomeController extends GetxController
 
     loadHomeData();
     checkDeviceLocationStatus(showPromptIfOff: false);
+    fetchOriginalLocation();
+  }
+
+  /// Fetch user's real original location via GPS and reverse-geocode to address
+  Future<void> fetchOriginalLocation() async {
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    if (isTest) return;
+    try {
+      if (Get.isRegistered<LocationService>()) {
+        final loc = Get.find<LocationService>();
+        final pos = await loc.fetchOriginalLocation();
+        if (pos != null && loc.liveAddress.value.isNotEmpty) {
+          pickupLocation.value = loc.liveAddress.value;
+        }
+      }
+    } catch (_) {}
   }
 
   /// Automatically check if device location (GPS) is ON or OFF
@@ -183,52 +198,33 @@ class HomeController extends GetxController
   Future<void> locateCurrentPosition() async {
     final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
     if (!isTest && Get.isRegistered<LocationService>()) {
-      final isEnabled = await Get.find<LocationService>().checkLocationStatus(showPromptIfOff: true);
+      final loc = Get.find<LocationService>();
+      final isEnabled = await loc.checkLocationStatus(showPromptIfOff: true);
       if (!isEnabled) return;
+
+      final pos = await loc.fetchOriginalLocation();
+      if (pos != null && loc.liveAddress.value.isNotEmpty) {
+        pickupLocation.value = loc.liveAddress.value;
+      }
     }
 
     showCurrentLocationCallout.value = true;
     HapticFeedback.mediumImpact();
-    Get.rawSnackbar(
-      messageText: Row(
-        children: [
-          const Icon(Icons.my_location_rounded, color: Colors.white, size: 16),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              'Current location: ${pickupLocation.value}',
-              style: const TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 12.5,
-                fontWeight: FontWeight.w600,
-                color: Colors.white,
-              ),
-            ),
-          ),
-        ],
-      ),
-      backgroundColor: AppColors.nearBlack.withOpacity(0.92),
-      borderRadius: 12,
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      duration: const Duration(seconds: 3),
-      snackPosition: SnackPosition.TOP,
+    AppConfig.showSuccess(
+      title: 'Original Location Fetched',
+      message: 'Pickup set to ${pickupLocation.value}',
     );
     Future.delayed(const Duration(seconds: 4), () {
       showCurrentLocationCallout.value = false;
     });
   }
 
-  // 3. Floating "Where are you going?" search card action: opens Journey Planner
+  // 3. Floating "Where are you going?" search card action: opens Plan a Ride screen
   void openDestinationSearch({bool isChangingPickup = false}) {
-    if (Get.context != null) {
-      HomeJourneyPlannerSheet.show(
-        Get.context!,
-        this,
-        isChangingPickup: isChangingPickup,
-      );
-    } else {
-      openBooking();
-    }
+    Get.toNamed(
+      Routes.PLAN_RIDE,
+      arguments: {'isChangingPickup': isChangingPickup},
+    );
   }
 
   void selectDestinationAndBook(String destination) {

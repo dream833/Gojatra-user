@@ -1,8 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
+import 'package:latlong2/latlong.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 import 'package:gojtrauser/app/widgets/location_disabled_sheet.dart';
 
@@ -18,6 +22,11 @@ class LocationService extends GetxService with WidgetsBindingObserver {
   final isPromptOpen = false.obs;
   final currentCoordinates = ''.obs;
 
+  // Live Original Coordinates & Geocoded Address
+  final livePosition = Rxn<Position>();
+  final liveCoordinates = Rx<LatLng>(const LatLng(22.5726, 88.3639)); // Default Kolkata
+  final liveAddress = 'Salt Lake Sector 1, Kolkata'.obs;
+
   StreamSubscription<ServiceStatus>? _serviceStatusSub;
 
   @override
@@ -26,6 +35,81 @@ class LocationService extends GetxService with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _initServiceStream();
     checkLocationStatus(showPromptIfOff: false);
+    fetchOriginalLocation();
+  }
+
+  /// Query live device GPS coordinates and reverse-geocode to human address
+  Future<Position?> fetchOriginalLocation() async {
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    if (isTest) return null;
+
+    try {
+      final hasAccess = await checkLocationStatus(showPromptIfOff: false);
+      if (!hasAccess) return null;
+
+      final pos = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+        timeLimit: const Duration(seconds: 5),
+      );
+
+      livePosition.value = pos;
+      liveCoordinates.value = LatLng(pos.latitude, pos.longitude);
+      currentCoordinates.value = '${pos.latitude.toStringAsFixed(4)}, ${pos.longitude.toStringAsFixed(4)}';
+
+      final addr = await reverseGeocode(pos.latitude, pos.longitude);
+      liveAddress.value = addr;
+      return pos;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Reverse-geocode coordinates using native geocoder with OpenStreetMap fallback
+  Future<String> reverseGeocode(double lat, double lng) async {
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    if (isTest) return 'Salt Lake Sector 1, Kolkata';
+
+    // 1. Try native geocoding
+    try {
+      final placemarks = await Geocoding().placemarkFromCoordinates(lat, lng);
+      if (placemarks.isNotEmpty) {
+        final p = placemarks.first;
+        final parts = <String>[];
+        if (p.name != null && p.name!.isNotEmpty && p.name != p.street) parts.add(p.name!);
+        if (p.subLocality != null && p.subLocality!.isNotEmpty) parts.add(p.subLocality!);
+        if (p.locality != null && p.locality!.isNotEmpty) parts.add(p.locality!);
+        if (parts.isNotEmpty) return parts.join(', ');
+      }
+    } catch (_) {}
+
+    // 2. Try free OpenStreetMap Nominatim reverse geocode
+    try {
+      final uri = Uri.parse(
+        'https://nominatim.openstreetmap.org/reverse?format=json&lat=$lat&lon=$lng&zoom=18&addressdetails=1',
+      );
+      final res = await http.get(
+        uri,
+        headers: {'User-Agent': 'GoJatraUserApp/1.0.9 (com.su.gojatrauser)'},
+      ).timeout(const Duration(seconds: 3));
+
+      if (res.statusCode == 200) {
+        final data = jsonDecode(res.body);
+        final addr = data['address'] as Map<String, dynamic>?;
+        if (addr != null) {
+          final road = addr['road'] ?? addr['suburb'] ?? addr['neighbourhood'] ?? addr['amenity'];
+          final city = addr['city'] ?? addr['town'] ?? addr['county'] ?? addr['state_district'];
+          if (road != null && city != null) {
+            return '$road, $city';
+          }
+        }
+        final display = data['display_name'] as String?;
+        if (display != null && display.isNotEmpty) {
+          return display.split(',').take(3).join(', ');
+        }
+      }
+    } catch (_) {}
+
+    return 'Lat: ${lat.toStringAsFixed(4)}, Lng: ${lng.toStringAsFixed(4)}, Kolkata';
   }
 
   void _initServiceStream() {

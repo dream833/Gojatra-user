@@ -3,11 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:gojtrauser/app/data/config/app_config.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
 import 'package:gojtrauser/app/routes/app_pages.dart';
 import '../../controllers/home_controller.dart';
-import 'home_journey_planner_sheet.dart';
+import 'home_map_pin_picker_sheet.dart';
 import 'live_map_preview_widget.dart';
 
 /// Full-width expansive Map & Ola-style Round Green Corner Search Section.
@@ -42,6 +43,22 @@ class HomeMapSearchCard extends GetView<HomeController> {
     );
   }
 
+  Future<void> _openMapLocationPicker(BuildContext context) async {
+    HapticFeedback.lightImpact();
+    final res = await HomeMapPinPickerSheet.show(
+      context,
+      isPickup: true,
+      initialLocation: controller.pickupLocation.value,
+    );
+    if (res != null && res.isNotEmpty) {
+      controller.pickupLocation.value = res;
+      AppConfig.showSuccess(
+        title: 'Location Fetched from Map',
+        message: 'Pickup location set to $res',
+      );
+    }
+  }
+
   // ===========================================================================
   // 1. EXPANSIVE FULL-WIDTH LIVE MAP
   // ===========================================================================
@@ -55,10 +72,11 @@ class HomeMapSearchCard extends GetView<HomeController> {
       width: double.infinity,
       child: Stack(
         children: [
-          // Background Live Vector Map with Roaming Vehicles
+          // Background Full-Width Live Vector Map with Roaming Vehicles (Edge-to-Edge like Ola)
           Positioned.fill(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24.r),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _openMapLocationPicker(context),
               child: const LiveMapPreviewWidget(
                 height: double.infinity,
                 isFullScreen: true,
@@ -146,6 +164,45 @@ class HomeMapSearchCard extends GetView<HomeController> {
             ),
           ),
 
+          // Floating "Fetch on map" Pill on Bottom-Left
+          Positioned(
+            left: 14.w,
+            bottom: 60.h,
+            child: Material(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20.r),
+              elevation: 4,
+              shadowColor: Colors.black.withOpacity(0.18),
+              child: InkWell(
+                onTap: () => _openMapLocationPicker(context),
+                borderRadius: BorderRadius.circular(20.r),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Iconsax.map,
+                        size: 15.sp,
+                        color: AppColors.deepForestGreen,
+                      ),
+                      SizedBox(width: 6.w),
+                      Text(
+                        'Fetch on map',
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.deepForestGreen,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
           // Floating Location GPS Disabled Warning Banner (Ola Style)
           Obx(() {
             if (locationService.isLocationServiceEnabled.value) {
@@ -225,7 +282,7 @@ class HomeMapSearchCard extends GetView<HomeController> {
       child: InkWell(
         onTap: () {
           HapticFeedback.lightImpact();
-          HomeJourneyPlannerSheet.show(context, controller);
+          Get.toNamed(Routes.PLAN_RIDE);
         },
         borderRadius: BorderRadius.circular(32.r),
         child: Container(

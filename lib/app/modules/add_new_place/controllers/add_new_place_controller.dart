@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:gojtrauser/app/data/config/app_config.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
+import 'package:gojtrauser/app/modules/home/views/widgets/home_map_pin_picker_sheet.dart';
 import '../../saved_places/controllers/saved_places_controller.dart';
 import '../../saved_places/models/saved_place_model.dart';
 
@@ -116,8 +118,30 @@ class AddNewPlaceController extends GetxController {
   }
 
   /// Choose location on map
-  void chooseOnMap() {
+  Future<void> chooseOnMap([BuildContext? context]) async {
     HapticFeedback.lightImpact();
+    final ctx = context ?? Get.context;
+    if (ctx != null) {
+      final res = await HomeMapPinPickerSheet.show(
+        ctx,
+        isPickup: true,
+        initialLocation: addressController.text.isNotEmpty
+            ? addressController.text
+            : 'Salt Lake Sector 1, Kolkata',
+      );
+      if (res != null && res.isNotEmpty) {
+        addressController.text = res;
+        if (landmarkController.text.trim().isEmpty) {
+          landmarkController.text = 'Near $res Landmark';
+        }
+        AppConfig.showSuccess(
+          title: 'Location Fetched from Map',
+          message: 'Address set to $res',
+        );
+        return;
+      }
+    }
+
     addressController.text = 'Park Street Crossing, Kolkata - 700016';
     landmarkController.text = 'Opposite Flurys Bakery';
 
