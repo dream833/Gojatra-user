@@ -51,79 +51,21 @@ class NotificationsView extends GetView<NotificationsController> {
         ],
       ),
       body: SafeArea(
-        child: Column(
-          children: [
-            _buildFilterTabs(),
-            SizedBox(height: 10.h),
-            Expanded(
-              child: Obx(() {
-                final items = controller.filteredNotifications;
-                if (items.isEmpty) {
-                  return _buildEmptyState();
-                }
-                return ListView.separated(
-                  padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 8.h),
-                  itemCount: items.length,
-                  separatorBuilder: (_, _) => SizedBox(height: 12.h),
-                  itemBuilder: (context, index) {
-                    final item = items[index];
-                    return _buildNotificationCard(item);
-                  },
-                );
-              }),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFilterTabs() {
-    final tabs = ['All', 'Rides', 'Offers & Promos'];
-
-    return Container(
-      height: 42.h,
-      margin: EdgeInsets.symmetric(horizontal: 18.w, vertical: 6.h),
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: tabs.length,
-        separatorBuilder: (_, _) => SizedBox(width: 8.w),
-        itemBuilder: (context, index) {
-          return Obx(() {
-            final isSel = controller.selectedFilterIndex.value == index;
-            return GestureDetector(
-              onTap: () => controller.setFilter(index),
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 10.h),
-                decoration: BoxDecoration(
-                  color: isSel ? AppColors.deepForestGreen : AppColors.softWhite,
-                  borderRadius: BorderRadius.circular(20.r),
-                  border: Border.all(
-                    color: isSel ? AppColors.deepForestGreen : AppColors.warmBeige.withOpacity(0.8),
-                  ),
-                  boxShadow: isSel
-                      ? [
-                          BoxShadow(
-                            color: AppColors.deepForestGreen.withOpacity(0.2),
-                            blurRadius: 8.r,
-                            offset: const Offset(0, 2),
-                          ),
-                        ]
-                      : null,
-                ),
-                child: Text(
-                  tabs[index],
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.sp,
-                    fontWeight: isSel ? FontWeight.w800 : FontWeight.w600,
-                    color: isSel ? Colors.white : AppColors.softSlate,
-                  ),
-                ),
-              ),
-            );
-          });
-        },
+        child: Obx(() {
+          final items = controller.notifications;
+          if (items.isEmpty) {
+            return _buildEmptyState();
+          }
+          return ListView.separated(
+            padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 12.h),
+            itemCount: items.length,
+            separatorBuilder: (_, _) => SizedBox(height: 12.h),
+            itemBuilder: (context, index) {
+              final item = items[index];
+              return _buildNotificationCard(item);
+            },
+          );
+        }),
       ),
     );
   }
