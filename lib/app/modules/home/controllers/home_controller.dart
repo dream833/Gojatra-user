@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'package:gojtrauser/app/data/config/app_config.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
 import '../../../routes/app_pages.dart';
 import '../../../widgets/app_shimmer.dart';
+import '../../../widgets/sos_safety_sheet.dart';
 import '../models/home_mock_data.dart';
 import '../models/promo_offer_model.dart';
 import '../models/recent_search_model.dart';
@@ -342,56 +342,7 @@ class HomeController extends GetxController
   }
 
   void showSafetySheet() {
-    Get.bottomSheet(
-      Container(
-        padding: const EdgeInsets.all(24),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF075B30).withOpacity(0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Iconsax.shield_tick, color: Color(0xFF075B30), size: 28),
-                ),
-                const SizedBox(width: 12),
-                const Text(
-                  'Reliable Rides, Clear Fares',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF202522)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            const Text(
-              '• 100% verified captains with complete document screening\n'
-              '• Upfront pricing with zero hidden charges\n'
-              '• Live GPS route tracking & emergency SOS button\n'
-              '• 24/7 dedicated local Kolkata support team',
-              style: TextStyle(fontSize: 13.5, height: 1.5, color: Color(0xFF555555)),
-            ),
-            const SizedBox(height: 18),
-            ElevatedButton(
-              onPressed: () => Get.back(),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF075B30),
-                minimumSize: const Size(double.infinity, 46),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-              child: const Text('Got it', style: TextStyle(color: Colors.white)),
-            ),
-          ],
-        ),
-      ),
-    );
+    SosSafetySheet.show();
   }
 
   @override

@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:gojtrauser/app/data/config/app_config.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 import 'package:gojtrauser/app/data/services/connectivity_service.dart';
+import 'package:gojtrauser/app/data/services/language_service.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
 
 import 'app/routes/app_pages.dart';
@@ -17,6 +18,7 @@ void main() async {
   // Register permanent services
   Get.put(ConnectivityService(), permanent: true);
   Get.put(LocationService(), permanent: true);
+  Get.put(LanguageService(), permanent: true);
 
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
