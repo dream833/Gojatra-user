@@ -4,17 +4,9 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'appcolor.dart';
 
-/// Centralized Application Configuration
-/// Handles:
-/// 1. Base URLs & API endpoints
-/// 2. GetBox / Local Storage key names
-/// 3. Standardized, premium snackbar presentations matching the Go Jatra design system
 class AppConfig {
   AppConfig._();
 
-  // ===========================================================================
-  // 1. BASE URLS & API ENDPOINTS
-  // ===========================================================================
   static const String appName = 'Go Jatra';
   static const String appVersion = '1.0.0';
 

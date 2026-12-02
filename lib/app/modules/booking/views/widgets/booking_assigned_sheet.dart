@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -6,6 +7,7 @@ import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../../controllers/booking_controller.dart';
 
 /// Bottom Sheet: Driver Assigned, Start OTP & Live Status
+/// Designed with spacious, premium luxury layout (< 500 lines, 100% GetView)
 class BookingAssignedSheet extends GetView<BookingController> {
   const BookingAssignedSheet({super.key});
 
@@ -14,25 +16,37 @@ class BookingAssignedSheet extends GetView<BookingController> {
     return Container(
       key: const ValueKey('assigned_sheet'),
       width: double.infinity,
-      padding: EdgeInsets.all(20.r),
+      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(32.r)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.12),
-            blurRadius: 24.r,
-            offset: const Offset(0, -6),
+            color: Colors.black.withOpacity(0.14),
+            blurRadius: 28.r,
+            offset: const Offset(0, -8),
           ),
         ],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Captain Arriving Header & OTP
+          // Drag handle
+          Container(
+            width: 44.w,
+            height: 4.5.h,
+            margin: EdgeInsets.only(bottom: 14.h),
+            decoration: BoxDecoration(
+              color: AppColors.warmBeige,
+              borderRadius: BorderRadius.circular(3.r),
+            ),
+          ),
+
+          // Captain Arriving Status Header & OTP Badge
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              // Pulse Indicator & Status text
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,66 +54,109 @@ class BookingAssignedSheet extends GetView<BookingController> {
                     Row(
                       children: [
                         Container(
-                          width: 8.w,
-                          height: 8.w,
-                          decoration: const BoxDecoration(
-                            color: AppColors.success,
+                          width: 12.w,
+                          height: 12.w,
+                          decoration: BoxDecoration(
                             shape: BoxShape.circle,
+                            color: AppColors.deepForestGreen.withOpacity(0.2),
+                          ),
+                          child: Center(
+                            child: Container(
+                              width: 7.w,
+                              height: 7.w,
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: AppColors.deepForestGreen,
+                              ),
+                            ),
                           ),
                         ),
-                        SizedBox(width: 6.w),
+                        SizedBox(width: 8.w),
                         Flexible(
                           child: Text(
                             'Captain Arriving in 2 mins',
                             style: TextStyle(
-                              fontSize: 14.sp,
+                              fontFamily: 'Manrope',
+                              fontSize: 15.5.sp,
                               fontWeight: FontWeight.w800,
-                              color: AppColors.primaryDark,
+                              color: AppColors.nearBlack,
+                              letterSpacing: -0.3,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(height: 2.h),
-                    Text(
-                      'Arriving at pickup point',
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        color: AppColors.textMuted,
+                    SizedBox(height: 3.h),
+                    Padding(
+                      padding: EdgeInsets.only(left: 20.w),
+                      child: Text(
+                        'Arriving at pickup point • 450m away',
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.softSlate,
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
                 ),
               ),
-              SizedBox(width: 8.w),
 
-              // OTP Badge
+              SizedBox(width: 10.w),
+
+              // Prominent Luxury OTP Box
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                width: 86.w,
+                padding: EdgeInsets.symmetric(vertical: 8.h),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryLight,
-                  borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(color: AppColors.primary.withOpacity(0.3)),
+                  gradient: LinearGradient(
+                    colors: [
+                      const Color(0xFFF0FDF4),
+                      AppColors.deepForestGreen.withOpacity(0.08),
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: AppColors.deepForestGreen.withOpacity(0.35),
+                    width: 1.2.w,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.deepForestGreen.withOpacity(0.06),
+                      blurRadius: 10.r,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
                 ),
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       'START OTP',
                       style: TextStyle(
-                        fontSize: 9.sp,
+                        fontFamily: 'Manrope',
+                        fontSize: 9.5.sp,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.primaryDark,
-                        letterSpacing: 0.5,
+                        color: AppColors.deepForestGreen,
+                        letterSpacing: 1.2,
                       ),
                     ),
-                    Text(
-                      controller.otp.value,
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.primary,
-                        letterSpacing: 1.5,
+                    SizedBox(height: 2.h),
+                    Obx(
+                      () => Text(
+                        controller.otp.value,
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.deepForestGreen,
+                          letterSpacing: 2.5,
+                        ),
                       ),
                     ),
                   ],
@@ -110,30 +167,89 @@ class BookingAssignedSheet extends GetView<BookingController> {
 
           SizedBox(height: 16.h),
 
-          // Captain Details Card
+          // Spacious & Premium Captain Details Card
           Container(
-            padding: EdgeInsets.all(12.r),
+            padding: EdgeInsets.all(14.r),
             decoration: BoxDecoration(
-              color: AppColors.surfaceMuted,
-              borderRadius: BorderRadius.circular(16.r),
-              border: Border.all(color: AppColors.border, width: 1.w),
+              color: const Color(0xFFFAF9F6),
+              borderRadius: BorderRadius.circular(22.r),
+              border: Border.all(
+                color: AppColors.warmBeige.withOpacity(0.9),
+                width: 1.w,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.04),
+                  blurRadius: 12.r,
+                  offset: const Offset(0, 4),
+                ),
+              ],
             ),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // Captain Avatar
-                CircleAvatar(
-                  radius: 24.r,
-                  backgroundColor: AppColors.primary,
-                  child: Text(
-                    controller.captainName.value[0],
-                    style: TextStyle(
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.white,
+                // Larger Captain Avatar with Verified Badge
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      width: 52.r,
+                      height: 52.r,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF0A6838), AppColors.deepForestGreen],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        border: Border.all(color: Colors.white, width: 2.w),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.deepForestGreen.withOpacity(0.2),
+                            blurRadius: 6.r,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Center(
+                        child: Obx(
+                          () => Text(
+                            controller.captainName.value.isNotEmpty
+                                ? controller.captainName.value[0]
+                                : 'C',
+                            style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontSize: 20.sp,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                    // Verified badge
+                    Positioned(
+                      bottom: -1.h,
+                      right: -2.w,
+                      child: Container(
+                        padding: EdgeInsets.all(1.5.r),
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.verified_rounded,
+                          size: 15.sp,
+                          color: const Color(0xFF2563EB),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
+
                 SizedBox(width: 12.w),
+
+                // Captain Name, Rating & Vehicle
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,41 +257,51 @@ class BookingAssignedSheet extends GetView<BookingController> {
                       Row(
                         children: [
                           Flexible(
-                            child: Text(
-                              controller.captainName.value,
-                              style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.textPrimary,
+                            child: Obx(
+                              () => Text(
+                                controller.captainName.value,
+                                style: TextStyle(
+                                  fontFamily: 'Manrope',
+                                  fontSize: 15.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.nearBlack,
+                                ),
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           SizedBox(width: 6.w),
+                          // Rating pill
                           Container(
                             padding: EdgeInsets.symmetric(
                               horizontal: 6.w,
                               vertical: 2.h,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.accentYellow.withOpacity(0.2),
+                              color: const Color(0xFFFEF3C7),
                               borderRadius: BorderRadius.circular(6.r),
+                              border: Border.all(
+                                color: const Color(0xFFF59E0B).withOpacity(0.3),
+                              ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  Iconsax.star,
-                                  size: 12.sp,
+                                  Iconsax.star1,
+                                  size: 11.sp,
                                   color: const Color(0xFFD97706),
                                 ),
                                 SizedBox(width: 2.w),
-                                Text(
-                                  controller.captainRating.value.toString(),
-                                  style: TextStyle(
-                                    fontSize: 10.sp,
-                                    fontWeight: FontWeight.w800,
-                                    color: const Color(0xFFD97706),
+                                Obx(
+                                  () => Text(
+                                    '${controller.captainRating.value}',
+                                    style: TextStyle(
+                                      fontFamily: 'Manrope',
+                                      fontSize: 10.5.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: const Color(0xFFB45309),
+                                    ),
                                   ),
                                 ),
                               ],
@@ -183,50 +309,79 @@ class BookingAssignedSheet extends GetView<BookingController> {
                           ),
                         ],
                       ),
-                      SizedBox(height: 2.h),
-                      Text(
-                        '${controller.selectedService.value.name} • ${controller.vehicleNumber.value}',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textSecondary,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      SizedBox(height: 3.h),
-                      Row(
-                        children: [
-                          Icon(Iconsax.call, size: 12.sp, color: AppColors.primary),
-                          SizedBox(width: 4.w),
-                          Flexible(
-                            child: Text(
-                              controller.captainPhone.value,
-                              style: TextStyle(
-                                fontFamily: 'Manrope',
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
+
+                      SizedBox(height: 4.h),
+
+                      // Vehicle Name & Plate
+                      Obx(
+                        () => Text(
+                          '${controller.selectedService.value.name} • ${controller.vehicleNumber.value}',
+                          style: TextStyle(
+                            fontFamily: 'Manrope',
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.softSlate,
                           ),
-                        ],
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+
+                      SizedBox(height: 4.h),
+
+                      // Phone display
+                      GestureDetector(
+                        onTap: () => controller.callCaptain(),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Iconsax.call,
+                              size: 12.sp,
+                              color: AppColors.deepForestGreen,
+                            ),
+                            SizedBox(width: 4.w),
+                            Flexible(
+                              child: Obx(
+                                () => Text(
+                                  controller.captainPhone.value,
+                                  style: TextStyle(
+                                    fontFamily: 'Manrope',
+                                    fontSize: 11.5.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.deepForestGreen,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
                 ),
 
-                // Call & Message Quick Actions
+                SizedBox(width: 8.w),
+
+                // Call & Message Quick Actions (Bigger buttons)
                 Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    GestureDetector(
-                      onTap: () => controller.callCaptain(),
-                      child: _buildCircleActionButton(Iconsax.call, AppColors.primary),
+                    _buildActionCircle(
+                      icon: Iconsax.call,
+                      color: AppColors.deepForestGreen,
+                      onTap: () {
+                        HapticFeedback.lightImpact();
+                        controller.callCaptain();
+                      },
                     ),
-                    SizedBox(width: 8.w),
-                    GestureDetector(
-                      onTap: () => controller.messageCaptain(),
-                      child: _buildCircleActionButton(Iconsax.message, AppColors.info),
+                    SizedBox(width: 6.w),
+                    _buildActionCircle(
+                      icon: Iconsax.message,
+                      color: const Color(0xFF2563EB),
+                      onTap: () {
+                        HapticFeedback.lightImpact();
+                        controller.messageCaptain();
+                      },
                     ),
                   ],
                 ),
@@ -234,26 +389,66 @@ class BookingAssignedSheet extends GetView<BookingController> {
             ),
           ),
 
-          SizedBox(height: 16.h),
+          SizedBox(height: 14.h),
 
-          // Cancel Action
+          // Security & Safety assurance line
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+            decoration: BoxDecoration(
+              color: AppColors.stone.withOpacity(0.6),
+              borderRadius: BorderRadius.circular(12.r),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Iconsax.shield_tick,
+                  size: 16.sp,
+                  color: AppColors.deepForestGreen,
+                ),
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: Text(
+                    'Trip protected by GoJatra Safety Shield • SOS 24/7',
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 11.5.sp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.nearBlack,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          SizedBox(height: 14.h),
+
+          // Cancel Action: opens CancelRideReasonSheet
           GestureDetector(
-            onTap: () => controller.cancelBooking(),
+            onTap: () {
+              HapticFeedback.mediumImpact();
+              controller.openCancelReasonSheet();
+            },
             child: Container(
               width: double.infinity,
-              height: 46.h,
+              height: 48.h,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(14.r),
-                border: Border.all(color: AppColors.error.withOpacity(0.4), width: 1.w),
+                borderRadius: BorderRadius.circular(16.r),
+                border: Border.all(
+                  color: const Color(0xFFEF4444).withOpacity(0.4),
+                  width: 1.2.w,
+                ),
               ),
               child: Center(
                 child: Text(
                   'Cancel Ride',
                   style: TextStyle(
-                    fontSize: 13.sp,
+                    fontFamily: 'Manrope',
+                    fontSize: 14.sp,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.error,
+                    color: const Color(0xFFDC2626),
                   ),
                 ),
               ),
@@ -264,19 +459,30 @@ class BookingAssignedSheet extends GetView<BookingController> {
     );
   }
 
-  Widget _buildCircleActionButton(IconData icon, Color color) {
-    return Container(
-      width: 38.w,
-      height: 38.w,
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
-        shape: BoxShape.circle,
-      ),
-      child: Center(
-        child: Icon(
-          icon,
-          size: 18.sp,
-          color: color,
+  Widget _buildActionCircle({
+    required IconData icon,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 40.r,
+        height: 40.r,
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.12),
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: color.withOpacity(0.2),
+            width: 1.w,
+          ),
+        ),
+        child: Center(
+          child: Icon(
+            icon,
+            size: 18.sp,
+            color: color,
+          ),
         ),
       ),
     );

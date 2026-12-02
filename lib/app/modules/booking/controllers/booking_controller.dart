@@ -7,6 +7,7 @@ import 'package:gojtrauser/app/data/config/appcolor.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
 import '../../home/models/ride_service_model.dart';
 import '../models/ride_booking_model.dart';
+import '../views/widgets/cancel_ride_reason_sheet.dart';
 
 class BookingController extends GetxController {
   final pickupAddress = 'Block EP, Sector V, Salt Lake City'.obs;
@@ -24,6 +25,19 @@ class BookingController extends GetxController {
   final vehicleNumber = 'WB 08 BD 4912'.obs;
   final captainRating = 4.92.obs;
   final totalTrips = 8350.obs;
+
+  // Cancellation state
+  final selectedCancelReason = 'Driver is taking too long to arrive'.obs;
+  final otherCancelReasonController = TextEditingController();
+  final List<String> cancelReasons = [
+    'Driver is taking too long to arrive',
+    'Driver asked to pay extra / offline cash',
+    'Driver requested to cancel',
+    'Driver moving in wrong direction',
+    'Changed my mind / plan changed',
+    'Booked another ride / cab by mistake',
+    'Other reason',
+  ];
 
   Timer? _searchTimer;
 
@@ -118,6 +132,28 @@ class BookingController extends GetxController {
   void cancelBooking() {
     _searchTimer?.cancel();
     bookingStatus.value = RideBookingStatus.idle;
+  }
+
+  void openCancelReasonSheet() {
+    CancelRideReasonSheet.show();
+  }
+
+  void confirmCancellation() {
+    _searchTimer?.cancel();
+    bookingStatus.value = RideBookingStatus.idle;
+    if (Get.isBottomSheetOpen == true) {
+      Get.back();
+    }
+    Get.snackbar(
+      'Ride Cancelled',
+      'Reason: ${selectedCancelReason.value}',
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: AppColors.nearBlack,
+      colorText: Colors.white,
+      margin: EdgeInsets.all(16.r),
+      duration: const Duration(seconds: 3),
+      icon: const Icon(Icons.info_outline, color: Colors.white),
+    );
   }
 
   void switchPaymentMethod(String method) {
@@ -329,6 +365,7 @@ class BookingController extends GetxController {
   @override
   void onClose() {
     _searchTimer?.cancel();
+    otherCancelReasonController.dispose();
     super.onClose();
   }
 }
