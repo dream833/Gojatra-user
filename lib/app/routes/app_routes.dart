@@ -16,6 +16,7 @@ abstract class Routes {
   static const TRIP_DETAILS = _Paths.TRIP_DETAILS;
   static const ADD_NEW_PLACE = _Paths.ADD_NEW_PLACE;
   static const PLAN_RIDE = _Paths.PLAN_RIDE;
+  static const LANGUAGE_SELECTION = _Paths.LANGUAGE_SELECTION;
 }
 
 abstract class _Paths {
@@ -34,4 +35,5 @@ abstract class _Paths {
   static const TRIP_DETAILS = '/trip-details';
   static const ADD_NEW_PLACE = '/add-new-place';
   static const PLAN_RIDE = '/plan-ride';
+  static const LANGUAGE_SELECTION = '/language-selection';
 }

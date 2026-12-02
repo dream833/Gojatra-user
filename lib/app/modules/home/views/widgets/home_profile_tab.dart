@@ -3,8 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/services/language_service.dart';
 import '../../../../routes/app_pages.dart';
 import '../../../../widgets/app_confirmation_dialog.dart';
+import '../../../../widgets/sos_safety_sheet.dart';
 import '../../controllers/home_controller.dart';
 
 /// Complete Profile & Account Tab matching GO JATRA visual specification:
@@ -235,8 +237,69 @@ class HomeProfileTab extends GetView<HomeController> {
             onTap: () => Get.toNamed(Routes.PAYMENT_METHODS),
           ),
           _buildDivider(),
+          _buildLanguageRow(),
+          _buildDivider(),
           _buildNotificationToggleRow(),
         ],
+      ),
+    );
+  }
+
+  Widget _buildLanguageRow() {
+    final languageService = Get.isRegistered<LanguageService>()
+        ? Get.find<LanguageService>()
+        : Get.put(LanguageService(), permanent: true);
+
+    return GestureDetector(
+      onTap: () => Get.toNamed(
+        Routes.LANGUAGE_SELECTION,
+        arguments: {'fromProfile': true},
+      ),
+      behavior: HitTestBehavior.opaque,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        child: Row(
+          children: [
+            Icon(Iconsax.global, color: AppColors.deepForestGreen, size: 22.sp),
+            SizedBox(width: 14.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Select language',
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 14.5.sp,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.nearBlack,
+                    ),
+                  ),
+                  SizedBox(height: 2.h),
+                  Obx(() {
+                    final lang = languageService.selectedLanguageName.value;
+                    final isDefault =
+                        languageService.selectedLanguageCode.value == 'en';
+                    return Text(
+                      isDefault ? '$lang (Default)' : '$lang • App in English',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.softSlate,
+                      ),
+                    );
+                  }),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: AppColors.softSlate,
+              size: 20.sp,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -300,7 +363,15 @@ class HomeProfileTab extends GetView<HomeController> {
           _buildActionRow(
             icon: Iconsax.shield_tick,
             title: 'Safety centre',
+            subtitle: '100% safety • SOS 112 & 1800916897',
             onTap: () => controller.showSafetySheet(),
+          ),
+          _buildDivider(),
+          _buildActionRow(
+            icon: Iconsax.document_text,
+            title: 'Grievance',
+            subtitle: 'Call Grievance Officer • 7003318440',
+            onTap: () => SosSafetySheet.showGrievance(),
           ),
           _buildDivider(),
           _buildActionRow(
@@ -388,41 +459,16 @@ class HomeProfileTab extends GetView<HomeController> {
 
 
   void _showSupportModal(BuildContext context) {
-    _showSimpleInfoModal('Help & Support', 'Reach out to 24x7 customer assistance or browse ride FAQs.');
+    SosSafetySheet.showInfo(
+      'Help & Support',
+      'Reach out to 24x7 customer assistance or browse ride FAQs.',
+    );
   }
 
   void _showPrivacyModal(BuildContext context) {
-    _showSimpleInfoModal('Privacy & Permissions', 'Review location, camera, and notification permissions.');
-  }
-
-  void _showSimpleInfoModal(String title, String description) {
-    Get.bottomSheet(
-      Container(
-        padding: EdgeInsets.all(24.r),
-        decoration: BoxDecoration(
-          color: AppColors.softWhite,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: TextStyle(fontFamily: 'Manrope', fontSize: 18.sp, fontWeight: FontWeight.w800, color: AppColors.nearBlack)),
-            SizedBox(height: 10.h),
-            Text(description, style: TextStyle(fontFamily: 'Manrope', fontSize: 13.5.sp, color: AppColors.softSlate, height: 1.4)),
-            SizedBox(height: 20.h),
-            ElevatedButton(
-              onPressed: () => Get.back(),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.deepForestGreen,
-                minimumSize: Size(double.infinity, 48.h),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
-              ),
-              child: const Text('Close', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700, color: Colors.white)),
-            ),
-          ],
-        ),
-      ),
+    SosSafetySheet.showInfo(
+      'Privacy & Permissions',
+      'Review location, camera, and notification permissions.',
     );
   }
 

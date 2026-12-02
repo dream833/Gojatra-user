@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/widgets/sos_safety_sheet.dart';
 import '../controllers/booking_controller.dart';
 import '../models/ride_booking_model.dart';
 import 'widgets/booking_assigned_sheet.dart';
@@ -68,36 +69,39 @@ class BookingView extends GetView<BookingController> {
                         ),
                       ),
                     ),
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.08),
-                            blurRadius: 10.r,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Iconsax.shield_tick,
-                            size: 16.sp,
-                            color: AppColors.primary,
-                          ),
-                          SizedBox(width: 6.w),
-                          Text(
-                            'SOS & Safety',
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primaryDark,
+                    GestureDetector(
+                      onTap: () => SosSafetySheet.show(),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20.r),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.08),
+                              blurRadius: 10.r,
+                              offset: const Offset(0, 3),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Iconsax.shield_tick,
+                              size: 16.sp,
+                              color: AppColors.primary,
+                            ),
+                            SizedBox(width: 6.w),
+                            Text(
+                              'SOS & Safety',
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.primaryDark,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],

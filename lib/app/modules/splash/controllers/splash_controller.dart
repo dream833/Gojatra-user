@@ -85,7 +85,7 @@ class SplashController extends GetxController with GetSingleTickerProviderStateM
   // Show splash for roughly 1–1.5 seconds while app initializes
   void _navigateToNext() {
     _navigationTimer = Timer(const Duration(milliseconds: 1350), () {
-      Get.offNamed(Routes.ONBOARDING);
+      Get.offNamed(Routes.LANGUAGE_SELECTION);
     });
   }
 
