@@ -16,8 +16,12 @@ import '../modules/onboarding/bindings/onboarding_binding.dart';
 import '../modules/onboarding/views/onboarding_view.dart';
 import '../modules/otp/bindings/otp_binding.dart';
 import '../modules/otp/views/otp_view.dart';
+import '../modules/register/bindings/register_binding.dart';
+import '../modules/register/views/register_view.dart';
 import '../modules/payment_methods/bindings/payment_methods_binding.dart';
 import '../modules/payment_methods/views/payment_methods_view.dart';
+import '../modules/wallet/bindings/wallet_binding.dart';
+import '../modules/wallet/views/wallet_view.dart';
 import '../modules/saved_places/bindings/saved_places_binding.dart';
 import '../modules/saved_places/views/saved_places_view.dart';
 import '../modules/add_new_place/bindings/add_new_place_binding.dart';
@@ -64,6 +68,12 @@ class AppPages {
       transition: Transition.rightToLeft,
     ),
     GetPage(
+      name: _Paths.REGISTER,
+      page: () => const RegisterView(),
+      binding: RegisterBinding(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage(
       name: _Paths.HOME,
       page: () => const HomeView(),
       binding: HomeBinding(),
@@ -85,6 +95,12 @@ class AppPages {
       name: _Paths.PAYMENT_METHODS,
       page: () => const PaymentMethodsView(),
       binding: PaymentMethodsBinding(),
+      transition: Transition.cupertino,
+    ),
+    GetPage(
+      name: _Paths.WALLET,
+      page: () => const WalletView(),
+      binding: WalletBinding(),
       transition: Transition.cupertino,
     ),
     GetPage(

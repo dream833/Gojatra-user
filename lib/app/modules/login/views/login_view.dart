@@ -137,24 +137,7 @@ class LoginView extends GetView<LoginController> {
             ),
           ),
 
-          // Primary button → secondary action: 24 dp
-          SizedBox(height: 24.h),
-
-          // Secondary action: Copy "I already have an account" / Text-only / Height 48 dp min target / #075B30
-          GestureDetector(
-            onTap: () => controller.goToPhoneInput(),
-            child: Container(
-              width: double.infinity,
-              height: 48.h, // Minimum tap target: 48 dp high
-              alignment: Alignment.center,
-              child: Text(
-                'I already have an account',
-                style: AppTypography.secondaryAction(color: AppColors.primary),
-              ),
-            ),
-          ),
-
-          // Secondary action → legal copy: 32 dp
+          // Primary button → legal copy: 32 dp
           SizedBox(height: 32.h),
 
           // Legal copy: Manrope 500 / 12 sp / Line height 18 sp / Links in green underlined
@@ -201,31 +184,11 @@ class LoginView extends GetView<LoginController> {
           // Header top: 24 px from safe area
           SizedBox(height: 24.h),
 
-          // Header height: 48 px (Back arrow + Centered Logo)
+          // Header height: 48 px (Centered Logo)
           SizedBox(
             height: 48.h,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: GestureDetector(
-                    onTap: () => controller.backToWelcome(),
-                    behavior: HitTestBehavior.opaque,
-                    child: Container(
-                      width: 44.w,
-                      height: 48.h,
-                      alignment: Alignment.centerLeft,
-                      child: Icon(
-                        Iconsax.arrow_left,
-                        size: 24.sp,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                  ),
-                ),
-                _buildWelcomeBrandHeader(),
-              ],
+            child: Center(
+              child: _buildWelcomeBrandHeader(),
             ),
           ),
 

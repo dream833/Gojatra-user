@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/function/dio_function/app_config.dart';
 import '../routes/app_pages.dart';
 
 /// Ultra-Premium Modal Confirmation Dialog for GO JATRA:
@@ -48,6 +49,8 @@ class AppConfirmationDialog extends GetView {
         confirmText: 'Log out',
         confirmColor: const Color(0xFFD32F2F),
         onConfirm: () {
+          getBox.remove(USER_TOKEN);
+          getBox.write(IS_USER_LOGGED_IN, false);
           Get.back();
           Get.offAllNamed(Routes.LOGIN);
         },
@@ -66,8 +69,7 @@ class AppConfirmationDialog extends GetView {
         iconColor: AppColors.deepForestGreen,
         badgeBgColor: AppColors.stone,
         title: 'Exit GO JATRA?',
-        message:
-            'Are you sure you want to exit the app? Your active ride preferences will be saved.',
+        message: 'Are you sure you want to exit the app?',
         confirmText: 'Exit App',
         confirmColor: AppColors.deepForestGreen,
         onConfirm: () {

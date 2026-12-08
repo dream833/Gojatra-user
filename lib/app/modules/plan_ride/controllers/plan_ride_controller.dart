@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:gojtrauser/app/data/config/app_config.dart';
+import 'package:gojtrauser/app/data/function/dio_function/app_config.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
 import 'package:gojtrauser/app/modules/home/controllers/home_controller.dart';
 import 'package:gojtrauser/app/modules/home/views/widgets/home_map_pin_picker_sheet.dart';

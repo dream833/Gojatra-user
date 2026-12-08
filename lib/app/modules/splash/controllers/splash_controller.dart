@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:gojtrauser/app/data/function/dio_function/app_config.dart';
+import 'package:gojtrauser/app/data/function/dio_function/my_dio.dart';
 import '../../../routes/app_pages.dart';
 import '../models/splash_feature_model.dart';
 
@@ -84,8 +86,32 @@ class SplashController extends GetxController with GetSingleTickerProviderStateM
 
   // Show splash for roughly 1–1.5 seconds while app initializes
   void _navigateToNext() {
-    _navigationTimer = Timer(const Duration(milliseconds: 1350), () {
-      Get.offNamed(Routes.LANGUAGE_SELECTION);
+    _navigationTimer = Timer(const Duration(milliseconds: 1350), () async {
+      final isLoggedIn = getBox.read(IS_USER_LOGGED_IN) == true;
+      final token = (getBox.read(USER_TOKEN) ?? '').toString();
+      if (isLoggedIn && token.isNotEmpty) {
+        final response = await dioPost(
+          endUrl: 'user/auth/refresh',
+          isJson: true,
+        );
+        final body = response.data;
+        if (response.statusCode == 200 && body is Map && body['success'] == true) {
+          final data = body['data'] is Map ? body['data'] as Map : {};
+          final newToken = data['token']?.toString() ?? '';
+          if (newToken.isNotEmpty) {
+            getBox.write(USER_TOKEN, newToken);
+          }
+          Get.offAllNamed(Routes.HOME);
+        } else if (response.statusCode == 401) {
+          getBox.remove(USER_TOKEN);
+          getBox.write(IS_USER_LOGGED_IN, false);
+          Get.offAllNamed(Routes.LOGIN);
+        } else {
+          Get.offAllNamed(Routes.HOME);
+        }
+      } else {
+        Get.offNamed(Routes.LANGUAGE_SELECTION);
+      }
     });
   }
 

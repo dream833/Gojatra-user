@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'package:gojtrauser/app/data/config/app_config.dart';
+import 'package:gojtrauser/app/data/function/dio_function/app_config.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
 import '../../../routes/app_pages.dart';
 import '../../../widgets/app_shimmer.dart';
@@ -34,12 +34,14 @@ class HomeController extends GetxController
 
   String get greetingText {
     final hour = DateTime.now().hour;
-    if (hour < 12) {
+    if (hour >= 5 && hour < 12) {
       return 'Good morning, ${userName.value}';
-    } else if (hour < 17) {
+    } else if (hour >= 12 && hour < 17) {
       return 'Good afternoon, ${userName.value}';
-    } else {
+    } else if (hour >= 17 && hour < 21) {
       return 'Good evening, ${userName.value}';
+    } else {
+      return 'Good night, ${userName.value}';
     }
   }
 

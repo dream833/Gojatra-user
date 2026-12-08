@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:gojtrauser/app/data/config/app_config.dart';
+import 'package:gojtrauser/app/data/function/dio_function/app_config.dart';
+import 'package:gojtrauser/app/data/function/dio_function/my_dio.dart';
 import '../../../routes/app_pages.dart';
 
 class OtpController extends GetxController {
@@ -30,9 +31,19 @@ class OtpController extends GetxController {
       if (args['phone'] != null) {
         phoneNumber.value = args['phone'].toString();
       }
+      final devOtp = args['otp']?.toString().trim() ?? '';
+      _fillOtpDigits(devOtp);
     }
 
     _startResendTimer();
+  }
+
+  void _fillOtpDigits(String otp) {
+    if (otp.length == 4) {
+      for (int i = 0; i < 4; i++) {
+        digitControllers[i].text = otp[i];
+      }
+    }
   }
 
   void _startResendTimer() {
@@ -69,7 +80,7 @@ class OtpController extends GetxController {
     return digitControllers.map((c) => c.text).join();
   }
 
-  void resendOtp() {
+  Future<void> resendOtp() async {
     if (!canResend.value) return;
 
     for (var c in digitControllers) {
@@ -78,10 +89,29 @@ class OtpController extends GetxController {
     focusNodes[0].requestFocus();
     _startResendTimer();
 
-    AppConfig.showSuccess(
-      title: 'Code Resent',
-      message: 'A new 4-digit verification code was sent to ${formattedPhone.value}',
+    final response = await dioPost(
+      endUrl: 'user/auth/check_user',
+      data: {'phone': phoneNumber.value},
+      isJson: true,
     );
+
+    final body = response.data;
+    if (response.statusCode == 200 && body is Map && body['success'] == true) {
+      final data = body['data'] is Map ? body['data'] as Map : {};
+      final otp = data['otp']?.toString().trim() ?? '';
+      _fillOtpDigits(otp);
+      AppConfig.showSuccess(
+        title: 'Code Resent',
+        message: otp.isNotEmpty
+            ? 'Your new Dev OTP is $otp'
+            : 'A new 4-digit verification code was sent to ${formattedPhone.value}',
+      );
+    } else {
+      final msg = (body is Map && body['message'] != null)
+          ? body['message'].toString()
+          : 'Failed to resend code.';
+      AppConfig.showError(title: 'Error', message: msg);
+    }
   }
 
   Future<void> verifyOtp() async {
@@ -95,11 +125,51 @@ class OtpController extends GetxController {
     }
 
     isVerifying.value = true;
-    await Future.delayed(const Duration(milliseconds: 650));
+    final response = await dioPost(
+      endUrl: 'user/auth/verify_otp',
+      data: {
+        'phone': phoneNumber.value,
+        'otp': code,
+      },
+      isJson: true,
+    );
     isVerifying.value = false;
 
-    // Transition successfully into Home
-    Get.offAllNamed(Routes.HOME);
+    final body = response.data;
+    if (response.statusCode == 200 && body is Map && body['success'] == true) {
+      final data = body['data'] is Map ? body['data'] as Map : {};
+      final isRegistered = data['is_registered'] == true;
+
+      if (isRegistered) {
+        final token = data['token']?.toString() ?? '';
+        final user = data['user'] is Map ? data['user'] as Map : {};
+        getBox.write(USER_TOKEN, token);
+        getBox.write(IS_USER_LOGGED_IN, true);
+        if (user['id'] != null) getBox.write(USER_ID, user['id']);
+        if (user['name'] != null) getBox.write(USER_NAME, user['name'].toString());
+        if (user['email'] != null) getBox.write(USER_EMAIL, user['email'].toString());
+        if (user['phone'] != null) getBox.write(USER_PHONE, user['phone'].toString());
+
+        Get.offAllNamed(Routes.HOME);
+      } else {
+        Get.toNamed(
+          Routes.REGISTER,
+          arguments: {
+            'phone': phoneNumber.value,
+            'otp': code,
+            'formatted': formattedPhone.value,
+          },
+        );
+      }
+    } else {
+      final msg = (body is Map && body['message'] != null)
+          ? body['message'].toString()
+          : 'Invalid or expired OTP.';
+      AppConfig.showError(
+        title: 'Verification Failed',
+        message: msg,
+      );
+    }
   }
 
   @override

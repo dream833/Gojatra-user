@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:gojtrauser/app/data/config/app_config.dart';
+import 'package:gojtrauser/app/data/function/dio_function/app_config.dart';
+import 'package:gojtrauser/app/data/function/dio_function/my_dio.dart';
 import '../../../routes/app_pages.dart';
 import '../models/country_code_model.dart';
 
@@ -30,7 +31,6 @@ class LoginController extends GetxController with GetSingleTickerProviderStateMi
   late final AnimationController spinnerRotationController;
 
   Timer? _delayTextTimer;
-  Timer? _sendCodeTimer;
 
   @override
   void onInit() {
@@ -54,8 +54,8 @@ class LoginController extends GetxController with GetSingleTickerProviderStateMi
     isPhoneInputStep.value = false;
   }
 
-  // Send OTP
-  void sendOtpCode() {
+  // Send OTP via check_user API
+  Future<void> sendOtpCode() async {
     final phone = phoneController.text.trim().replaceAll(RegExp(r'\D'), '');
     if (phone.length != 10) {
       AppConfig.showError(
@@ -79,29 +79,53 @@ class LoginController extends GetxController with GetSingleTickerProviderStateMi
       }
     });
 
-    // Simulate OTP network dispatch (~3.4 seconds to demonstrate both states)
-    _sendCodeTimer?.cancel();
-    _sendCodeTimer = Timer(const Duration(milliseconds: 3400), () {
-      isSendingCode.value = false;
-      spinnerRotationController.stop();
-      _delayTextTimer?.cancel();
+    final response = await dioPost(
+      endUrl: 'user/auth/check_user',
+      data: {'phone': phone},
+      isJson: true,
+    );
 
-      // Navigate to OTP Verification View
+    isSendingCode.value = false;
+    spinnerRotationController.stop();
+    _delayTextTimer?.cancel();
+
+    final body = response.data;
+    if (response.statusCode == 200 && body is Map && body['success'] == true) {
+      final data = body['data'] is Map ? body['data'] as Map : {};
+      final otp = data['otp']?.toString() ?? '';
+      final isRegistered = data['is_registered'] == true;
+
       Get.toNamed(
-        Routes.OTP,
+        isRegistered ? Routes.OTP : Routes.REGISTER,
         arguments: {
           'phone': phone,
           'dialCode': selectedCountry.value.dialCode,
           'formatted': '${selectedCountry.value.dialCode} $phone',
+          'is_registered': isRegistered,
+          'otp': otp,
         },
       );
-    });
+
+      if (otp.isNotEmpty) {
+        AppConfig.showSuccess(
+          title: 'Dev OTP',
+          message: 'Your OTP is $otp',
+        );
+      }
+    } else {
+      final msg = (body is Map && body['message'] != null)
+          ? body['message'].toString()
+          : 'Failed to send OTP. Please try again.';
+      AppConfig.showError(
+        title: 'Error',
+        message: msg,
+      );
+    }
   }
 
   @override
   void onClose() {
     _delayTextTimer?.cancel();
-    _sendCodeTimer?.cancel();
     spinnerRotationController.dispose();
     phoneFocusNode.dispose();
     phoneController.dispose();

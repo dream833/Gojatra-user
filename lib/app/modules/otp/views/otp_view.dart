@@ -25,31 +25,11 @@ class OtpView extends GetView<OtpController> {
               // Header top: 24 px from safe area
               SizedBox(height: 24.h),
 
-              // Header height: 48 px (Back arrow + Centered Logo)
+              // Header height: 48 px (Centered Logo)
               SizedBox(
                 height: 48.h,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: GestureDetector(
-                        onTap: () => Get.back(),
-                        behavior: HitTestBehavior.opaque,
-                        child: Container(
-                          width: 44.w,
-                          height: 48.h,
-                          alignment: Alignment.centerLeft,
-                          child: Icon(
-                            Iconsax.arrow_left,
-                            size: 24.sp,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                      ),
-                    ),
-                    _buildBrandHeader(),
-                  ],
+                child: Center(
+                  child: _buildBrandHeader(),
                 ),
               ),
 

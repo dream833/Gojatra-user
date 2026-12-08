@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:gojtrauser/app/data/config/app_config.dart';
+import 'package:gojtrauser/app/data/function/dio_function/app_config.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 
 /// Unified SOS & Safety + Grievance Redressal Bottom Sheets

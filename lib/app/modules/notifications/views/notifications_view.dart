@@ -24,7 +24,7 @@ class NotificationsView extends GetView<NotificationsController> {
           'Notifications',
           style: TextStyle(
             fontFamily: 'Manrope',
-            fontSize: 18.sp,
+            fontSize: 16.5.sp,
             fontWeight: FontWeight.w800,
             color: AppColors.nearBlack,
           ),
@@ -39,7 +39,7 @@ class NotificationsView extends GetView<NotificationsController> {
                   'Mark all read',
                   style: TextStyle(
                     fontFamily: 'Manrope',
-                    fontSize: 12.5.sp,
+                    fontSize: 11.5.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.deepForestGreen,
                   ),
@@ -57,9 +57,9 @@ class NotificationsView extends GetView<NotificationsController> {
             return _buildEmptyState();
           }
           return ListView.separated(
-            padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 12.h),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
             itemCount: items.length,
-            separatorBuilder: (_, _) => SizedBox(height: 12.h),
+            separatorBuilder: (_, _) => SizedBox(height: 9.h),
             itemBuilder: (context, index) {
               final item = items[index];
               return _buildNotificationCard(item);
@@ -77,32 +77,32 @@ class NotificationsView extends GetView<NotificationsController> {
       onDismissed: (_) => controller.deleteNotification(item.id),
       background: Container(
         alignment: Alignment.centerRight,
-        padding: EdgeInsets.only(right: 20.w),
+        padding: EdgeInsets.only(right: 18.w),
         decoration: BoxDecoration(
           color: Colors.red.shade700,
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(15.r),
         ),
-        child: Icon(Iconsax.trash, color: Colors.white, size: 22.sp),
+        child: Icon(Iconsax.trash, color: Colors.white, size: 20.sp),
       ),
       child: InkWell(
         onTap: () => controller.markAsRead(item.id),
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(15.r),
         child: Container(
-          padding: EdgeInsets.all(16.r),
+          padding: EdgeInsets.all(12.r),
           decoration: BoxDecoration(
             color: item.isRead ? AppColors.softWhite : Colors.white,
-            borderRadius: BorderRadius.circular(20.r),
+            borderRadius: BorderRadius.circular(15.r),
             border: Border.all(
               color: item.isRead
                   ? AppColors.warmBeige.withOpacity(0.7)
-                  : AppColors.deepForestGreen.withOpacity(0.4),
-              width: item.isRead ? 1.0 : 1.4,
+                  : AppColors.deepForestGreen.withOpacity(0.35),
+              width: item.isRead ? 1.0 : 1.15,
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(item.isRead ? 0.02 : 0.04),
-                blurRadius: 10.r,
-                offset: const Offset(0, 3),
+                color: Colors.black.withOpacity(item.isRead ? 0.015 : 0.03),
+                blurRadius: 8.r,
+                offset: const Offset(0, 2),
               ),
             ],
           ),
@@ -110,15 +110,15 @@ class NotificationsView extends GetView<NotificationsController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 42.r,
-                height: 42.r,
+                width: 36.r,
+                height: 36.r,
                 decoration: BoxDecoration(
                   color: item.badgeColor.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(14.r),
+                  borderRadius: BorderRadius.circular(11.r),
                 ),
-                child: Icon(item.icon, color: item.badgeColor, size: 20.sp),
+                child: Icon(item.icon, color: item.badgeColor, size: 17.sp),
               ),
-              SizedBox(width: 14.w),
+              SizedBox(width: 11.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,7 +131,7 @@ class NotificationsView extends GetView<NotificationsController> {
                             item.title,
                             style: TextStyle(
                               fontFamily: 'Manrope',
-                              fontSize: 14.5.sp,
+                              fontSize: 13.sp,
                               fontWeight: item.isRead ? FontWeight.w700 : FontWeight.w800,
                               color: AppColors.nearBlack,
                             ),
@@ -139,29 +139,29 @@ class NotificationsView extends GetView<NotificationsController> {
                         ),
                         if (!item.isRead) ...[
                           Container(
-                            width: 8.r,
-                            height: 8.r,
+                            width: 6.5.r,
+                            height: 6.5.r,
                             decoration: const BoxDecoration(
                               color: AppColors.champagneGold,
                               shape: BoxShape.circle,
                             ),
                           ),
-                          SizedBox(width: 6.w),
+                          SizedBox(width: 4.w),
                         ],
                       ],
                     ),
-                    SizedBox(height: 4.h),
+                    SizedBox(height: 3.h),
                     Text(
                       item.message,
                       style: TextStyle(
                         fontFamily: 'Manrope',
-                        fontSize: 12.5.sp,
+                        fontSize: 11.5.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.softSlate,
-                        height: 1.35,
+                        height: 1.32,
                       ),
                     ),
-                    SizedBox(height: 8.h),
+                    SizedBox(height: 6.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -170,7 +170,7 @@ class NotificationsView extends GetView<NotificationsController> {
                             item.time,
                             style: TextStyle(
                               fontFamily: 'Manrope',
-                              fontSize: 11.sp,
+                              fontSize: 10.5.sp,
                               fontWeight: FontWeight.w600,
                               color: AppColors.softSlate.withOpacity(0.7),
                             ),
@@ -182,7 +182,7 @@ class NotificationsView extends GetView<NotificationsController> {
                           'Swipe to dismiss',
                           style: TextStyle(
                             fontFamily: 'Manrope',
-                            fontSize: 10.sp,
+                            fontSize: 9.5.sp,
                             fontWeight: FontWeight.w500,
                             color: AppColors.softSlate.withOpacity(0.5),
                           ),

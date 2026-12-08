@@ -45,44 +45,64 @@ class HomeTopBar extends GetView<HomeController> {
             ],
           ),
 
-          // Notification Icon on right (touch target >= 48 dp)
-          GestureDetector(
-            onTap: () => Get.toNamed(Routes.NOTIFICATIONS),
-            behavior: HitTestBehavior.opaque,
-            child: SizedBox(
-              width: 44.w,
-              height: 44.w,
-              child: Center(
-                child: Stack(
-                  alignment: Alignment.center,
-                  clipBehavior: Clip.none,
-                  children: [
-                    Icon(
-                      Iconsax.notification,
+          // Wallet & Notification Icons on right
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              GestureDetector(
+                onTap: () => Get.toNamed(Routes.WALLET),
+                behavior: HitTestBehavior.opaque,
+                child: SizedBox(
+                  width: 44.w,
+                  height: 44.w,
+                  child: Center(
+                    child: Icon(
+                      Iconsax.wallet_2,
                       size: 22.sp,
                       color: AppColors.nearBlack,
                     ),
-                    // Gold notification indicator dot
-                    Positioned(
-                      top: 10.h,
-                      right: 11.w,
-                      child: Container(
-                        width: 6.5.w,
-                        height: 6.5.w,
-                        decoration: BoxDecoration(
-                          color: AppColors.champagneGold,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: AppColors.background,
-                            width: 1.2,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
-            ),
+              GestureDetector(
+                onTap: () => Get.toNamed(Routes.NOTIFICATIONS),
+                behavior: HitTestBehavior.opaque,
+                child: SizedBox(
+                  width: 44.w,
+                  height: 44.w,
+                  child: Center(
+                    child: Stack(
+                      alignment: Alignment.center,
+                      clipBehavior: Clip.none,
+                      children: [
+                        Icon(
+                          Iconsax.notification,
+                          size: 22.sp,
+                          color: AppColors.nearBlack,
+                        ),
+                        // Gold notification indicator dot
+                        Positioned(
+                          top: 10.h,
+                          right: 11.w,
+                          child: Container(
+                            width: 6.5.w,
+                            height: 6.5.w,
+                            decoration: BoxDecoration(
+                              color: AppColors.champagneGold,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: AppColors.background,
+                                width: 1.2,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:gojtrauser/app/data/config/app_config.dart';
+import 'package:gojtrauser/app/data/function/dio_function/app_config.dart';
 import 'package:gojtrauser/app/data/services/language_service.dart';
 import '../../../routes/app_pages.dart';
 
