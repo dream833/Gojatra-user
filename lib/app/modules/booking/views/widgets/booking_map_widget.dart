@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:latlong2/latlong.dart' hide Path;
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
 import '../../controllers/booking_controller.dart';
 
-/// Free OpenStreetMap (OSM) Live Booking Route Map
-/// Shows pickup, destination, route polyline and nearby drivers on real free map.
+/// Google Maps Live Booking Route Map
+/// Shows pickup, destination, route polyline and nearby drivers on Google Map.
 /// Strictly 100% GetView (< 500 lines).
 class BookingMapWidget extends GetView<BookingController> {
   const BookingMapWidget({super.key});
@@ -27,68 +26,65 @@ class BookingMapWidget extends GetView<BookingController> {
       pickupCoords.longitude + 0.015,
     );
 
+    final routePoints = <LatLng>[
+      pickupCoords,
+      LatLng(pickupCoords.latitude + 0.008, pickupCoords.longitude + 0.004),
+      LatLng(pickupCoords.latitude + 0.012, pickupCoords.longitude + 0.010),
+      dropCoords,
+    ];
+
     return Container(
       width: double.infinity,
       height: double.infinity,
       color: const Color(0xFFE5ECE7),
       child: isTest
           ? _buildTestCanvas()
-          : FlutterMap(
-              options: MapOptions(
-                initialCenter: LatLng(
+          : GoogleMap(
+              initialCameraPosition: CameraPosition(
+                target: LatLng(
                   (pickupCoords.latitude + dropCoords.latitude) / 2,
                   (pickupCoords.longitude + dropCoords.longitude) / 2,
                 ),
-                initialZoom: 14.0,
-                interactionOptions: const InteractionOptions(
-                  flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
-                ),
+                zoom: 14.0,
               ),
-              children: [
-                TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.su.gojatrauser',
-                  maxZoom: 19,
+              myLocationEnabled: true,
+              myLocationButtonEnabled: false,
+              zoomControlsEnabled: false,
+              mapToolbarEnabled: false,
+              compassEnabled: false,
+              rotateGesturesEnabled: false,
+              polylines: {
+                Polyline(
+                  polylineId: const PolylineId('ride_route'),
+                  points: routePoints,
+                  width: 5,
+                  color: AppColors.deepForestGreen,
                 ),
-                PolylineLayer(
-                  polylines: [
-                    Polyline(
-                      points: [
-                        pickupCoords,
-                        LatLng(pickupCoords.latitude + 0.008, pickupCoords.longitude + 0.004),
-                        LatLng(pickupCoords.latitude + 0.012, pickupCoords.longitude + 0.010),
-                        dropCoords,
-                      ],
-                      strokeWidth: 5.0,
-                      color: AppColors.deepForestGreen,
-                    ),
-                  ],
+              },
+              markers: {
+                Marker(
+                  markerId: const MarkerId('pickup'),
+                  position: pickupCoords,
+                  infoWindow: InfoWindow(
+                    title: 'Pickup',
+                    snippet: controller.pickupAddress.value,
+                  ),
+                  icon: BitmapDescriptor.defaultMarkerWithHue(
+                    BitmapDescriptor.hueGreen,
+                  ),
                 ),
-                MarkerLayer(
-                  markers: [
-                    Marker(
-                      point: pickupCoords,
-                      width: 80.w,
-                      height: 52.h,
-                      child: _buildLocationMarker(
-                        label: 'Pickup',
-                        color: AppColors.freshGreen,
-                        icon: Iconsax.location,
-                      ),
-                    ),
-                    Marker(
-                      point: dropCoords,
-                      width: 80.w,
-                      height: 52.h,
-                      child: _buildLocationMarker(
-                        label: 'Destination',
-                        color: AppColors.deepForestGreen,
-                        icon: Iconsax.routing,
-                      ),
-                    ),
-                  ],
+                Marker(
+                  markerId: const MarkerId('destination'),
+                  position: dropCoords,
+                  infoWindow: InfoWindow(
+                    title: 'Destination',
+                    snippet: controller.dropoffAddress.value,
+                  ),
+                  icon: BitmapDescriptor.defaultMarkerWithHue(
+                    BitmapDescriptor.hueRed,
+                  ),
                 ),
-              ],
+              },
             ),
     );
   }

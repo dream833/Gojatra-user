@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:gojtrauser/app/data/services/app_translations.dart';
 import 'package:gojtrauser/app/data/services/language_service.dart';
 import 'package:gojtrauser/app/modules/home/controllers/home_controller.dart';
 import 'package:gojtrauser/app/modules/home/views/widgets/home_profile_tab.dart';
 import 'package:gojtrauser/app/widgets/sos_safety_sheet.dart';
 
 void main() {
-  setUp(() {
-    Get.testMode = true;
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await AppTranslations.load();
   });
 
   tearDown(() {
@@ -29,8 +31,11 @@ void main() {
         designSize: const Size(360, 800),
         minTextAdapt: true,
         splitScreenMode: true,
-        builder: (context, child) => const GetMaterialApp(
-          home: Scaffold(body: SosSafetySheet()),
+        builder: (context, child) => GetMaterialApp(
+          translations: AppTranslations(),
+          locale: const Locale('en'),
+          fallbackLocale: const Locale('en'),
+          home: const Scaffold(body: SosSafetySheet()),
         ),
       ),
     );
@@ -49,8 +54,11 @@ void main() {
         designSize: const Size(360, 800),
         minTextAdapt: true,
         splitScreenMode: true,
-        builder: (context, child) => const GetMaterialApp(
-          home: Scaffold(body: HomeProfileTab()),
+        builder: (context, child) => GetMaterialApp(
+          translations: AppTranslations(),
+          locale: const Locale('en'),
+          fallbackLocale: const Locale('en'),
+          home: const Scaffold(body: HomeProfileTab()),
         ),
       ),
     );
@@ -58,5 +66,7 @@ void main() {
 
     expect(find.text('Grievance'), findsOneWidget);
     expect(find.text('Call Grievance Officer • 7003318440'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 2));
   });
 }

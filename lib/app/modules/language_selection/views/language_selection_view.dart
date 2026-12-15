@@ -19,45 +19,47 @@ class LanguageSelectionView extends GetView<LanguageSelectionController> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: Column(
-          children: [
-            _buildTopBar(),
-            Expanded(
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 20.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'LANGUAGE',
-                      style: AppTypography.welcomeLabel(
-                        color: AppColors.primary,
+        child: GetBuilder<LanguageSelectionController>(
+          builder: (_) => Column(
+            children: [
+              _buildTopBar(),
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 20.h),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'language_eyebrow'.tr,
+                        style: AppTypography.welcomeLabel(
+                          color: AppColors.primary,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 6.h),
-                    Text(
-                      'Choose your\npreferred language',
-                      style: AppTypography.onboardingHeadline(
-                        color: AppColors.nearBlack,
+                      SizedBox(height: 6.h),
+                      Text(
+                        'choose_language_title'.tr,
+                        style: AppTypography.onboardingHeadline(
+                          color: AppColors.nearBlack,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 8.h),
-                    Text(
-                      'English is selected as the default language for now. You can change this anytime from your profile.',
-                      style: AppTypography.cardDetails(
-                        color: AppColors.softSlate,
-                        fontSize: 13.5.sp,
+                      SizedBox(height: 8.h),
+                      Text(
+                        'choose_language_subtitle'.tr,
+                        style: AppTypography.cardDetails(
+                          color: AppColors.softSlate,
+                          fontSize: 13.5.sp,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 20.h),
-                    _buildLanguageGrid(),
-                  ],
+                      SizedBox(height: 20.h),
+                      _buildLanguageGrid(),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            _buildBottomCta(),
-          ],
+              _buildBottomCta(),
+            ],
+          ),
         ),
       ),
     );
@@ -209,7 +211,7 @@ class LanguageSelectionView extends GetView<LanguageSelectionController> {
                             borderRadius: BorderRadius.circular(6.r),
                           ),
                           child: Text(
-                            'Default',
+                            'default_badge'.tr,
                             style: TextStyle(
                               fontFamily: 'Manrope',
                               fontSize: 10.sp,
@@ -279,8 +281,8 @@ class LanguageSelectionView extends GetView<LanguageSelectionController> {
       ),
       child: Obx(() {
         final label = controller.isFromProfile.value
-            ? 'Save Language'
-            : 'Continue';
+            ? 'save_language'.tr
+            : 'continue'.tr;
         return GestureDetector(
           onTap: () => controller.confirmSelection(),
           child: Container(

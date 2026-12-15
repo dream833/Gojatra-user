@@ -30,6 +30,8 @@ import '../modules/plan_ride/bindings/plan_ride_binding.dart';
 import '../modules/plan_ride/views/plan_ride_view.dart';
 import '../modules/language_selection/bindings/language_selection_binding.dart';
 import '../modules/language_selection/views/language_selection_view.dart';
+import '../modules/register/bindings/register_binding.dart';
+import '../modules/register/views/register_view.dart';
 
 part 'app_routes.dart';
 
@@ -128,6 +130,12 @@ class AppPages {
       page: () => const LanguageSelectionView(),
       binding: LanguageSelectionBinding(),
       transition: Transition.fadeIn,
+    ),
+    GetPage(
+      name: _Paths.REGISTER,
+      page: () => const RegisterView(),
+      binding: RegisterBinding(),
+      transition: Transition.rightToLeft,
     ),
   ];
 }

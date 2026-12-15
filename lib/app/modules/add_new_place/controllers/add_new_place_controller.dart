@@ -148,7 +148,7 @@ class AddNewPlaceController extends GetxController {
     Get.snackbar(
       'Location Pinned',
       'Location selected from map.',
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: AppColors.nearBlack.withOpacity(0.9),
       colorText: Colors.white,
       duration: const Duration(seconds: 2),
@@ -167,7 +167,7 @@ class AddNewPlaceController extends GetxController {
       Get.snackbar(
         'Place Name Required',
         'Please enter a name for this saved place (e.g. Home, Work).',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: const Color(0xFFC0392B),
         colorText: Colors.white,
         duration: const Duration(seconds: 2),
@@ -181,7 +181,7 @@ class AddNewPlaceController extends GetxController {
       Get.snackbar(
         'Address Required',
         'Please enter the full address or use GPS auto-detect.',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: const Color(0xFFC0392B),
         colorText: Colors.white,
         duration: const Duration(seconds: 2),

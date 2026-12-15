@@ -17,6 +17,7 @@ abstract class Routes {
   static const ADD_NEW_PLACE = _Paths.ADD_NEW_PLACE;
   static const PLAN_RIDE = _Paths.PLAN_RIDE;
   static const LANGUAGE_SELECTION = _Paths.LANGUAGE_SELECTION;
+  static const REGISTER = _Paths.REGISTER;
 }
 
 abstract class _Paths {
@@ -36,4 +37,5 @@ abstract class _Paths {
   static const ADD_NEW_PLACE = '/add-new-place';
   static const PLAN_RIDE = '/plan-ride';
   static const LANGUAGE_SELECTION = '/language-selection';
+  static const REGISTER = '/register';
 }

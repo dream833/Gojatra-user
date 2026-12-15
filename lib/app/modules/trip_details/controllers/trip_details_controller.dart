@@ -83,7 +83,7 @@ class TripDetailsController extends GetxController {
     Get.snackbar(
       'Trip Link Copied',
       'Shareable trip summary link copied to clipboard.',
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: AppColors.deepForestGreen,
       colorText: Colors.white,
       duration: const Duration(seconds: 2),

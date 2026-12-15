@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:gojtrauser/app/data/config/app_config.dart';
+import 'package:gojtrauser/app/data/functions/app_config.dart' as fn_cfg;
+import 'package:gojtrauser/app/data/functions/my_dio.dart';
 import '../../../routes/app_pages.dart';
 import '../models/country_code_model.dart';
 
@@ -54,8 +56,8 @@ class LoginController extends GetxController with GetSingleTickerProviderStateMi
     isPhoneInputStep.value = false;
   }
 
-  // Send OTP
-  void sendOtpCode() {
+  // Send OTP via /app/api/user/auth/check_user
+  Future<void> sendOtpCode() async {
     final phone = phoneController.text.trim().replaceAll(RegExp(r'\D'), '');
     if (phone.length != 10) {
       AppConfig.showError(
@@ -79,23 +81,37 @@ class LoginController extends GetxController with GetSingleTickerProviderStateMi
       }
     });
 
-    // Simulate OTP network dispatch (~3.4 seconds to demonstrate both states)
-    _sendCodeTimer?.cancel();
-    _sendCodeTimer = Timer(const Duration(milliseconds: 3400), () {
-      isSendingCode.value = false;
-      spinnerRotationController.stop();
-      _delayTextTimer?.cancel();
+    final res = await dioPost(
+      endUrl: fn_cfg.CHECK_USER_URL,
+      isJson: true,
+      data: {'phone': phone},
+    );
 
-      // Navigate to OTP Verification View
+    isSendingCode.value = false;
+    spinnerRotationController.stop();
+    _delayTextTimer?.cancel();
+
+    final body = res.data;
+    if (res.statusCode == 200 && body is Map && body['success'] == true) {
+      final data = body['data'] as Map? ?? {};
+      final devOtp = data['otp']?.toString() ?? '';
+      final isRegistered = data['is_registered'] == true;
+
       Get.toNamed(
         Routes.OTP,
         arguments: {
           'phone': phone,
           'dialCode': selectedCountry.value.dialCode,
           'formatted': '${selectedCountry.value.dialCode} $phone',
+          'devOtp': devOtp,
+          'isRegistered': isRegistered,
         },
       );
-    });
+    } else {
+      final msg = (body is Map ? body['message']?.toString() : null) ??
+          'Could not send OTP. Please try again.';
+      AppConfig.showError(title: 'Failed to Send Code', message: msg);
+    }
   }
 
   @override

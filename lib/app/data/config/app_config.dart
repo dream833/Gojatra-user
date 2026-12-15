@@ -81,7 +81,7 @@ class AppConfig {
     required String title,
     required String message,
     Duration duration = const Duration(seconds: 3),
-    SnackPosition position = SnackPosition.BOTTOM,
+    SnackPosition position = SnackPosition.TOP,
   }) {
     _showCustomSnackbar(
       title: title,
@@ -99,7 +99,7 @@ class AppConfig {
     required String title,
     required String message,
     Duration duration = const Duration(seconds: 3),
-    SnackPosition position = SnackPosition.BOTTOM,
+    SnackPosition position = SnackPosition.TOP,
   }) {
     _showCustomSnackbar(
       title: title,
@@ -117,7 +117,7 @@ class AppConfig {
     required String title,
     required String message,
     Duration duration = const Duration(seconds: 3),
-    SnackPosition position = SnackPosition.BOTTOM,
+    SnackPosition position = SnackPosition.TOP,
   }) {
     _showCustomSnackbar(
       title: title,
@@ -135,7 +135,7 @@ class AppConfig {
     required String title,
     required String message,
     Duration duration = const Duration(seconds: 3),
-    SnackPosition position = SnackPosition.BOTTOM,
+    SnackPosition position = SnackPosition.TOP,
   }) {
     _showCustomSnackbar(
       title: title,

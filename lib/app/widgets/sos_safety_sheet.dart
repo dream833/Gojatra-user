@@ -201,10 +201,11 @@ class SosSafetySheet extends GetView {
           ),
         ],
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
           Center(
             child: Container(
               width: 44.w,
@@ -219,45 +220,51 @@ class SosSafetySheet extends GetView {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(10.r),
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryLight,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Iconsax.shield_tick,
-                      color: AppColors.deepForestGreen,
-                      size: 24.sp,
-                    ),
-                  ),
-                  SizedBox(width: 12.w),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'SOS & 100% Safety',
-                        style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 18.sp,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.nearBlack,
-                        ),
+              Expanded(
+                child: Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(10.r),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryLight,
+                        shape: BoxShape.circle,
                       ),
-                      Text(
-                        '24/7 Emergency & Trip Protection',
-                        style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.softSlate,
-                        ),
+                      child: Icon(
+                        Iconsax.shield_tick,
+                        color: AppColors.deepForestGreen,
+                        size: 24.sp,
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'SOS & 100% Safety',
+                            style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.nearBlack,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Text(
+                            '24/7 Emergency & Trip Protection',
+                            style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.softSlate,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
               GestureDetector(
                 onTap: () => Get.back(),
@@ -301,13 +308,15 @@ class SosSafetySheet extends GetView {
                       color: AppColors.deepForestGreen,
                     ),
                     SizedBox(width: 8.w),
-                    Text(
-                      '100% Safety Guaranteed',
-                      style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.deepForestGreen,
+                    Flexible(
+                      child: Text(
+                        '100% Safety Guaranteed',
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.deepForestGreen,
+                        ),
                       ),
                     ),
                   ],
@@ -383,6 +392,7 @@ class SosSafetySheet extends GetView {
             ),
           ),
         ],
+        ),
       ),
     );
   }

@@ -21,80 +21,80 @@ class HomeProfileTab extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       physics: const ClampingScrollPhysics(),
-      padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 28.h),
+      padding: EdgeInsets.fromLTRB(16.w, 6.h, 16.w, 20.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // 1. Page Title
           Text(
-            'Profile & account',
+            'profile_account'.tr,
             style: TextStyle(
               fontFamily: 'Manrope',
-              fontSize: 24.sp,
+              fontSize: 20.sp,
               fontWeight: FontWeight.w800,
               color: AppColors.nearBlack,
               letterSpacing: -0.4,
             ),
           ),
 
-          SizedBox(height: 16.h),
+          SizedBox(height: 10.h),
 
           // 2. User Info Card (SBS, Phone, Edit Profile)
           _buildUserProfileCard(context),
 
-          SizedBox(height: 24.h),
+          SizedBox(height: 16.h),
 
           // 3. "Your account" Section
           Text(
-            'Your account',
+            'your_account'.tr,
             style: TextStyle(
               fontFamily: 'Manrope',
-              fontSize: 18.sp,
+              fontSize: 15.sp,
               fontWeight: FontWeight.w800,
               color: AppColors.nearBlack,
-              letterSpacing: -0.3,
+              letterSpacing: -0.2,
             ),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 8.h),
           _buildYourAccountCard(context),
 
-          SizedBox(height: 24.h),
+          SizedBox(height: 16.h),
 
           // 4. "Help & safety" Section
           Text(
-            'Help & safety',
+            'help_safety'.tr,
             style: TextStyle(
               fontFamily: 'Manrope',
-              fontSize: 18.sp,
+              fontSize: 15.sp,
               fontWeight: FontWeight.w800,
               color: AppColors.nearBlack,
-              letterSpacing: -0.3,
+              letterSpacing: -0.2,
             ),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 8.h),
           _buildHelpAndSafetyCard(context),
 
-          SizedBox(height: 24.h),
+          SizedBox(height: 14.h),
 
           // 5. Log out row
           GestureDetector(
             onTap: () => _confirmLogout(context),
             behavior: HitTestBehavior.opaque,
             child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8.h),
+              padding: EdgeInsets.symmetric(vertical: 4.h),
               child: Row(
                 children: [
                   Icon(
                     Iconsax.logout,
                     color: const Color(0xFFB3261E),
-                    size: 20.sp,
+                    size: 18.sp,
                   ),
-                  SizedBox(width: 10.w),
+                  SizedBox(width: 8.w),
                   Text(
-                    'Log out',
+                    'log_out'.tr,
                     style: TextStyle(
                       fontFamily: 'Manrope',
-                      fontSize: 15.sp,
+                      fontSize: 14.sp,
                       fontWeight: FontWeight.w700,
                       color: const Color(0xFFB3261E),
                     ),
@@ -114,15 +114,15 @@ class HomeProfileTab extends GetView<HomeController> {
   Widget _buildUserProfileCard(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 18.h),
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
       decoration: BoxDecoration(
         color: AppColors.softWhite,
-        borderRadius: BorderRadius.circular(22.r),
+        borderRadius: BorderRadius.circular(16.r),
         border: Border.all(color: AppColors.warmBeige.withOpacity(0.85), width: 1.0),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
-            blurRadius: 12.r,
+            blurRadius: 10.r,
             offset: const Offset(0, 3),
           ),
         ],
@@ -132,7 +132,7 @@ class HomeProfileTab extends GetView<HomeController> {
         children: [
           // Green Avatar Circle with initial "S"
           CircleAvatar(
-            radius: 28.r,
+            radius: 22.r,
             backgroundColor: AppColors.deepForestGreen,
             child: Obx(() {
               final initial = controller.userName.value.isNotEmpty
@@ -142,7 +142,7 @@ class HomeProfileTab extends GetView<HomeController> {
                 initial,
                 style: TextStyle(
                   fontFamily: 'Manrope',
-                  fontSize: 22.sp,
+                  fontSize: 18.sp,
                   fontWeight: FontWeight.w800,
                   color: Colors.white,
                 ),
@@ -150,7 +150,7 @@ class HomeProfileTab extends GetView<HomeController> {
             }),
           ),
 
-          SizedBox(width: 14.w),
+          SizedBox(width: 12.w),
 
           // User Name & Phone Number
           Expanded(
@@ -195,7 +195,7 @@ class HomeProfileTab extends GetView<HomeController> {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'Edit profile',
+                  'edit_profile'.tr,
                   style: TextStyle(
                     fontFamily: 'Manrope',
                     fontSize: 12.sp,
@@ -225,15 +225,15 @@ class HomeProfileTab extends GetView<HomeController> {
         children: [
           _buildActionRow(
             icon: Iconsax.location,
-            title: 'Saved places',
-            subtitle: 'Home, Work & more',
+            title: 'saved_places'.tr,
+            subtitle: 'saved_places_sub'.tr,
             onTap: () => Get.toNamed(Routes.SAVED_PLACES),
           ),
           _buildDivider(),
           _buildActionRow(
             icon: Iconsax.card,
-            title: 'Payment methods',
-            subtitle: 'Add card or UPI',
+            title: 'payment_methods'.tr,
+            subtitle: 'payment_methods_sub'.tr,
             onTap: () => Get.toNamed(Routes.PAYMENT_METHODS),
           ),
           _buildDivider(),
@@ -257,34 +257,34 @@ class HomeProfileTab extends GetView<HomeController> {
       ),
       behavior: HitTestBehavior.opaque,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
         child: Row(
           children: [
-            Icon(Iconsax.global, color: AppColors.deepForestGreen, size: 22.sp),
-            SizedBox(width: 14.w),
+            Icon(Iconsax.global, color: AppColors.deepForestGreen, size: 19.sp),
+            SizedBox(width: 12.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Select language',
+                    'select_language'.tr,
                     style: TextStyle(
                       fontFamily: 'Manrope',
-                      fontSize: 14.5.sp,
+                      fontSize: 13.5.sp,
                       fontWeight: FontWeight.w700,
                       color: AppColors.nearBlack,
                     ),
                   ),
-                  SizedBox(height: 2.h),
+                  SizedBox(height: 1.h),
                   Obx(() {
-                    final lang = languageService.selectedLanguageName.value;
+                    final lang = languageService.selectedNativeName.value;
                     final isDefault =
                         languageService.selectedLanguageCode.value == 'en';
                     return Text(
-                      isDefault ? '$lang (Default)' : '$lang • App in English',
+                      isDefault ? '$lang (${'default_badge'.tr})' : lang,
                       style: TextStyle(
                         fontFamily: 'Manrope',
-                        fontSize: 12.sp,
+                        fontSize: 11.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.softSlate,
                       ),
@@ -296,7 +296,7 @@ class HomeProfileTab extends GetView<HomeController> {
             Icon(
               Icons.chevron_right_rounded,
               color: AppColors.softSlate,
-              size: 20.sp,
+              size: 18.sp,
             ),
           ],
         ),
@@ -306,30 +306,30 @@ class HomeProfileTab extends GetView<HomeController> {
 
   Widget _buildNotificationToggleRow() {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 5.h),
       child: Row(
         children: [
-          Icon(Iconsax.notification, color: AppColors.deepForestGreen, size: 22.sp),
-          SizedBox(width: 14.w),
+          Icon(Iconsax.notification, color: AppColors.deepForestGreen, size: 19.sp),
+          SizedBox(width: 12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Notifications',
+                  'notifications'.tr,
                   style: TextStyle(
                     fontFamily: 'Manrope',
-                    fontSize: 14.5.sp,
+                    fontSize: 13.5.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.nearBlack,
                   ),
                 ),
-                SizedBox(height: 2.h),
+                SizedBox(height: 1.h),
                 Text(
-                  'Trip alerts & promotional offers',
+                  'notifications_sub'.tr,
                   style: TextStyle(
                     fontFamily: 'Manrope',
-                    fontSize: 12.sp,
+                    fontSize: 11.sp,
                     fontWeight: FontWeight.w500,
                     color: AppColors.softSlate,
                   ),
@@ -337,12 +337,15 @@ class HomeProfileTab extends GetView<HomeController> {
               ],
             ),
           ),
-          Obx(() => Switch.adaptive(
-                value: controller.isNotificationEnabled.value,
-                activeColor: AppColors.deepForestGreen,
-                activeTrackColor: AppColors.deepForestGreen.withOpacity(0.35),
-                onChanged: (val) => controller.toggleNotifications(val),
-              )),
+          Transform.scale(
+            scale: 0.85,
+            child: Obx(() => Switch.adaptive(
+                  value: controller.isNotificationEnabled.value,
+                  activeColor: AppColors.deepForestGreen,
+                  activeTrackColor: AppColors.deepForestGreen.withOpacity(0.35),
+                  onChanged: (val) => controller.toggleNotifications(val),
+                )),
+          ),
         ],
       ),
     );
@@ -362,27 +365,27 @@ class HomeProfileTab extends GetView<HomeController> {
         children: [
           _buildActionRow(
             icon: Iconsax.shield_tick,
-            title: 'Safety centre',
-            subtitle: '100% safety • SOS 112 & 1800916897',
+            title: 'safety_centre'.tr,
+            subtitle: 'safety_centre_sub'.tr,
             onTap: () => controller.showSafetySheet(),
           ),
           _buildDivider(),
           _buildActionRow(
             icon: Iconsax.document_text,
-            title: 'Grievance',
-            subtitle: 'Call Grievance Officer • 7003318440',
+            title: 'grievance'.tr,
+            subtitle: 'grievance_sub'.tr,
             onTap: () => SosSafetySheet.showGrievance(),
           ),
           _buildDivider(),
           _buildActionRow(
             icon: Iconsax.message_question,
-            title: 'Help & support',
+            title: 'help_support'.tr,
             onTap: () => _showSupportModal(context),
           ),
           _buildDivider(),
           _buildActionRow(
             icon: Iconsax.lock,
-            title: 'Privacy & permissions',
+            title: 'privacy_permissions'.tr,
             onTap: () => _showPrivacyModal(context),
           ),
         ],
@@ -400,11 +403,11 @@ class HomeProfileTab extends GetView<HomeController> {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
         child: Row(
           children: [
-            Icon(icon, color: AppColors.deepForestGreen, size: 22.sp),
-            SizedBox(width: 14.w),
+            Icon(icon, color: AppColors.deepForestGreen, size: 19.sp),
+            SizedBox(width: 12.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -413,18 +416,18 @@ class HomeProfileTab extends GetView<HomeController> {
                     title,
                     style: TextStyle(
                       fontFamily: 'Manrope',
-                      fontSize: 14.5.sp,
+                      fontSize: 13.5.sp,
                       fontWeight: FontWeight.w700,
                       color: AppColors.nearBlack,
                     ),
                   ),
                   if (subtitle != null) ...[
-                    SizedBox(height: 2.h),
+                    SizedBox(height: 1.h),
                     Text(
                       subtitle,
                       style: TextStyle(
                         fontFamily: 'Manrope',
-                        fontSize: 12.sp,
+                        fontSize: 11.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.softSlate,
                       ),
@@ -436,7 +439,7 @@ class HomeProfileTab extends GetView<HomeController> {
             Icon(
               Icons.chevron_right_rounded,
               color: AppColors.softSlate,
-              size: 20.sp,
+              size: 18.sp,
             ),
           ],
         ),
@@ -448,7 +451,7 @@ class HomeProfileTab extends GetView<HomeController> {
     return Divider(
       height: 1,
       thickness: 0.8,
-      indent: 52.w,
+      indent: 45.w,
       color: AppColors.warmBeige.withOpacity(0.7),
     );
   }

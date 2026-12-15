@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class LanguageOption {
@@ -52,5 +53,6 @@ class LanguageService extends GetxService {
     selectedLanguageCode.value = option.code;
     selectedLanguageName.value = option.name;
     selectedNativeName.value = option.nativeName;
+    Get.updateLocale(Locale(option.code));
   }
 }

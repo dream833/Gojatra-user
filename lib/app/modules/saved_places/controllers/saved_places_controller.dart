@@ -73,7 +73,7 @@ class SavedPlacesController extends GetxController {
         Get.snackbar(
           'Updated',
           '$title address has been updated.',
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: const Color(0xFF075B30),
           colorText: Colors.white,
           margin: const EdgeInsets.all(16),
@@ -97,7 +97,7 @@ class SavedPlacesController extends GetxController {
     Get.snackbar(
       'Saved',
       '$title has been added to your saved places.',
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: const Color(0xFF075B30),
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),
@@ -113,7 +113,7 @@ class SavedPlacesController extends GetxController {
       Get.snackbar(
         'Removed',
         '${target.title} removed from saved places.',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: const Color(0xFF171A18),
         colorText: Colors.white,
         margin: const EdgeInsets.all(16),

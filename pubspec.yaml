@@ -16,7 +16,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.11+111
+version: 1.0.12+112
 
 environment:
   sdk: ^3.14.0
@@ -44,10 +44,11 @@ dependencies:
   geolocator: ^14.1.2
   lottie: ^3.8.2
   connectivity_plus: ^7.3.1
-  flutter_map: ^8.3.2
-  latlong2: ^0.10.1
+  google_maps_flutter: ^2.10.0
   geocoding: ^5.0.1
   http: ^1.6.0
+  dio: ^5.7.0
+  get_storage: ^2.1.1
 
 dev_dependencies:
   flutter_test:
@@ -74,6 +75,7 @@ flutter:
   assets:
     - assets/images/
     - assets/lottie/
+    - assets/lang/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

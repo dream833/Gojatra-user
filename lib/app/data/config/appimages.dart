@@ -21,4 +21,5 @@ class AppImages {
   static const String parcel = '${_imagesPath}parcel.png';
   static const String mapPlaceholder = '${_imagesPath}map_bg.png';
   static const String driverAvatar = '${_imagesPath}driver_avatar.png';
+  static const String loginWelcomeBg = '${_imagesPath}login_welcome_bg.jpg';
 }

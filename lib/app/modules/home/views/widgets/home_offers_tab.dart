@@ -185,7 +185,7 @@ class HomeOffersTab extends GetView<HomeController> {
                   Get.snackbar(
                     'Code Copied!',
                     'WELCOME75 copied to your clipboard.',
-                    snackPosition: SnackPosition.BOTTOM,
+                    snackPosition: SnackPosition.TOP,
                     backgroundColor: AppColors.softWhite,
                     colorText: AppColors.nearBlack,
                     margin: EdgeInsets.all(16.r),

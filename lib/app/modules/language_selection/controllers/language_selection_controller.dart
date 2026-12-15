@@ -28,8 +28,9 @@ class LanguageSelectionController extends GetxController {
 
   void pickLanguage(LanguageOption option) {
     HapticFeedback.selectionClick();
-    pendingCode.value = option.code;
     _languageService.selectLanguage(option);
+    pendingCode.value = option.code;
+    update();
   }
 
   void confirmSelection() {
@@ -43,9 +44,8 @@ class LanguageSelectionController extends GetxController {
     if (isFromProfile.value) {
       Get.back();
       AppConfig.showSuccess(
-        title: 'Language Updated',
-        message:
-            '${chosen.name} selected. App interface remains in English for now.',
+        title: 'language_updated_title'.tr,
+        message: 'language_updated_msg'.trParams({'lang': chosen.nativeName}),
       );
     } else {
       Get.offNamed(Routes.ONBOARDING);

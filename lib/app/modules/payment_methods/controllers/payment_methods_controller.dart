@@ -73,7 +73,7 @@ class PaymentMethodsController extends GetxController {
       Get.snackbar(
         'Default Payment Updated',
         '${chosen.title} set as primary payment for rides.',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: const Color(0xFF075B30),
         colorText: Colors.white,
         margin: const EdgeInsets.all(16),
@@ -95,7 +95,7 @@ class PaymentMethodsController extends GetxController {
     Get.snackbar(
       'Wallet Loaded',
       '₹${amount.toStringAsFixed(0)} successfully added to your Go Jatra Wallet.',
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: const Color(0xFF075B30),
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),
@@ -141,7 +141,7 @@ class PaymentMethodsController extends GetxController {
       Get.snackbar(
         'Action Not Allowed',
         'Default system payment methods cannot be deleted.',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.red.shade700,
         colorText: Colors.white,
         margin: const EdgeInsets.all(16),
@@ -155,7 +155,7 @@ class PaymentMethodsController extends GetxController {
     Get.snackbar(
       'Payment Removed',
       'Payment option successfully deleted.',
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: const Color(0xFF171A18),
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),

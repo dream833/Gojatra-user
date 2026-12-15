@@ -77,7 +77,7 @@ class NotificationsController extends GetxController {
     Get.snackbar(
       'All Read',
       'All notifications marked as read.',
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: const Color(0xFF075B30),
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),
@@ -91,7 +91,7 @@ class NotificationsController extends GetxController {
     Get.snackbar(
       'Notification Dismissed',
       'Item removed from notifications list.',
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: const Color(0xFF171A18),
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),

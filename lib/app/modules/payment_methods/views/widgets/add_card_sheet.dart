@@ -151,7 +151,7 @@ class AddCardSheet extends GetView<PaymentMethodsController> {
                   Get.snackbar(
                     'Incomplete Card Details',
                     'Please provide valid card number and expiry date.',
-                    snackPosition: SnackPosition.BOTTOM,
+                    snackPosition: SnackPosition.TOP,
                     backgroundColor: Colors.red.shade700,
                     colorText: Colors.white,
                     margin: const EdgeInsets.all(16),

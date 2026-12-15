@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:latlong2/latlong.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
 import '../../controllers/home_controller.dart';
 import 'painters/map_roaming_vehicles_painter.dart';
 import 'painters/subtle_city_map_painter.dart';
 
-/// Interactive Free OpenStreetMap (OSM) Live Map Widget
-/// Uses flutter_map with OpenStreetMap tile layers (free, zero API key required).
-/// Displays live user location, roaming vehicles, and fallback vector graphics.
+/// Interactive Google Maps Live Map Widget
+/// Displays live user location, roaming vehicles overlay, and fallback painter in tests.
 /// Strictly 100% GetView (< 500 lines).
 class LiveMapPreviewWidget extends GetView<HomeController> {
   final double? height;
@@ -19,7 +17,7 @@ class LiveMapPreviewWidget extends GetView<HomeController> {
   final bool interactive;
   final LatLng? center;
   final ValueChanged<LatLng>? onPositionChanged;
-  final MapController? mapController;
+  final ValueChanged<GoogleMapController>? onMapCreated;
   final bool showCenterPin;
 
   const LiveMapPreviewWidget({
@@ -29,7 +27,7 @@ class LiveMapPreviewWidget extends GetView<HomeController> {
     this.interactive = false,
     this.center,
     this.onPositionChanged,
-    this.mapController,
+    this.onMapCreated,
     this.showCenterPin = true,
   });
 
@@ -62,66 +60,66 @@ class LiveMapPreviewWidget extends GetView<HomeController> {
         borderRadius: isFullScreen ? BorderRadius.zero : BorderRadius.circular(23.r),
         child: Stack(
           children: [
-            // 1. Live Free OpenStreetMap (or vector painter in test mode)
+            // 1. Live Google Map (or vector painter in test mode)
             Positioned.fill(
               child: isTest
                   ? const CustomPaint(painter: SubtleCityMapPainter())
                   : Obx(() {
                       final targetCenter = center ?? locationService.liveCoordinates.value;
-                      return FlutterMap(
-                        mapController: mapController,
-                        options: MapOptions(
-                          initialCenter: targetCenter,
-                          initialZoom: 15.2,
-                          interactionOptions: InteractionOptions(
-                            flags: interactive
-                                ? (InteractiveFlag.all & ~InteractiveFlag.rotate)
-                                : InteractiveFlag.none,
-                          ),
-                          onPositionChanged: (camera, hasGesture) {
-                            if (hasGesture && onPositionChanged != null) {
-                              onPositionChanged!(camera.center);
-                            }
-                          },
-                        ),
+                      return Stack(
                         children: [
-                          // Free OpenStreetMap Tile Layer
-                          TileLayer(
-                            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                            userAgentPackageName: 'com.su.gojatrauser',
-                            maxZoom: 19,
-                          ),
-
-                          // Roaming vehicles overlay
-                          AnimatedBuilder(
-                            animation: controller.mapVehiclesAnim,
-                            builder: (context, _) {
-                              return CustomPaint(
-                                painter: MapRoamingVehiclesPainter(
-                                  progress: controller.mapVehiclesAnim.value,
-                                ),
-                              );
-                            },
-                          ),
-
-                          // Live Marker on map
-                          if (showCenterPin)
-                            MarkerLayer(
-                              markers: [
-                                Marker(
-                                  point: targetCenter,
-                                  width: 36.w,
-                                  height: 36.w,
-                                  child: _buildUserLocationPin(),
-                                ),
-                              ],
+                          GoogleMap(
+                            initialCameraPosition: CameraPosition(
+                              target: targetCenter,
+                              zoom: 15.2,
                             ),
+                            onMapCreated: onMapCreated,
+                            myLocationEnabled: true,
+                            myLocationButtonEnabled: false,
+                            zoomControlsEnabled: false,
+                            mapToolbarEnabled: false,
+                            compassEnabled: false,
+                            scrollGesturesEnabled: interactive,
+                            zoomGesturesEnabled: interactive,
+                            tiltGesturesEnabled: false,
+                            rotateGesturesEnabled: false,
+                            onCameraMove: (position) {
+                              if (interactive && onPositionChanged != null) {
+                                onPositionChanged!(position.target);
+                              }
+                            },
+                            markers: showCenterPin
+                                ? {
+                                    Marker(
+                                      markerId: const MarkerId('user_location'),
+                                      position: targetCenter,
+                                      icon: BitmapDescriptor.defaultMarkerWithHue(
+                                        BitmapDescriptor.hueGreen,
+                                      ),
+                                    ),
+                                  }
+                                : const {},
+                          ),
+                          // Roaming vehicles overlay
+                          IgnorePointer(
+                            child: AnimatedBuilder(
+                              animation: controller.mapVehiclesAnim,
+                              builder: (context, _) {
+                                return CustomPaint(
+                                  size: Size.infinite,
+                                  painter: MapRoamingVehiclesPainter(
+                                    progress: controller.mapVehiclesAnim.value,
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
                         ],
                       );
                     }),
             ),
 
-            // 2. Center Location Pin fallback if overlay
+            // 2. Center Location Pin fallback in test mode
             if (isTest && showCenterPin)
               Center(
                 child: _buildUserLocationPin(),
@@ -162,13 +160,16 @@ class LiveMapPreviewWidget extends GetView<HomeController> {
                           ),
                         ),
                         SizedBox(width: 8.w),
-                        Text(
-                          'Original Location: ${controller.pickupLocation.value}',
-                          style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
+                        Flexible(
+                          child: Text(
+                            'Original Location: ${controller.pickupLocation.value}',
+                            style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],
@@ -188,7 +189,6 @@ class LiveMapPreviewWidget extends GetView<HomeController> {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // Outer Soft Pulse Glow
           Container(
             width: 32.w,
             height: 32.w,
@@ -197,7 +197,6 @@ class LiveMapPreviewWidget extends GetView<HomeController> {
               color: AppColors.freshGreen.withOpacity(0.18),
             ),
           ),
-          // Inner White Halo with Soft Shadow
           Container(
             width: 14.w,
             height: 14.w,
@@ -213,7 +212,6 @@ class LiveMapPreviewWidget extends GetView<HomeController> {
               ],
             ),
           ),
-          // Center Location Green Dot (#159447)
           Container(
             width: 8.w,
             height: 8.w,

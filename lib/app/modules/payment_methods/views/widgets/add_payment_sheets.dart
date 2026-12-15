@@ -155,7 +155,11 @@ class TopUpWalletSheet extends GetView<PaymentMethodsController> {
               onPressed: () {
                 final val = double.tryParse(amountCtrl.text.trim()) ?? 0;
                 if (val <= 0) {
-                  Get.snackbar('Invalid Amount', 'Please enter a valid amount greater than ₹0.');
+                  Get.snackbar(
+                    'Invalid Amount',
+                    'Please enter a valid amount greater than ₹0.',
+                    snackPosition: SnackPosition.TOP,
+                  );
                   return;
                 }
                 controller.topUpWallet(val);
@@ -296,7 +300,7 @@ class AddUpiSheet extends GetView<PaymentMethodsController> {
                   Get.snackbar(
                     'Invalid UPI ID',
                     'Please enter a valid UPI ID (e.g. mobile@upi or name@okaxis).',
-                    snackPosition: SnackPosition.BOTTOM,
+                    snackPosition: SnackPosition.TOP,
                     backgroundColor: Colors.red.shade700,
                     colorText: Colors.white,
                     margin: const EdgeInsets.all(16),

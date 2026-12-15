@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:gojtrauser/app/data/config/app_config.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/services/app_translations.dart';
 import 'package:gojtrauser/app/data/services/connectivity_service.dart';
 import 'package:gojtrauser/app/data/services/language_service.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
@@ -14,6 +16,8 @@ import 'app/routes/app_pages.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await GetStorage.init();
+  await AppTranslations.load();
 
   // Register permanent services
   Get.put(ConnectivityService(), permanent: true);
@@ -46,9 +50,14 @@ class GoJatraApp extends GetView {
           Theme.of(context).textTheme,
         );
 
+        final languageService = Get.find<LanguageService>();
+
         return GetMaterialApp(
           title: AppConfig.appName,
           debugShowCheckedModeBanner: false,
+          translations: AppTranslations(),
+          locale: Locale(languageService.selectedLanguageCode.value),
+          fallbackLocale: const Locale('en'),
           theme: ThemeData(
             useMaterial3: true,
             textTheme: textTheme,

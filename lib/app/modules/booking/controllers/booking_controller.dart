@@ -147,7 +147,7 @@ class BookingController extends GetxController {
     Get.snackbar(
       'Ride Cancelled',
       'Reason: ${selectedCancelReason.value}',
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: AppColors.nearBlack,
       colorText: Colors.white,
       margin: EdgeInsets.all(16.r),
@@ -338,7 +338,7 @@ class BookingController extends GetxController {
                     Get.snackbar(
                       'Message Sent to Captain',
                       msg,
-                      snackPosition: SnackPosition.BOTTOM,
+                      snackPosition: SnackPosition.TOP,
                       backgroundColor: const Color(0xFF075B30),
                       colorText: Colors.white,
                       margin: const EdgeInsets.all(16),

@@ -113,7 +113,7 @@ class ConnectivityService extends GetxService {
         Get.snackbar(
           'Still Offline',
           'Please verify your Wi-Fi or cellular connection.',
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: const Color(0xFF171A18),
           colorText: Colors.white,
           duration: const Duration(seconds: 2),

@@ -37,8 +37,8 @@ class AppTypography {
   static TextStyle welcomeLabel({Color color = AppColors.textSecondary}) =>
       GoogleFonts.manrope(
         fontSize: 13.sp,
-        fontWeight: FontWeight.w700,
-        color: color,
+        fontWeight: FontWeight.bold,
+        color: Colors.black,
         height: 18 / 13,
         letterSpacing: 1.2,
       );

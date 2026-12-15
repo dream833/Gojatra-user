@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'package:gojtrauser/app/data/config/app_config.dart';
+import 'package:gojtrauser/app/data/functions/app_config.dart' as fn_cfg;
 import 'package:gojtrauser/app/data/services/location_service.dart';
 import '../../../routes/app_pages.dart';
 import '../../../widgets/app_shimmer.dart';
@@ -98,6 +99,11 @@ class HomeController extends GetxController
       mapVehiclesAnim.value = 0.35;
     } else {
       mapVehiclesAnim.repeat();
+      final storedUser = fn_cfg.getBox.read(fn_cfg.USER_DATA);
+      if (storedUser is Map && storedUser['name'] != null) {
+        final name = storedUser['name'].toString().trim();
+        if (name.isNotEmpty) userName.value = name;
+      }
     }
 
     loadHomeData();
@@ -173,7 +179,7 @@ class HomeController extends GetxController
       Get.snackbar(
         'Priority Waitlist Confirmed! 📦',
         "You'll be the first to know the moment Go Parcel launches.",
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: const Color(0xFF075B30),
         colorText: Colors.white,
         borderRadius: 14,
@@ -332,7 +338,7 @@ class HomeController extends GetxController
       value
           ? 'You will receive ride status alerts and offers.'
           : 'Ride status alerts and promo offers are muted.',
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: value ? const Color(0xFF075B30) : const Color(0xFF171A18),
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),

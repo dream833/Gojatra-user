@@ -60,7 +60,7 @@ class EditProfileController extends GetxController {
         Get.snackbar(
           'Photo Updated',
           'Profile picture selected from gallery.',
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: const Color(0xFF075B30),
           colorText: Colors.white,
           margin: const EdgeInsets.all(16),
@@ -72,7 +72,7 @@ class EditProfileController extends GetxController {
       Get.snackbar(
         'Upload Failed',
         'Could not pick image: $e',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.red.shade700,
         colorText: Colors.white,
         margin: const EdgeInsets.all(16),
@@ -94,7 +94,7 @@ class EditProfileController extends GetxController {
         Get.snackbar(
           'Photo Captured',
           'New profile picture captured.',
-          snackPosition: SnackPosition.BOTTOM,
+          snackPosition: SnackPosition.TOP,
           backgroundColor: const Color(0xFF075B30),
           colorText: Colors.white,
           margin: const EdgeInsets.all(16),
@@ -106,7 +106,7 @@ class EditProfileController extends GetxController {
       Get.snackbar(
         'Camera Error',
         'Could not capture photo: $e',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.red.shade700,
         colorText: Colors.white,
         margin: const EdgeInsets.all(16),
@@ -120,7 +120,7 @@ class EditProfileController extends GetxController {
     Get.snackbar(
       'Photo Removed',
       'Profile picture reverted to default avatar.',
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: const Color(0xFF171A18),
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),
@@ -138,7 +138,7 @@ class EditProfileController extends GetxController {
       Get.snackbar(
         'Name Required',
         'Please enter your full name.',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.red.shade700,
         colorText: Colors.white,
         margin: const EdgeInsets.all(16),
@@ -150,7 +150,7 @@ class EditProfileController extends GetxController {
       Get.snackbar(
         'Phone Number Required',
         'Please provide a valid phone number.',
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         backgroundColor: Colors.red.shade700,
         colorText: Colors.white,
         margin: const EdgeInsets.all(16),
@@ -172,7 +172,7 @@ class EditProfileController extends GetxController {
     Get.snackbar(
       'Profile Updated',
       'Your profile changes have been saved successfully.',
-      snackPosition: SnackPosition.BOTTOM,
+      snackPosition: SnackPosition.TOP,
       backgroundColor: const Color(0xFF075B30),
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),
