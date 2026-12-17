@@ -14,8 +14,8 @@ import 'package:gojtrauser/app/data/services/location_service.dart';
 import 'app/routes/app_pages.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await GetStorage.init();
+  // WidgetsFlutterBinding.ensureInitialized();
+  // await GetStorage.init();
 
   // Register permanent services
   Get.put(ConnectivityService(), permanent: true);
