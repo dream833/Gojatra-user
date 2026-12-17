@@ -16,6 +16,8 @@ const String VERIFY_OTP_URL = '/app/api/user/auth/verify_otp';
 const String REGISTER_URL = '/app/api/user/auth/register';
 const String USER_PROFILE_URL = '/app/api/user/auth/profile';
 const String LOGOUT_URL = '/app/api/user/auth/logout';
+const String USER_OFFERS_LIST_URL = '/app/api/user/offers/list';
+const String USER_OFFERS_APPLY_URL = '/app/api/user/offers/apply';
 
 final GetStorage getBox = GetStorage();
 final RxBool isDebugMode = kDebugMode.obs;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../routes/app_pages.dart';
 import '../models/onboarding_model.dart';
 
@@ -19,7 +20,7 @@ class OnboardingController extends GetxController {
     OnboardingModel(
       eyebrow: 'DAILY COMFORT',
       headline: 'Comfort, whenever you need it.',
-      body: 'Choose clean autos and air-conditioned cabs for every journey.',
+      body: 'Choose clean, air-conditioned cabs for every journey.',
       illustrationId: 'comfort',
       tag: 'COMFORT',
     ),

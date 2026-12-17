@@ -11,6 +11,7 @@ import '../../../widgets/app_shimmer.dart';
 import '../../../widgets/sos_safety_sheet.dart';
 import '../models/home_mock_data.dart';
 import '../models/promo_offer_model.dart';
+import '../../../data/services/user_offers_service.dart';
 import '../models/recent_search_model.dart';
 import '../models/ride_service_model.dart';
 import '../models/saved_place_model.dart';
@@ -69,8 +70,8 @@ class HomeController extends GetxController
   // Parcel Coming Soon
   final isParcelNotified = false.obs;
 
-  // Static mock collections
-  List<PromoOfferModel> get offersForYou => HomeMockData.offersForYou;
+  // Live offers from backend (falls back to mock list only if network unavailable)
+  final offersForYou = <PromoOfferModel>[...HomeMockData.offersForYou].obs;
   List<RideServiceModel> get rideServices => HomeMockData.rideServices;
   List<SavedPlaceModel> get savedPlaces => HomeMockData.savedPlaces;
   List<RecentSearchModel> get recentSearches => HomeMockData.recentSearches;
@@ -144,10 +145,23 @@ class HomeController extends GetxController
 
   Future<void> loadHomeData() async {
     isLoading.value = true;
-    await Future.delayed(const Duration(milliseconds: 1000));
+    await Future.wait([
+      fetchLiveOffers(),
+      Future.delayed(const Duration(milliseconds: 600)),
+    ]);
     isLoading.value = false;
     if (Get.isRegistered<ShimmerAnimationController>()) {
       Get.find<ShimmerAnimationController>().stop();
+    }
+  }
+
+  Future<void> fetchLiveOffers({double? amount, String? vehicleType}) async {
+    final liveOffers = await UserOffersService.instance.fetchOffers(
+      amount: amount,
+      vehicleType: vehicleType,
+    );
+    if (liveOffers.isNotEmpty) {
+      offersForYou.assignAll(liveOffers);
     }
   }
 

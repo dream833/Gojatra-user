@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
+import 'package:gojtrauser/app/data/services/user_offers_service.dart';
 import '../../home/models/ride_service_model.dart';
 import '../models/ride_booking_model.dart';
 import '../views/widgets/cancel_ride_reason_sheet.dart';
@@ -15,8 +16,9 @@ class BookingController extends GetxController {
 
   late final Rx<RideServiceModel> selectedService;
   final paymentMethod = 'GoPay Balance / UPI'.obs;
-  final couponCode = 'GOFIRST50'.obs;
-  final discountAmount = 15.0.obs;
+  final couponCode = ''.obs;
+  final discountAmount = 0.0.obs;
+  final isApplyingOffer = false.obs;
 
   final bookingStatus = RideBookingStatus.idle.obs;
   final otp = '4829'.obs;
@@ -106,6 +108,39 @@ class BookingController extends GetxController {
 
   void selectVehicle(RideServiceModel service) {
     selectedService.value = service;
+    if (couponCode.value.isNotEmpty) {
+      applyPromoByPrice(couponCode.value, previewOnly: true, silent: true);
+    }
+  }
+
+  Future<bool> applyPromoByPrice(
+    String code, {
+    bool previewOnly = false,
+    bool silent = false,
+  }) async {
+    if (isApplyingOffer.value) return false;
+    isApplyingOffer.value = true;
+    try {
+      final res = await UserOffersService.instance.applyOffer(
+        code: code,
+        amount: selectedService.value.price,
+        vehicleType: selectedService.value.id,
+        previewOnly: previewOnly,
+      );
+      if (res.success) {
+        couponCode.value = res.code ?? code.trim().toUpperCase();
+        discountAmount.value = res.discountAmount;
+        return true;
+      }
+      if (!silent) {
+        Get.snackbar('Offer Not Eligible', res.message);
+      } else {
+        discountAmount.value = 0.0;
+      }
+      return false;
+    } finally {
+      isApplyingOffer.value = false;
+    }
   }
 
   double get finalFare {

@@ -333,13 +333,17 @@ class BookingOptionsSheet extends GetView<BookingController> {
                     color: AppColors.accentLight,
                     borderRadius: BorderRadius.circular(6.r),
                   ),
-                  child: Text(
-                    '${controller.couponCode.value} (-₹${controller.discountAmount.value.toInt()})',
-                    style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 10.5.sp,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.accent,
+                  child: Obx(
+                    () => Text(
+                      controller.discountAmount.value > 0
+                          ? '${controller.couponCode.value} (-₹${controller.discountAmount.value.toInt()})'
+                          : 'Apply Promo',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 10.5.sp,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.accent,
+                      ),
                     ),
                   ),
                 ),
