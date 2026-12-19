@@ -272,41 +272,45 @@ class LoginView extends GetView<LoginController> {
                     'welcome'.tr,
                     style: AppTypography.welcomeLabel(
                       color: AppColors.textSecondary,
-                    ),
+                    ).copyWith(fontSize: 11.5.sp),
                   ),
-                  SizedBox(height: 6.h),
+                  SizedBox(height: 5.h),
                   Container(
-                    width: 36.w,
-                    height: 3.h,
+                    width: 28.w,
+                    height: 2.5.h,
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(2.r),
                     ),
                   ),
-                  SizedBox(height: 12.h),
+                  SizedBox(height: 10.h),
                   Text(
                     'mobile_number_title'.tr,
                     style: AppTypography.mainHeadline(
                       color: AppColors.textPrimary,
-                    ).copyWith(fontWeight: FontWeight.w800),
+                    ).copyWith(
+                      fontSize: 26.sp,
+                      height: 1.2,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
-                  SizedBox(height: 12.h),
+                  SizedBox(height: 8.h),
                   Text(
                     'mobile_number_subtitle'.tr,
                     style: AppTypography.supportingCopy(
                       color: AppColors.textSecondary,
-                    ),
+                    ).copyWith(fontSize: 13.5.sp, height: 1.4),
                   ),
-                  SizedBox(height: 28.h),
+                  SizedBox(height: 20.h),
 
                   // Number field: ONE ROW: country selector, vertical divider, input
-                  // Input height: 64 px / Corner radius: 16 px
+                  // Input height: 52 px / Corner radius: 14 px
                   Container(
                     width: double.infinity,
-                    height: 64.h,
+                    height: 52.h,
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(16.r),
+                      borderRadius: BorderRadius.circular(14.r),
                       border: Border.all(
                         color: const Color(0xFFE5E0D4),
                         width: 1.2,
@@ -323,24 +327,24 @@ class LoginView extends GetView<LoginController> {
                       children: [
                         // Country Selector (+91)
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          padding: EdgeInsets.symmetric(horizontal: 12.w),
                           child: Row(
                             children: [
                               Text(
                                 controller.selectedCountry.value.flag,
-                                style: TextStyle(fontSize: 18.sp),
+                                style: TextStyle(fontSize: 16.sp),
                               ),
-                              SizedBox(width: 8.w),
+                              SizedBox(width: 6.w),
                               Text(
                                 controller.selectedCountry.value.dialCode,
                                 style: AppTypography.inputText(
                                   color: AppColors.textPrimary,
-                                ),
+                                ).copyWith(fontSize: 15.sp),
                               ),
-                              SizedBox(width: 4.w),
+                              SizedBox(width: 2.w),
                               Icon(
                                 Icons.keyboard_arrow_down_rounded,
-                                size: 20.sp,
+                                size: 18.sp,
                                 color: AppColors.textSecondary,
                               ),
                             ],
@@ -350,7 +354,7 @@ class LoginView extends GetView<LoginController> {
                         // Vertical Divider
                         Container(
                           width: 1.w,
-                          height: 32.h,
+                          height: 26.h,
                           color: const Color(0xFFE5E0D4),
                         ),
 
@@ -367,16 +371,17 @@ class LoginView extends GetView<LoginController> {
                             ],
                             style: AppTypography.inputText(
                               color: AppColors.textPrimary,
-                            ),
+                            ).copyWith(fontSize: 15.sp),
                             decoration: InputDecoration(
                               hintText: '98765 43210',
                               hintStyle: AppTypography.inputText(
                                 color: const Color(0xFFA1A9A4),
-                              ),
+                              ).copyWith(fontSize: 15.sp),
                               counterText: '',
+                              isDense: true,
                               border: InputBorder.none,
                               contentPadding: EdgeInsets.symmetric(
-                                horizontal: 16.w,
+                                horizontal: 14.w,
                               ),
                             ),
                           ),
@@ -385,24 +390,24 @@ class LoginView extends GetView<LoginController> {
                     ),
                   ),
 
-                  // Phone field to CTA: 24 px
-                  SizedBox(height: 24.h),
+                  // Phone field to CTA: 18 px
+                  SizedBox(height: 18.h),
 
                   // Primary CTA: Pill shape, #075B30, soft green glow, arrow icon
                   GestureDetector(
                     onTap: () => controller.sendOtpCode(),
                     child: Container(
                       width: double.infinity,
-                      height: 54.h,
+                      height: 48.h,
                       margin: EdgeInsets.symmetric(horizontal: 12.w),
                       decoration: BoxDecoration(
                         color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(28.r),
+                        borderRadius: BorderRadius.circular(24.r),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primary.withOpacity(0.24),
-                            blurRadius: 16.r,
-                            offset: const Offset(0, 6),
+                            color: AppColors.primary.withOpacity(0.22),
+                            blurRadius: 14.r,
+                            offset: const Offset(0, 5),
                           ),
                         ],
                       ),
@@ -413,13 +418,13 @@ class LoginView extends GetView<LoginController> {
                             'send_code'.tr,
                             style: AppTypography.primaryButton(
                               color: Colors.white,
-                            ).copyWith(fontSize: 16.5.sp),
+                            ).copyWith(fontSize: 15.sp),
                           ),
-                          SizedBox(width: 10.w),
+                          SizedBox(width: 8.w),
                           Icon(
                             Icons.arrow_forward_rounded,
                             color: Colors.white,
-                            size: 20.sp,
+                            size: 18.sp,
                           ),
                         ],
                       ),

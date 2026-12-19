@@ -14,7 +14,7 @@ class OtpView extends GetView<OtpController> {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    final topSpacer = screenHeight < 720 ? 220.h : 275.h;
+    final topSpacer = screenHeight < 720 ? 255.h : 315.h;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -66,19 +66,19 @@ class OtpView extends GetView<OtpController> {
                     // Soft frosted card over the white curve
                     Container(
                       width: double.infinity,
-                      padding: EdgeInsets.fromLTRB(18.w, 24.h, 18.w, 26.h),
+                      padding: EdgeInsets.fromLTRB(16.w, 18.h, 16.w, 20.h),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.90),
-                        borderRadius: BorderRadius.circular(28.r),
+                        color: Colors.white.withOpacity(0.92),
+                        borderRadius: BorderRadius.circular(22.r),
                         border: Border.all(
                           color: Colors.white.withOpacity(0.95),
                           width: 1.2,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.06),
-                            blurRadius: 24.r,
-                            offset: const Offset(0, 8),
+                            color: Colors.black.withOpacity(0.05),
+                            blurRadius: 20.r,
+                            offset: const Offset(0, 6),
                           ),
                         ],
                       ),
@@ -91,26 +91,26 @@ class OtpView extends GetView<OtpController> {
                                 child: Divider(
                                   color: AppColors.warmBeige,
                                   thickness: 1,
-                                  endIndent: 12.w,
+                                  endIndent: 10.w,
                                 ),
                               ),
                               Text(
                                 'verification'.tr,
                                 style: AppTypography.welcomeLabel(
                                   color: AppColors.primaryDark,
-                                ).copyWith(letterSpacing: 1.8, fontSize: 12.sp),
+                                ).copyWith(letterSpacing: 1.6, fontSize: 10.5.sp),
                               ),
                               Expanded(
                                 child: Divider(
                                   color: AppColors.warmBeige,
                                   thickness: 1,
-                                  indent: 12.w,
+                                  indent: 10.w,
                                 ),
                               ),
                             ],
                           ),
 
-                          SizedBox(height: 14.h),
+                          SizedBox(height: 10.h),
 
                           // Headline
                           Text(
@@ -118,10 +118,10 @@ class OtpView extends GetView<OtpController> {
                             textAlign: TextAlign.center,
                             style: AppTypography.mainHeadline(
                               color: AppColors.textPrimary,
-                            ).copyWith(fontSize: 28.sp, fontWeight: FontWeight.w800),
+                            ).copyWith(fontSize: 22.sp, fontWeight: FontWeight.w800),
                           ),
 
-                          SizedBox(height: 10.h),
+                          SizedBox(height: 6.h),
 
                           // Subtitle with Phone and Edit button
                           FittedBox(
@@ -133,7 +133,7 @@ class OtpView extends GetView<OtpController> {
                                   'sent_to'.tr,
                                   style: AppTypography.bodyText(
                                     color: AppColors.textSecondary,
-                                  ).copyWith(fontSize: 15.sp),
+                                  ).copyWith(fontSize: 13.sp),
                                 ),
                                 Obx(() {
                                   return Text(
@@ -141,17 +141,17 @@ class OtpView extends GetView<OtpController> {
                                     style: AppTypography.bodyText(
                                       color: AppColors.textPrimary,
                                     ).copyWith(
-                                      fontSize: 15.sp,
+                                      fontSize: 13.sp,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   );
                                 }),
-                                SizedBox(width: 8.w),
+                                SizedBox(width: 6.w),
                                 GestureDetector(
                                   onTap: () => Get.back(),
                                   child: Icon(
                                     Iconsax.edit_2,
-                                    size: 16.sp,
+                                    size: 14.sp,
                                     color: AppColors.primary,
                                   ),
                                 ),
@@ -159,20 +159,20 @@ class OtpView extends GetView<OtpController> {
                             ),
                           ),
 
-                          SizedBox(height: 24.h),
+                          SizedBox(height: 18.h),
 
                           // 4-Digit Input Boxes (compact & evenly spaced)
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: List.generate(4, (index) {
                               return Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 6.w),
+                                padding: EdgeInsets.symmetric(horizontal: 5.w),
                                 child: _buildDigitBox(index),
                               );
                             }),
                           ),
 
-                          SizedBox(height: 20.h),
+                          SizedBox(height: 14.h),
 
                           // Resend Timer Row with clock icon
                           Center(
@@ -185,6 +185,7 @@ class OtpView extends GetView<OtpController> {
                                     style: AppTypography.secondaryAction(
                                       color: AppColors.primary,
                                     ).copyWith(
+                                      fontSize: 12.5.sp,
                                       decoration: TextDecoration.underline,
                                       decorationColor: AppColors.primary,
                                     ),
@@ -199,15 +200,15 @@ class OtpView extends GetView<OtpController> {
                                 children: [
                                   Icon(
                                     Iconsax.clock,
-                                    size: 16.sp,
+                                    size: 14.sp,
                                     color: AppColors.primary,
                                   ),
-                                  SizedBox(width: 6.w),
+                                  SizedBox(width: 5.w),
                                   Text(
                                     'resend_code_in'.trParams({'sec': formattedSec}),
                                     style: TextStyle(
                                       fontFamily: 'Manrope',
-                                      fontSize: 13.5.sp,
+                                      fontSize: 12.sp,
                                       fontWeight: FontWeight.w500,
                                       color: AppColors.textSecondary,
                                     ),
@@ -217,7 +218,7 @@ class OtpView extends GetView<OtpController> {
                             }),
                           ),
 
-                          SizedBox(height: 22.h),
+                          SizedBox(height: 16.h),
 
                           // Primary CTA: Pill shape with arrow
                           Obx(() {
@@ -228,23 +229,23 @@ class OtpView extends GetView<OtpController> {
                               onTap: isBusy ? null : () => controller.verifyOtp(),
                               child: Container(
                                 width: double.infinity,
-                                height: 54.h,
+                                height: 48.h,
                                 decoration: BoxDecoration(
                                   color: AppColors.primary,
-                                  borderRadius: BorderRadius.circular(28.r),
+                                  borderRadius: BorderRadius.circular(24.r),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppColors.primary.withOpacity(0.24),
-                                      blurRadius: 16.r,
-                                      offset: const Offset(0, 6),
+                                      color: AppColors.primary.withOpacity(0.22),
+                                      blurRadius: 14.r,
+                                      offset: const Offset(0, 5),
                                     ),
                                   ],
                                 ),
                                 child: Center(
                                   child: isBusy
                                       ? SizedBox(
-                                          width: 24.w,
-                                          height: 24.w,
+                                          width: 20.w,
+                                          height: 20.w,
                                           child: const CircularProgressIndicator(
                                             strokeWidth: 2.5,
                                             valueColor: AlwaysStoppedAnimation(
@@ -260,13 +261,13 @@ class OtpView extends GetView<OtpController> {
                                               'verify_continue'.tr,
                                               style: AppTypography.buttonText(
                                                 color: Colors.white,
-                                              ).copyWith(fontSize: 16.5.sp),
+                                              ).copyWith(fontSize: 15.sp),
                                             ),
-                                            SizedBox(width: 10.w),
+                                            SizedBox(width: 8.w),
                                             Icon(
                                               Icons.arrow_forward_rounded,
                                               color: Colors.white,
-                                              size: 20.sp,
+                                              size: 18.sp,
                                             ),
                                           ],
                                         ),
@@ -291,11 +292,11 @@ class OtpView extends GetView<OtpController> {
 
   Widget _buildDigitBox(int index) {
     return Container(
-      width: 54.w,
-      height: 54.h,
+      width: 46.w,
+      height: 48.h,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
           color: const Color(0xFFE5E0D4),
           width: 1.2,
@@ -303,7 +304,7 @@ class OtpView extends GetView<OtpController> {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.02),
-            blurRadius: 8.r,
+            blurRadius: 6.r,
             offset: const Offset(0, 2),
           ),
         ],
@@ -319,12 +320,14 @@ class OtpView extends GetView<OtpController> {
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           style: TextStyle(
             fontFamily: 'Manrope',
-            fontSize: 22.sp,
+            fontSize: 19.sp,
             fontWeight: FontWeight.w700,
             color: AppColors.textPrimary,
           ),
           decoration: const InputDecoration(
             counterText: '',
+            isDense: true,
+            contentPadding: EdgeInsets.zero,
             border: InputBorder.none,
           ),
           onChanged: (val) => controller.onDigitChanged(index, val),
