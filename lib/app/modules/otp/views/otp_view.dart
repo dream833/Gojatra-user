@@ -13,8 +13,12 @@ class OtpView extends GetView<OtpController> {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final topSpacer = screenHeight < 720 ? 255.h : 315.h;
+    final media = MediaQuery.of(context);
+    final screenHeight = media.size.height;
+    final isKeyboardOpen = media.viewInsets.bottom > 0;
+    final topSpacer = isKeyboardOpen
+        ? (screenHeight < 720 ? 95.h : 120.h)
+        : (screenHeight < 720 ? 255.h : 315.h);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -26,15 +30,12 @@ class OtpView extends GetView<OtpController> {
               child: Image.asset(AppImages.loginWelcomeBg, fit: BoxFit.cover),
             ),
             SafeArea(
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Column(
-                  children: [
-                    SizedBox(height: 16.h),
-
-                    // Header height: 48 px (Back arrow + Centered Logo)
-                    SizedBox(
+              child: Column(
+                children: [
+                  // Pinned Header: GO JATRA always stays visible
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
+                    child: SizedBox(
                       height: 48.h,
                       child: Stack(
                         alignment: Alignment.center,
@@ -60,8 +61,17 @@ class OtpView extends GetView<OtpController> {
                         ],
                       ),
                     ),
-
-                    SizedBox(height: topSpacer),
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: EdgeInsets.symmetric(horizontal: 20.w),
+                      child: Column(
+                        children: [
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
+                            height: topSpacer,
+                          ),
 
                     // Soft frosted card over the white curve
                     Container(
@@ -287,8 +297,11 @@ class OtpView extends GetView<OtpController> {
           ],
         ),
       ),
-    );
-  }
+    ],
+  ),
+  ),
+  );
+}
 
   Widget _buildDigitBox(int index) {
     return Container(

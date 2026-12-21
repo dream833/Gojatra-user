@@ -222,8 +222,12 @@ class LoginView extends GetView<LoginController> {
   // SCREEN 2: MOBILE-NUMBER SCREEN
   // ===========================================================================
   Widget _buildMobileNumberScreen(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final topSpacer = screenHeight < 720 ? 255.h : 310.h;
+    final media = MediaQuery.of(context);
+    final screenHeight = media.size.height;
+    final isKeyboardOpen = media.viewInsets.bottom > 0;
+    final topSpacer = isKeyboardOpen
+        ? (screenHeight < 720 ? 110.h : 191.h)
+        : (screenHeight < 720 ? 255.h : 310.h);
 
     return SizedBox.expand(
       key: const ValueKey('phone_screen'),
@@ -234,14 +238,12 @@ class LoginView extends GetView<LoginController> {
             child: Image.asset(AppImages.loginWelcomeBg, fit: BoxFit.cover),
           ),
           SafeArea(
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.symmetric(horizontal: 24.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 16.h),
-                  SizedBox(
+            child: Column(
+              children: [
+                // Pinned Header: GO JATRA always stays visible
+                Padding(
+                  padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 0),
+                  child: SizedBox(
                     height: 48.h,
                     child: Stack(
                       alignment: Alignment.center,
@@ -267,203 +269,220 @@ class LoginView extends GetView<LoginController> {
                       ],
                     ),
                   ),
-                  SizedBox(height: topSpacer),
-                  Text(
-                    'welcome'.tr,
-                    style: AppTypography.welcomeLabel(
-                      color: AppColors.textSecondary,
-                    ).copyWith(fontSize: 11.5.sp),
-                  ),
-                  SizedBox(height: 5.h),
-                  Container(
-                    width: 28.w,
-                    height: 2.5.h,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(2.r),
-                    ),
-                  ),
-                  SizedBox(height: 10.h),
-                  Text(
-                    'mobile_number_title'.tr,
-                    style: AppTypography.mainHeadline(
-                      color: AppColors.textPrimary,
-                    ).copyWith(
-                      fontSize: 26.sp,
-                      height: 1.2,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  SizedBox(height: 8.h),
-                  Text(
-                    'mobile_number_subtitle'.tr,
-                    style: AppTypography.supportingCopy(
-                      color: AppColors.textSecondary,
-                    ).copyWith(fontSize: 13.5.sp, height: 1.4),
-                  ),
-                  SizedBox(height: 20.h),
-
-                  // Number field: ONE ROW: country selector, vertical divider, input
-                  // Input height: 52 px / Corner radius: 14 px
-                  Container(
-                    width: double.infinity,
-                    height: 52.h,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14.r),
-                      border: Border.all(
-                        color: const Color(0xFFE5E0D4),
-                        width: 1.2,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.02),
-                          blurRadius: 8.r,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Row(
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Country Selector (+91)
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 12.w),
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          height: topSpacer,
+                        ),
+                        Text(
+                          'welcome'.tr,
+                          style: AppTypography.welcomeLabel(
+                            color: AppColors.textSecondary,
+                          ).copyWith(fontSize: 11.5.sp),
+                        ),
+                        SizedBox(height: 5.h),
+                        Container(
+                          width: 28.w,
+                          height: 2.5.h,
+                          decoration: BoxDecoration(
+                            color: AppColors.primary,
+                            borderRadius: BorderRadius.circular(2.r),
+                          ),
+                        ),
+                        SizedBox(height: 10.h),
+                        Text(
+                          'mobile_number_title'.tr,
+                          style:
+                              AppTypography.mainHeadline(
+                                color: AppColors.textPrimary,
+                              ).copyWith(
+                                fontSize: 26.sp,
+                                height: 1.2,
+                                fontWeight: FontWeight.w800,
+                              ),
+                        ),
+                        SizedBox(height: 8.h),
+                        Text(
+                          'mobile_number_subtitle'.tr,
+                          style: AppTypography.supportingCopy(
+                            color: AppColors.textSecondary,
+                          ).copyWith(fontSize: 13.5.sp, height: 1.4),
+                        ),
+                        SizedBox(height: 20.h),
+
+                        // Number field: ONE ROW: country selector, vertical divider, input
+                        // Input height: 52 px / Corner radius: 14 px
+                        Container(
+                          width: double.infinity,
+                          height: 52.h,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(14.r),
+                            border: Border.all(
+                              color: const Color(0xFFE5E0D4),
+                              width: 1.2,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.02),
+                                blurRadius: 8.r,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
                           child: Row(
                             children: [
-                              Text(
-                                controller.selectedCountry.value.flag,
-                                style: TextStyle(fontSize: 16.sp),
+                              // Country Selector (+91)
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      controller.selectedCountry.value.flag,
+                                      style: TextStyle(fontSize: 16.sp),
+                                    ),
+                                    SizedBox(width: 6.w),
+                                    Text(
+                                      controller.selectedCountry.value.dialCode,
+                                      style: AppTypography.inputText(
+                                        color: AppColors.textPrimary,
+                                      ).copyWith(fontSize: 15.sp),
+                                    ),
+                                    SizedBox(width: 2.w),
+                                    Icon(
+                                      Icons.keyboard_arrow_down_rounded,
+                                      size: 18.sp,
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ],
+                                ),
                               ),
-                              SizedBox(width: 6.w),
-                              Text(
-                                controller.selectedCountry.value.dialCode,
-                                style: AppTypography.inputText(
-                                  color: AppColors.textPrimary,
-                                ).copyWith(fontSize: 15.sp),
+
+                              // Vertical Divider
+                              Container(
+                                width: 1.w,
+                                height: 26.h,
+                                color: const Color(0xFFE5E0D4),
                               ),
-                              SizedBox(width: 2.w),
-                              Icon(
-                                Icons.keyboard_arrow_down_rounded,
-                                size: 18.sp,
-                                color: AppColors.textSecondary,
+
+                              // Mobile Number Input: Strictly capped at 10 digits
+                              Expanded(
+                                child: TextField(
+                                  controller: controller.phoneController,
+                                  focusNode: controller.phoneFocusNode,
+                                  keyboardType: TextInputType.phone,
+                                  maxLength: 10,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                    LengthLimitingTextInputFormatter(10),
+                                  ],
+                                  style: AppTypography.inputText(
+                                    color: AppColors.textPrimary,
+                                  ).copyWith(fontSize: 15.sp),
+                                  decoration: InputDecoration(
+                                    hintText: '98765 43210',
+                                    hintStyle: AppTypography.inputText(
+                                      color: const Color(0xFFA1A9A4),
+                                    ).copyWith(fontSize: 15.sp),
+                                    counterText: '',
+                                    isDense: true,
+                                    border: InputBorder.none,
+                                    contentPadding: EdgeInsets.symmetric(
+                                      horizontal: 14.w,
+                                    ),
+                                  ),
+                                ),
                               ),
                             ],
                           ),
                         ),
 
-                        // Vertical Divider
-                        Container(
-                          width: 1.w,
-                          height: 26.h,
-                          color: const Color(0xFFE5E0D4),
-                        ),
+                        // Phone field to CTA: 18 px
+                        SizedBox(height: 18.h),
 
-                        // Mobile Number Input: Strictly capped at 10 digits
-                        Expanded(
-                          child: TextField(
-                            controller: controller.phoneController,
-                            focusNode: controller.phoneFocusNode,
-                            keyboardType: TextInputType.phone,
-                            maxLength: 10,
-                            inputFormatters: [
-                              FilteringTextInputFormatter.digitsOnly,
-                              LengthLimitingTextInputFormatter(10),
-                            ],
-                            style: AppTypography.inputText(
-                              color: AppColors.textPrimary,
-                            ).copyWith(fontSize: 15.sp),
-                            decoration: InputDecoration(
-                              hintText: '98765 43210',
-                              hintStyle: AppTypography.inputText(
-                                color: const Color(0xFFA1A9A4),
-                              ).copyWith(fontSize: 15.sp),
-                              counterText: '',
-                              isDense: true,
-                              border: InputBorder.none,
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: 14.w,
-                              ),
+                        // Primary CTA: Pill shape, #075B30, soft green glow, arrow icon
+                        GestureDetector(
+                          onTap: () => controller.sendOtpCode(),
+                          child: Container(
+                            width: double.infinity,
+                            height: 48.h,
+                            margin: EdgeInsets.symmetric(horizontal: 12.w),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              borderRadius: BorderRadius.circular(24.r),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.primary.withOpacity(0.22),
+                                  blurRadius: 14.r,
+                                  offset: const Offset(0, 5),
+                                ),
+                              ],
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  'send_code'.tr,
+                                  style: AppTypography.primaryButton(
+                                    color: Colors.white,
+                                  ).copyWith(fontSize: 15.sp),
+                                ),
+                                SizedBox(width: 8.w),
+                                Icon(
+                                  Icons.arrow_forward_rounded,
+                                  color: Colors.white,
+                                  size: 18.sp,
+                                ),
+                              ],
                             ),
                           ),
                         ),
+
+                        // CTA to privacy note: 32 px
+                        SizedBox(height: 32.h),
+
+                        // Shield icon to privacy text: 12 px
+                        Center(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Iconsax.shield_tick,
+                                  size: 20.sp,
+                                  color: AppColors.primary,
+                                ),
+                                SizedBox(
+                                  width: 12.w,
+                                ), // 12 px spacing as specified
+                                Text(
+                                  'number_private'.tr,
+                                  style: TextStyle(
+                                    fontFamily: 'Manrope',
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        SizedBox(height: 32.h),
                       ],
                     ),
                   ),
-
-                  // Phone field to CTA: 18 px
-                  SizedBox(height: 18.h),
-
-                  // Primary CTA: Pill shape, #075B30, soft green glow, arrow icon
-                  GestureDetector(
-                    onTap: () => controller.sendOtpCode(),
-                    child: Container(
-                      width: double.infinity,
-                      height: 48.h,
-                      margin: EdgeInsets.symmetric(horizontal: 12.w),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(24.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primary.withOpacity(0.22),
-                            blurRadius: 14.r,
-                            offset: const Offset(0, 5),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'send_code'.tr,
-                            style: AppTypography.primaryButton(
-                              color: Colors.white,
-                            ).copyWith(fontSize: 15.sp),
-                          ),
-                          SizedBox(width: 8.w),
-                          Icon(
-                            Icons.arrow_forward_rounded,
-                            color: Colors.white,
-                            size: 18.sp,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  // CTA to privacy note: 32 px
-                  SizedBox(height: 32.h),
-
-                  // Shield icon to privacy text: 12 px
-                  Center(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Iconsax.shield_tick,
-                            size: 20.sp,
-                            color: AppColors.primary,
-                          ),
-                          SizedBox(width: 12.w), // 12 px spacing as specified
-                          Text(
-                            'number_private'.tr,
-                            style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  SizedBox(height: 32.h),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],

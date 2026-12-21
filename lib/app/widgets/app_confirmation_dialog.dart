@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/functions/app_config.dart' as fn_cfg;
 import '../routes/app_pages.dart';
 
 /// Ultra-Premium Modal Confirmation Dialog for GO JATRA:
@@ -47,7 +48,9 @@ class AppConfirmationDialog extends GetView {
             'Are you sure you want to log out? You will need to verify your phone number to sign back in.',
         confirmText: 'Log out',
         confirmColor: const Color(0xFFD32F2F),
-        onConfirm: () {
+        onConfirm: () async {
+          await fn_cfg.getBox.remove(fn_cfg.USER_TOKEN);
+          await fn_cfg.getBox.remove(fn_cfg.USER_DATA);
           Get.back();
           Get.offAllNamed(Routes.LOGIN);
         },

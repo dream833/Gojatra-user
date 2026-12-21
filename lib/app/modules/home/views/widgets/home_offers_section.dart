@@ -68,38 +68,31 @@ class HomeOffersSection extends GetView<HomeController> {
 
         SizedBox(height: 12.h),
 
-        // Horizontal Offer Cards: Width 200 dp, Height 94 dp, Radius 14 dp
+        // Horizontal Offer Cards (live from backend via controller.offersForYou)
         SizedBox(
           height: 98.h,
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            child: Row(
-              children: [
-                // Card 1: Pale Sage background (#E8ECDD), NEW USER
-                const HomeOfferCard(
-                  title: '₹75 off your first ride',
-                  label: 'NEW USER',
-                  icon: Iconsax.discount_shape,
-                  backgroundColor: Color(0xFFE8ECDD),
-                  tagBgColor: Color(0xFFD6DEC9),
-                  tagTextColor: AppColors.deepForestGreen,
-                  iconColor: AppColors.deepForestGreen,
-                ),
-
-                SizedBox(width: 10.w),
-
-                // Card 2: Pale Cream background (#F5EFE3), CAB OFFER
-                const HomeOfferCard(
-                  title: 'Save 20% on cab rides',
-                  label: 'CAB OFFER',
-                  icon: Iconsax.gift,
-                  backgroundColor: Color(0xFFF5EFE3),
-                  tagBgColor: Color(0xFFE8DFCE),
-                  tagTextColor: Color(0xFF7B5226),
-                  iconColor: Color(0xFF7B5226),
-                ),
-              ],
+          child: Obx(
+            () => ListView.separated(
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              itemCount: controller.offersForYou.length,
+              separatorBuilder: (_, __) => SizedBox(width: 10.w),
+              itemBuilder: (context, index) {
+                final offer = controller.offersForYou[index];
+                return HomeOfferCard(
+                  title: offer.title,
+                  label: offer.tag,
+                  icon: offer.icon,
+                  backgroundColor:
+                      offer.cardColor ?? const Color(0xFFE8ECDD),
+                  tagBgColor:
+                      offer.tagBgColor ?? const Color(0xFFD6DEC9),
+                  tagTextColor:
+                      offer.tagTextColor ?? AppColors.deepForestGreen,
+                  iconColor:
+                      offer.tagTextColor ?? AppColors.deepForestGreen,
+                );
+              },
             ),
           ),
         ),

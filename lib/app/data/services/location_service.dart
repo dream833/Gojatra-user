@@ -34,17 +34,15 @@ class LocationService extends GetxService with WidgetsBindingObserver {
     super.onInit();
     WidgetsBinding.instance.addObserver(this);
     _initServiceStream();
-    checkLocationStatus(showPromptIfOff: false);
-    fetchOriginalLocation();
   }
 
   /// Query live device GPS coordinates and reverse-geocode to human address
-  Future<Position?> fetchOriginalLocation() async {
+  Future<Position?> fetchOriginalLocation({bool askPermission = false}) async {
     final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
     if (isTest) return null;
 
     try {
-      final hasAccess = await checkLocationStatus(showPromptIfOff: false);
+      final hasAccess = await checkLocationStatus(showPromptIfOff: askPermission);
       if (!hasAccess) return null;
 
       final pos = await Geolocator.getCurrentPosition(
@@ -137,7 +135,11 @@ class LocationService extends GetxService with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       // App came back to foreground (e.g. from system location toggle)
-      checkLocationStatus(showPromptIfOff: false);
+      checkLocationStatus(showPromptIfOff: false).then((granted) {
+        if (granted) {
+          fetchOriginalLocation();
+        }
+      });
     }
   }
 

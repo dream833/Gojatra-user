@@ -108,8 +108,16 @@ class HomeController extends GetxController
     }
 
     loadHomeData();
-    checkDeviceLocationStatus(showPromptIfOff: false);
-    fetchOriginalLocation();
+    _initLocationAfterLogin();
+  }
+
+  /// Request location permission / GPS after login, then fetch live location
+  Future<void> _initLocationAfterLogin() async {
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    if (isTest) return;
+    await Future.delayed(const Duration(milliseconds: 350));
+    await checkDeviceLocationStatus(showPromptIfOff: true);
+    await fetchOriginalLocation();
   }
 
   /// Fetch user's real original location via GPS and reverse-geocode to address
@@ -119,7 +127,7 @@ class HomeController extends GetxController
     try {
       if (Get.isRegistered<LocationService>()) {
         final loc = Get.find<LocationService>();
-        final pos = await loc.fetchOriginalLocation();
+        final pos = await loc.fetchOriginalLocation(askPermission: false);
         if (pos != null && loc.liveAddress.value.isNotEmpty) {
           pickupLocation.value = loc.liveAddress.value;
         }

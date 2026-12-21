@@ -19,7 +19,7 @@ class PlanRideController extends GetxController {
   final selectedPersona = 'For me'.obs;
   final isLocating = false.obs;
 
-  // Preset suggestions for Pickup locations
+  // Real interactive options for Pickup locations (no hardcoded demo places)
   final List<Map<String, dynamic>> pickupPresets = [
     {
       'title': 'Choose on Live Map',
@@ -31,96 +31,19 @@ class PlanRideController extends GetxController {
     {
       'title': 'Current Location',
       'subtitle': 'Use live phone GPS coordinates',
-      'full': 'Current GPS Location, Kolkata',
+      'full': 'CURRENT_GPS',
       'isMap': false,
       'isGps': true,
     },
-    {
-      'title': 'Home (Saved)',
-      'subtitle': 'Block CD, Sector 1, Salt Lake · Quick Pin',
-      'full': 'Salt Lake Sector 1, Home',
-      'isMap': false,
-      'isGps': false,
-    },
-    {
-      'title': 'Work (Saved)',
-      'subtitle': 'Ecospace Business Park, New Town · Quick Pin',
-      'full': 'Ecospace Business Park, Work',
-      'isMap': false,
-      'isGps': false,
-    },
-    {
-      'title': 'Howrah Railway Station',
-      'subtitle': 'Station Road, Howrah · Main Pickup Bay',
-      'full': 'Howrah Railway Station, Kolkata',
-      'isMap': false,
-      'isGps': false,
-    },
-    {
-      'title': 'Airport Terminal 2',
-      'subtitle': 'CCU Netaji Subhash Chandra Bose Airport',
-      'full': 'Airport Terminal 2, Kolkata',
-      'isMap': false,
-      'isGps': false,
-    },
-    {
-      'title': 'Salt Lake Sector V',
-      'subtitle': 'College More / Webel Crossing, Bidhannagar',
-      'full': 'Salt Lake Sector V, Kolkata',
-      'isMap': false,
-      'isGps': false,
-    },
   ];
 
-  // Preset suggestions for Destination locations
+  // Real interactive options for Destination locations (no hardcoded demo places)
   final List<Map<String, dynamic>> dropPresets = [
     {
       'title': 'Choose on Live Map',
       'subtitle': 'Pin your destination point visually on map',
       'full': 'MAP_PICKER',
       'isMap': true,
-      'isGps': false,
-    },
-    {
-      'title': 'Park Street',
-      'subtitle': 'Park Street area, Kolkata · 4.8 km',
-      'full': 'Park Street, Kolkata',
-      'isMap': false,
-      'isGps': false,
-    },
-    {
-      'title': 'Howrah Railway Station',
-      'subtitle': 'Station Road, Howrah · 8.2 km',
-      'full': 'Howrah Railway Station, Kolkata',
-      'isMap': false,
-      'isGps': false,
-    },
-    {
-      'title': 'Airport Terminal 2',
-      'subtitle': 'CCU Netaji Subhash Airport · 14.5 km',
-      'full': 'Airport Terminal 2, Kolkata',
-      'isMap': false,
-      'isGps': false,
-    },
-    {
-      'title': 'Salt Lake Sector V',
-      'subtitle': 'IT Hub, Bidhannagar, Kolkata · 3.1 km',
-      'full': 'Salt Lake Sector V, Kolkata',
-      'isMap': false,
-      'isGps': false,
-    },
-    {
-      'title': 'Victoria Memorial',
-      'subtitle': 'Queens Way, Maidan, Kolkata · 6.4 km',
-      'full': 'Victoria Memorial, Kolkata',
-      'isMap': false,
-      'isGps': false,
-    },
-    {
-      'title': 'New Town City Center 2',
-      'subtitle': 'Rajarhat Main Road, Kolkata · 9.6 km',
-      'full': 'New Town City Center 2, Kolkata',
-      'isMap': false,
       'isGps': false,
     },
   ];
@@ -131,14 +54,10 @@ class PlanRideController extends GetxController {
     final homeController = Get.isRegistered<HomeController>()
         ? Get.find<HomeController>()
         : null;
-    final initialPickup =
-        homeController?.pickupLocation.value.isNotEmpty == true
-        ? homeController!.pickupLocation.value
-        : 'Salt Lake, Kolkata';
-    final initialDrop = homeController?.destinationLocation.value ?? '';
+    final initialPickup = homeController?.pickupLocation.value ?? '';
 
     pickupTextController.text = initialPickup;
-    dropTextController.text = initialDrop;
+    dropTextController.text = '';
 
     final args = Get.arguments;
     if (args is Map && args['isChangingPickup'] == true) {
@@ -220,13 +139,17 @@ class PlanRideController extends GetxController {
         if (pos != null && loc.liveAddress.value.isNotEmpty) {
           pickupTextController.text = loc.liveAddress.value;
         } else {
-          pickupTextController.text = 'Salt Lake Sector 1, Kolkata';
+          AppConfig.showError(
+            title: 'Location Unavailable',
+            message: 'Unable to fetch current GPS location.',
+          );
         }
       } catch (_) {
-        pickupTextController.text = 'Salt Lake Sector 1, Kolkata';
+        AppConfig.showError(
+          title: 'Location Unavailable',
+          message: 'Unable to fetch current GPS location.',
+        );
       }
-    } else {
-      pickupTextController.text = 'Salt Lake Sector 1, Kolkata';
     }
     isLocating.value = false;
     isEditingPickup.value = false;

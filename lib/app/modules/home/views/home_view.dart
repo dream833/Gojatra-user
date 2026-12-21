@@ -4,18 +4,17 @@ import 'package:get/get.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 import 'package:gojtrauser/app/widgets/location_status_banner.dart';
 import 'package:gojtrauser/app/widgets/no_internet_banner.dart';
+
 import '../../../widgets/app_confirmation_dialog.dart';
 import '../../bottom_nav/controllers/bottom_nav_controller.dart';
 import '../../bottom_nav/views/bottom_nav_view.dart';
 import '../controllers/home_controller.dart';
-import 'widgets/home_category_rail.dart';
 import 'widgets/home_greeting_header.dart';
 import 'widgets/home_map_search_card.dart';
 import 'widgets/home_offers_section.dart';
 import 'widgets/home_shimmer_skeleton.dart';
 import 'widgets/home_sub_tabs.dart';
 import 'widgets/home_top_bar.dart';
-import 'widgets/home_trust_banner.dart';
 
 /// Premium Android Home Screen for GO JATRA Ride-Booking App
 /// Built strictly to GO JATRA design specifications:
@@ -112,24 +111,7 @@ class HomeView extends GetView<HomeController> {
           // Section 2 & 3: Live Map Preview with Floating Search Card (Full-Width Edge-to-Edge like Ola)
           const HomeMapSearchCard(),
 
-          // Spacing to category heading (16 dp)
-          SizedBox(height: 16.h),
-
-          // Section 4: "Choose a way to go" Horizontal Carousel
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: const HomeCategoryRail(),
-          ),
-
           SizedBox(height: 18.h),
-
-          // Section 5: Trust Banner ("Reliable rides, clear fares.")
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: const HomeTrustBanner(),
-          ),
-
-          SizedBox(height: 20.h),
 
           // Section 6: "Offers for you" Section
           Padding(
