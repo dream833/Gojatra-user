@@ -18,6 +18,16 @@ const String USER_PROFILE_URL = '/app/api/user/auth/profile';
 const String LOGOUT_URL = '/app/api/user/auth/logout';
 const String USER_OFFERS_LIST_URL = '/app/api/user/offers/list';
 const String USER_OFFERS_APPLY_URL = '/app/api/user/offers/apply';
+const String MAPS_ZONES_URL = '/app/api/user/maps/zones';
+const String MAPS_CHECK_ZONE_URL = '/app/api/user/maps/check_zone';
+const String MAPS_AUTOCOMPLETE_URL = '/app/api/user/maps/places_autocomplete';
+const String MAPS_PLACE_DETAILS_URL = '/app/api/user/maps/place_details';
+const String MAPS_GEOCODE_URL = '/app/api/user/maps/geocode';
+const String MAPS_DIRECTIONS_URL = '/app/api/user/maps/directions';
+const String RIDES_ESTIMATE_URL = '/app/api/user/rides/estimate';
+const String RIDES_CREATE_URL = '/app/api/user/rides/create';
+const String RIDES_STATUS_URL = '/app/api/user/rides/status';
+const String RIDES_CANCEL_URL = '/app/api/user/rides/cancel';
 
 final GetStorage getBox = GetStorage();
 final RxBool isDebugMode = kDebugMode.obs;

@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/services/user_maps_service.dart';
 import 'package:gojtrauser/app/widgets/location_disabled_sheet.dart';
 
 /// Centralized Location Service for Go Jatra
@@ -24,8 +25,9 @@ class LocationService extends GetxService with WidgetsBindingObserver {
 
   // Live Original Coordinates & Geocoded Address
   final livePosition = Rxn<Position>();
-  final liveCoordinates = Rx<LatLng>(const LatLng(22.5726, 88.3639)); // Default Kolkata
-  final liveAddress = 'Salt Lake Sector 1, Kolkata'.obs;
+  final liveCoordinates = Rx<LatLng>(const LatLng(22.5726, 88.3639));
+  final liveAddress = ''.obs;
+  final lastPinnedCoordinates = Rxn<LatLng>();
 
   StreamSubscription<ServiceStatus>? _serviceStatusSub;
 
@@ -62,12 +64,18 @@ class LocationService extends GetxService with WidgetsBindingObserver {
     }
   }
 
-  /// Reverse-geocode coordinates using native geocoder with OpenStreetMap fallback
+  /// Reverse-geocode coordinates via secure GoJatra Google Maps proxy with native/OSM fallback
   Future<String> reverseGeocode(double lat, double lng) async {
     final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
-    if (isTest) return 'Salt Lake Sector 1, Kolkata';
+    if (isTest) return 'Test Location';
 
-    // 1. Try native geocoding
+    // 1. Try secure backend Google Geocoding API
+    final backendGeo = await UserMapsService.instance.reverseGeocode(lat, lng);
+    if (backendGeo.success && backendGeo.formattedAddress.isNotEmpty) {
+      return backendGeo.formattedAddress;
+    }
+
+    // 2. Try native geocoding
     try {
       final placemarks = await Geocoding().placemarkFromCoordinates(lat, lng);
       if (placemarks.isNotEmpty) {

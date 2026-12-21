@@ -182,15 +182,9 @@ class PlanRideView extends GetView<PlanRideController> {
           ),
           SizedBox(width: 8.w),
           _buildShortcutChip(
-            icon: Iconsax.home_2,
-            label: 'Home',
-            onTap: () => controller.selectPlace('Salt Lake Sector 1, Home'),
-          ),
-          SizedBox(width: 8.w),
-          _buildShortcutChip(
-            icon: Iconsax.briefcase,
-            label: 'Work',
-            onTap: () => controller.selectPlace('Ecospace Business Park, Work'),
+            icon: Iconsax.gps,
+            label: 'Use GPS',
+            onTap: () => controller.useCurrentGpsLocation(),
           ),
           SizedBox(width: 8.w),
           _buildShortcutChip(
@@ -307,94 +301,169 @@ class PlanRideView extends GetView<PlanRideController> {
   Widget _buildSuggestionsList() {
     return Obx(() {
       final isPickup = controller.isEditingPickup.value;
-      final query = controller.searchQuery.value;
       final presets = isPickup ? controller.pickupPresets : controller.dropPresets;
+      final predictions = controller.placePredictions;
+      final searching = controller.isSearchingPlaces.value;
 
-      final filtered = presets.where((item) {
-        if (query.isEmpty) return true;
-        final title = (item['title'] as String).toLowerCase();
-        final subtitle = (item['subtitle'] as String).toLowerCase();
-        return title.contains(query) || subtitle.contains(query);
-      }).toList();
-
-      return ListView.separated(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: filtered.length,
-        separatorBuilder: (context, index) => Divider(
-          height: 1.h,
-          thickness: 0.8,
-          indent: 48.w,
-          color: AppColors.warmBeige.withOpacity(0.7),
-        ),
-        itemBuilder: (context, index) {
-          final item = filtered[index];
-          final title = item['title'] as String;
-          final subtitle = item['subtitle'] as String;
-          final full = item['full'] as String;
-          final isGps = item['isGps'] == true;
-          final isMap = item['isMap'] == true;
-
-          return ListTile(
-            contentPadding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
-            leading: Container(
-              width: 38.w,
-              height: 38.w,
-              decoration: BoxDecoration(
-                color: (isGps || isMap)
-                    ? AppColors.deepForestGreen.withOpacity(0.12)
-                    : AppColors.warmBeige.withOpacity(0.4),
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Icon(
-                  isMap
-                      ? Iconsax.map
-                      : isGps
-                          ? Icons.my_location_rounded
-                          : isPickup
-                              ? Iconsax.location
-                              : Iconsax.routing_2,
-                  size: 18.sp,
-                  color: (isGps || isMap) ? AppColors.deepForestGreen : AppColors.nearBlack,
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (searching)
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 10.h),
+              child: const Center(
+                child: SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
                 ),
               ),
             ),
-            title: Text(
-              title,
-              style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w700,
-                color: AppColors.nearBlack,
+          if (predictions.isNotEmpty) ...[
+            ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: predictions.length,
+              separatorBuilder: (_, __) => Divider(
+                height: 1.h,
+                thickness: 0.8,
+                indent: 48.w,
+                color: AppColors.warmBeige.withOpacity(0.7),
               ),
+              itemBuilder: (context, index) {
+                final pred = predictions[index];
+                return ListTile(
+                  contentPadding:
+                      EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+                  leading: Container(
+                    width: 38.w,
+                    height: 38.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.warmBeige.withOpacity(0.4),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
+                      child: Icon(
+                        Iconsax.location,
+                        size: 18.sp,
+                        color: AppColors.nearBlack,
+                      ),
+                    ),
+                  ),
+                  title: Text(
+                    pred.mainText.isNotEmpty ? pred.mainText : pred.description,
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.nearBlack,
+                    ),
+                  ),
+                  subtitle: pred.secondaryText.isNotEmpty
+                      ? Text(
+                          pred.secondaryText,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Manrope',
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.softSlate,
+                          ),
+                        )
+                      : null,
+                  trailing: Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 14.sp,
+                    color: AppColors.softSlate.withOpacity(0.7),
+                  ),
+                  onTap: () {
+                    HapticFeedback.lightImpact();
+                    controller.selectPrediction(pred);
+                  },
+                );
+              },
             ),
-            subtitle: Text(
-              subtitle,
-              style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 12.sp,
-                fontWeight: FontWeight.w500,
-                color: AppColors.softSlate,
-              ),
+            Divider(
+              height: 12.h,
+              thickness: 1,
+              color: AppColors.warmBeige.withOpacity(0.8),
             ),
-            trailing: Icon(
-              Icons.arrow_forward_ios_rounded,
-              size: 14.sp,
-              color: AppColors.softSlate.withOpacity(0.7),
+          ],
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: presets.length,
+            separatorBuilder: (_, __) => Divider(
+              height: 1.h,
+              thickness: 0.8,
+              indent: 48.w,
+              color: AppColors.warmBeige.withOpacity(0.7),
             ),
-            onTap: () {
-              HapticFeedback.lightImpact();
-              if (isGps) {
-                controller.useCurrentGpsLocation();
-              } else if (isMap) {
-                controller.openMapPinPicker(context);
-              } else {
-                controller.selectPlace(full);
-              }
+            itemBuilder: (context, index) {
+              final item = presets[index];
+              final title = item['title'] as String;
+              final subtitle = item['subtitle'] as String;
+              final isGps = item['isGps'] == true;
+              final isMap = item['isMap'] == true;
+
+              return ListTile(
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+                leading: Container(
+                  width: 38.w,
+                  height: 38.w,
+                  decoration: BoxDecoration(
+                    color: AppColors.deepForestGreen.withOpacity(0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: Icon(
+                      isMap
+                          ? Iconsax.map
+                          : isGps
+                              ? Icons.my_location_rounded
+                              : Iconsax.location,
+                      size: 18.sp,
+                      color: AppColors.deepForestGreen,
+                    ),
+                  ),
+                ),
+                title: Text(
+                  title,
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.nearBlack,
+                  ),
+                ),
+                subtitle: Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.softSlate,
+                  ),
+                ),
+                trailing: Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 14.sp,
+                  color: AppColors.softSlate.withOpacity(0.7),
+                ),
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  if (isGps) {
+                    controller.useCurrentGpsLocation();
+                  } else if (isMap) {
+                    controller.openMapPinPicker(context);
+                  }
+                },
+              );
             },
-          );
-        },
+          ),
+        ],
       );
     });
   }

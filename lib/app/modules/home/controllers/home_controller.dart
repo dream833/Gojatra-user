@@ -28,8 +28,12 @@ class HomeController extends GetxController
 
   // 1. User Greeting & Current Pickup Location
   final userName = 'SBS'.obs;
-  final pickupLocation = 'Salt Lake, Kolkata'.obs;
-  final destinationLocation = 'Park Street, Kolkata'.obs;
+  final pickupLocation = ''.obs;
+  final destinationLocation = ''.obs;
+  final pickupLat = RxnDouble();
+  final pickupLng = RxnDouble();
+  final destinationLat = RxnDouble();
+  final destinationLng = RxnDouble();
   final showCurrentLocationCallout = false.obs;
   final searchController = TextEditingController();
   final isNotificationEnabled = true.obs;

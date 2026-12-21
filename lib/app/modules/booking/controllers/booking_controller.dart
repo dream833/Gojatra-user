@@ -6,6 +6,8 @@ import 'package:iconsax/iconsax.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
 import 'package:gojtrauser/app/data/services/user_offers_service.dart';
+import 'package:gojtrauser/app/data/services/user_rides_service.dart';
+import 'package:gojtrauser/app/modules/home/controllers/home_controller.dart';
 import '../../home/models/ride_service_model.dart';
 import '../models/ride_booking_model.dart';
 import '../views/widgets/cancel_ride_reason_sheet.dart';
@@ -41,9 +43,21 @@ class BookingController extends GetxController {
     'Other reason',
   ];
 
-  Timer? _searchTimer;
+  final pickupLat = RxnDouble();
+  final pickupLng = RxnDouble();
+  final dropLat = RxnDouble();
+  final dropLng = RxnDouble();
+  final activeRideId = RxnInt();
+  final activeRideCode = ''.obs;
+  final tripScope = 'local'.obs;
+  final routeDistanceKm = 0.0.obs;
+  final routeDurationMin = 0.obs;
+  final isLoadingEstimate = false.obs;
 
-  final List<RideServiceModel> availableVehicles = [
+  Timer? _searchTimer;
+  Timer? _statusPollTimer;
+
+  final RxList<RideServiceModel> availableVehicles = <RideServiceModel>[
     const RideServiceModel(
       id: 'bike',
       name: 'Go Bike',
@@ -83,12 +97,13 @@ class BookingController extends GetxController {
       themeColor: Color(0xFF2563EB),
       capacity: 4,
     ),
-  ];
+  ].obs;
 
   @override
   void onInit() {
     super.onInit();
     final args = Get.arguments as Map<String, dynamic>?;
+    final home = Get.isRegistered<HomeController>() ? Get.find<HomeController>() : null;
     if (args != null) {
       if (args['service'] != null) {
         selectedService = (args['service'] as RideServiceModel).obs;
@@ -101,8 +116,48 @@ class BookingController extends GetxController {
       if (args['destination'] != null) {
         dropoffAddress.value = args['destination'] as String;
       }
+      pickupLat.value = double.tryParse('${args['pickup_lat'] ?? ''}') ?? home?.pickupLat.value;
+      pickupLng.value = double.tryParse('${args['pickup_lng'] ?? ''}') ?? home?.pickupLng.value;
+      dropLat.value = double.tryParse('${args['drop_lat'] ?? ''}') ?? home?.destinationLat.value;
+      dropLng.value = double.tryParse('${args['drop_lng'] ?? ''}') ?? home?.destinationLng.value;
     } else {
       selectedService = availableVehicles.first.obs;
+      pickupLat.value = home?.pickupLat.value;
+      pickupLng.value = home?.pickupLng.value;
+      dropLat.value = home?.destinationLat.value;
+      dropLng.value = home?.destinationLng.value;
+    }
+    fetchDynamicEstimate();
+  }
+
+  Future<void> fetchDynamicEstimate() async {
+    if (pickupLat.value == null ||
+        pickupLng.value == null ||
+        dropLat.value == null ||
+        dropLng.value == null ||
+        !UserRidesService.instance.hasAuthToken) {
+      return;
+    }
+    isLoadingEstimate.value = true;
+    try {
+      final res = await UserRidesService.instance.estimateRides(
+        pickupLat: pickupLat.value!,
+        pickupLng: pickupLng.value!,
+        dropLat: dropLat.value!,
+        dropLng: dropLng.value!,
+        promoCode: couponCode.value.isNotEmpty ? couponCode.value : null,
+      );
+      if (res.success && res.vehicles.isNotEmpty) {
+        tripScope.value = res.tripScope;
+        routeDistanceKm.value = res.distanceKm;
+        routeDurationMin.value = res.durationMinutes;
+        availableVehicles.assignAll(res.vehicles);
+        final currentId = selectedService.value.id;
+        final matched = res.vehicles.where((v) => v.id == currentId);
+        selectedService.value = matched.isNotEmpty ? matched.first : res.vehicles.first;
+      }
+    } finally {
+      isLoadingEstimate.value = false;
     }
   }
 
@@ -149,6 +204,14 @@ class BookingController extends GetxController {
     return discounted > 10 ? discounted : 10.0;
   }
 
+  String _normalizedPaymentMode() {
+    final raw = paymentMethod.value.toLowerCase();
+    if (raw.contains('wallet') || raw.contains('gopay')) return 'wallet';
+    if (raw.contains('upi')) return 'upi';
+    if (raw.contains('card') || raw.contains('visa')) return 'card';
+    return 'cash';
+  }
+
   Future<void> startBooking() async {
     final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
     if (!isTest && Get.isRegistered<LocationService>()) {
@@ -158,14 +221,78 @@ class BookingController extends GetxController {
 
     bookingStatus.value = RideBookingStatus.searchingDriver;
 
-    // Simulate finding a nearby captain after 2.5 seconds
+    if (!isTest &&
+        UserRidesService.instance.hasAuthToken &&
+        pickupLat.value != null &&
+        pickupLng.value != null &&
+        dropLat.value != null &&
+        dropLng.value != null) {
+      final res = await UserRidesService.instance.createRide(
+        vehicleType: selectedService.value.id,
+        pickupAddress: pickupAddress.value,
+        pickupLat: pickupLat.value!,
+        pickupLng: pickupLng.value!,
+        dropAddress: dropoffAddress.value,
+        dropLat: dropLat.value!,
+        dropLng: dropLng.value!,
+        paymentMode: _normalizedPaymentMode(),
+        promoCode: couponCode.value.isNotEmpty ? couponCode.value : null,
+      );
+      if (!res.success || res.rideId == null) {
+        bookingStatus.value = RideBookingStatus.idle;
+        Get.snackbar('Booking Failed', res.message);
+        return;
+      }
+      activeRideId.value = res.rideId;
+      activeRideCode.value = res.rideCode ?? '';
+      if (res.startOtp != null && res.startOtp!.isNotEmpty) {
+        otp.value = res.startOtp!;
+      }
+      _startStatusPolling(res.rideId!);
+      return;
+    }
+
+    // Fallback simulation for widget tests or offline UI preview
     _searchTimer = Timer(const Duration(milliseconds: 2500), () {
       bookingStatus.value = RideBookingStatus.driverAssigned;
     });
   }
 
+  void _startStatusPolling(int rideId) {
+    _statusPollTimer?.cancel();
+    _statusPollTimer = Timer.periodic(const Duration(seconds: 4), (_) async {
+      final data = await UserRidesService.instance.getRideStatus(rideId);
+      if (data == null) return;
+
+      final status = (data['status'] ?? '').toString();
+      final captain = data['captain'] as Map<String, dynamic>?;
+      if (captain != null) {
+        captainName.value = (captain['name'] ?? captainName.value).toString();
+        captainPhone.value = (captain['phone'] ?? captainPhone.value).toString();
+        vehicleNumber.value = (captain['vehicle_number'] ?? vehicleNumber.value).toString();
+        captainRating.value = double.tryParse('${captain['rating'] ?? captainRating.value}') ?? captainRating.value;
+        totalTrips.value = int.tryParse('${captain['total_rides'] ?? totalTrips.value}') ?? totalTrips.value;
+      }
+
+      if (status == 'accepted') {
+        bookingStatus.value = RideBookingStatus.driverAssigned;
+      } else if (status == 'arrived') {
+        bookingStatus.value = RideBookingStatus.arrived;
+      } else if (status == 'in_progress') {
+        bookingStatus.value = RideBookingStatus.inTransit;
+      } else if (status == 'completed') {
+        bookingStatus.value = RideBookingStatus.completed;
+        _statusPollTimer?.cancel();
+      } else if (status == 'cancelled') {
+        bookingStatus.value = RideBookingStatus.idle;
+        _statusPollTimer?.cancel();
+      }
+    });
+  }
+
   void cancelBooking() {
     _searchTimer?.cancel();
+    _statusPollTimer?.cancel();
     bookingStatus.value = RideBookingStatus.idle;
   }
 
@@ -173,8 +300,16 @@ class BookingController extends GetxController {
     CancelRideReasonSheet.show();
   }
 
-  void confirmCancellation() {
+  Future<void> confirmCancellation() async {
     _searchTimer?.cancel();
+    _statusPollTimer?.cancel();
+    if (activeRideId.value != null) {
+      await UserRidesService.instance.cancelRide(
+        activeRideId.value!,
+        selectedCancelReason.value,
+      );
+      activeRideId.value = null;
+    }
     bookingStatus.value = RideBookingStatus.idle;
     if (Get.isBottomSheetOpen == true) {
       Get.back();
@@ -400,6 +535,7 @@ class BookingController extends GetxController {
   @override
   void onClose() {
     _searchTimer?.cancel();
+    _statusPollTimer?.cancel();
     otherCancelReasonController.dispose();
     super.onClose();
   }

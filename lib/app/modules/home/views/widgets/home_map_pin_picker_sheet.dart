@@ -39,18 +39,12 @@ class HomeMapPinPickerSheet extends GetView {
   Widget build(BuildContext context) {
     final selectedLocation = (initialLocation.isNotEmpty
             ? initialLocation
-            : (isPickup ? 'Salt Lake, Kolkata' : 'Park Street, Kolkata'))
+            : 'Move map pin to select location')
         .obs;
-
-    final landmarks = [
-      'Salt Lake Sector V, Kolkata',
-      'Park Street, Kolkata',
-      'Howrah Railway Station',
-      'Airport Terminal 2, Kolkata',
-      'Victoria Memorial, Maidan',
-      'New Town City Center 2',
-      'Esplanade Metro Station',
-    ];
+    final loc = Get.isRegistered<LocationService>()
+        ? Get.find<LocationService>()
+        : Get.put(LocationService());
+    loc.lastPinnedCoordinates.value = loc.liveCoordinates.value;
 
     final themeColor =
         isPickup ? AppColors.freshGreen : AppColors.deepForestGreen;
@@ -112,80 +106,17 @@ class HomeMapPinPickerSheet extends GetView {
             ),
           ),
 
-          // Horizontal Landmark Chips
-          SizedBox(
-            height: 38.h,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              itemCount: landmarks.length,
-              separatorBuilder: (context, index) => SizedBox(width: 8.w),
-              itemBuilder: (context, index) {
-                final item = landmarks[index];
-                return Obx(() {
-                  final isSelected = selectedLocation.value == item;
-                  return GestureDetector(
-                    onTap: () => selectedLocation.value = item,
-                    child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? themeColor
-                            : AppColors.softWhite,
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(
-                          color: isSelected ? themeColor : AppColors.warmBeige,
-                          width: 1,
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Iconsax.location,
-                            size: 13.sp,
-                            color: isSelected
-                                ? Colors.white
-                                : AppColors.deepForestGreen,
-                          ),
-                          SizedBox(width: 5.w),
-                          Text(
-                            item.split(',').first,
-                            style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w600,
-                              color: isSelected
-                                  ? Colors.white
-                                  : AppColors.nearBlack,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                });
-              },
-            ),
-          ),
-
-          SizedBox(height: 10.h),
-
-          // Interactive Map Area with Centered Pin
+          // Live Interactive Map Area with Centered Pin
           Expanded(
             child: ClipRRect(
               child: Stack(
                 children: [
-                  // Free OpenStreetMap Interactive Canvas
                   Positioned.fill(
                     child: LiveMapPreviewWidget(
                       interactive: true,
                       showCenterPin: false,
                       onPositionChanged: (coords) async {
-                        final loc = Get.isRegistered<LocationService>()
-                            ? Get.find<LocationService>()
-                            : Get.put(LocationService());
+                        loc.lastPinnedCoordinates.value = coords;
                         final addr = await loc.reverseGeocode(
                           coords.latitude,
                           coords.longitude,
@@ -261,14 +192,18 @@ class HomeMapPinPickerSheet extends GetView {
                           final pos = await loc.fetchOriginalLocation();
                           if (pos != null && loc.liveAddress.value.isNotEmpty) {
                             selectedLocation.value = loc.liveAddress.value;
+                            loc.lastPinnedCoordinates.value =
+                                loc.liveCoordinates.value;
                           } else {
                             final homeController =
                                 Get.isRegistered<HomeController>()
                                     ? Get.find<HomeController>()
                                     : null;
-                            selectedLocation.value =
-                                homeController?.pickupLocation.value ??
-                                    'Salt Lake Sector 1, Kolkata';
+                            if (homeController != null &&
+                                homeController.pickupLocation.value.isNotEmpty) {
+                              selectedLocation.value =
+                                  homeController.pickupLocation.value;
+                            }
                           }
                         },
                         borderRadius: BorderRadius.circular(24.r),
