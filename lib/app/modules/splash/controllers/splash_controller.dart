@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../data/functions/app_config.dart' as fn_cfg;
+import '../../../data/services/onboarding_service.dart';
 import '../../../routes/app_pages.dart';
 import '../models/splash_feature_model.dart';
 
@@ -25,6 +26,7 @@ class SplashController extends GetxController with GetSingleTickerProviderStateM
   void onInit() {
     super.onInit();
     _initAnimations();
+    OnboardingService.instance.preloadAndCache();
     _navigateToNext();
   }
 

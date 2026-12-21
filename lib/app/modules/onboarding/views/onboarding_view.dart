@@ -123,8 +123,34 @@ class OnboardingView extends GetView<OnboardingController> {
         children: [
           SizedBox(height: 20.h),
 
-          // Flat & Light Illustration (no heavy bordered card)
-          OnboardingFlatIllustration(illustrationId: item.illustrationId),
+          // Dynamic network banner from Admin, or flat fallback illustration
+          if (item.imageUrl != null && item.imageUrl!.isNotEmpty)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20.r),
+              child: SizedBox(
+                width: double.infinity,
+                height: 270.h,
+                child: Image.network(
+                  item.imageUrl!,
+                  fit: BoxFit.contain,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                        strokeWidth: 2.2,
+                      ),
+                    );
+                  },
+                  errorBuilder: (context, error, stackTrace) =>
+                      OnboardingFlatIllustration(
+                        illustrationId: item.illustrationId,
+                      ),
+                ),
+              ),
+            )
+          else
+            OnboardingFlatIllustration(illustrationId: item.illustrationId),
 
           SizedBox(height: 36.h),
 

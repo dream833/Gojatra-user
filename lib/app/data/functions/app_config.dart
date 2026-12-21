@@ -8,8 +8,10 @@ const String BASE_URL = 'https://api.gojatra.in';
 const String GOOGLE_MAPS_API_KEY = 'YOUR_GOOGLE_MAPS_API_KEY';
 const String USER_TOKEN = 'auth_token';
 const String USER_DATA = 'user_data';
+const String ONBOARDING_CACHE_KEY = 'cached_onboarding_screens';
 
-// User App Auth Endpoints
+// User App Auth & Onboarding Endpoints
+const String USER_ONBOARDING_LIST_URL = '/app/api/user/onboarding/list';
 const String CHECK_USER_URL = '/app/api/user/auth/check_user';
 const String RESEND_OTP_URL = '/app/api/user/auth/resend_otp';
 const String VERIFY_OTP_URL = '/app/api/user/auth/verify_otp';
