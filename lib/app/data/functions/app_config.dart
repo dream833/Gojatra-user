@@ -3,9 +3,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'secrets.dart';
 
 const String BASE_URL = 'https://api.gojatra.in';
-const String GOOGLE_MAPS_API_KEY = 'AIzaSyCPyqZOlTqJkk-41pB9SKIVS7OqzpK2Ocs';
+const String GOOGLE_MAPS_API_KEY = googleMapsApiKey;
 const String USER_TOKEN = 'auth_token';
 const String USER_DATA = 'user_data';
 const String ONBOARDING_CACHE_KEY = 'cached_onboarding_screens';
