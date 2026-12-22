@@ -8,6 +8,7 @@ import 'package:gojtrauser/app/data/services/location_service.dart';
 import 'package:gojtrauser/app/data/services/user_offers_service.dart';
 import 'package:gojtrauser/app/data/services/user_rides_service.dart';
 import 'package:gojtrauser/app/modules/home/controllers/home_controller.dart';
+import '../../home/models/promo_offer_model.dart';
 import '../../home/models/ride_service_model.dart';
 import '../models/ride_booking_model.dart';
 import '../views/widgets/cancel_ride_reason_sheet.dart';
@@ -21,6 +22,8 @@ class BookingController extends GetxController {
   final couponCode = ''.obs;
   final discountAmount = 0.0.obs;
   final isApplyingOffer = false.obs;
+  final bookingOffers = <PromoOfferModel>[].obs;
+  final promoInputController = TextEditingController();
 
   final bookingStatus = RideBookingStatus.idle.obs;
   final otp = '4829'.obs;
@@ -103,7 +106,9 @@ class BookingController extends GetxController {
   void onInit() {
     super.onInit();
     final args = Get.arguments as Map<String, dynamic>?;
-    final home = Get.isRegistered<HomeController>() ? Get.find<HomeController>() : null;
+    final home = Get.isRegistered<HomeController>()
+        ? Get.find<HomeController>()
+        : null;
     if (args != null) {
       if (args['service'] != null) {
         selectedService = (args['service'] as RideServiceModel).obs;
@@ -116,10 +121,18 @@ class BookingController extends GetxController {
       if (args['destination'] != null) {
         dropoffAddress.value = args['destination'] as String;
       }
-      pickupLat.value = double.tryParse('${args['pickup_lat'] ?? ''}') ?? home?.pickupLat.value;
-      pickupLng.value = double.tryParse('${args['pickup_lng'] ?? ''}') ?? home?.pickupLng.value;
-      dropLat.value = double.tryParse('${args['drop_lat'] ?? ''}') ?? home?.destinationLat.value;
-      dropLng.value = double.tryParse('${args['drop_lng'] ?? ''}') ?? home?.destinationLng.value;
+      pickupLat.value =
+          double.tryParse('${args['pickup_lat'] ?? ''}') ??
+          home?.pickupLat.value;
+      pickupLng.value =
+          double.tryParse('${args['pickup_lng'] ?? ''}') ??
+          home?.pickupLng.value;
+      dropLat.value =
+          double.tryParse('${args['drop_lat'] ?? ''}') ??
+          home?.destinationLat.value;
+      dropLng.value =
+          double.tryParse('${args['drop_lng'] ?? ''}') ??
+          home?.destinationLng.value;
     } else {
       selectedService = availableVehicles.first.obs;
       pickupLat.value = home?.pickupLat.value;
@@ -154,7 +167,9 @@ class BookingController extends GetxController {
         availableVehicles.assignAll(res.vehicles);
         final currentId = selectedService.value.id;
         final matched = res.vehicles.where((v) => v.id == currentId);
-        selectedService.value = matched.isNotEmpty ? matched.first : res.vehicles.first;
+        selectedService.value = matched.isNotEmpty
+            ? matched.first
+            : res.vehicles.first;
       }
     } finally {
       isLoadingEstimate.value = false;
@@ -164,7 +179,22 @@ class BookingController extends GetxController {
   void selectVehicle(RideServiceModel service) {
     selectedService.value = service;
     if (couponCode.value.isNotEmpty) {
-      applyPromoByPrice(couponCode.value, previewOnly: true, silent: true);
+      applyPromoByPrice(couponCode.value, previewOnly: true, silent: true).then((
+        ok,
+      ) {
+        if (!ok && selectedService.value.id == service.id) {
+          final removed = couponCode.value;
+          clearPromo();
+          if (removed.isNotEmpty) {
+            Get.snackbar(
+              'Promo Removed',
+              '$removed is not valid for ${service.name}.',
+              snackPosition: SnackPosition.BOTTOM,
+              duration: const Duration(seconds: 2),
+            );
+          }
+        }
+      });
     }
   }
 
@@ -187,15 +217,336 @@ class BookingController extends GetxController {
         discountAmount.value = res.discountAmount;
         return true;
       }
+      if (couponCode.value.toUpperCase() == code.trim().toUpperCase()) {
+        couponCode.value = '';
+      }
+      discountAmount.value = 0.0;
       if (!silent) {
         Get.snackbar('Offer Not Eligible', res.message);
-      } else {
-        discountAmount.value = 0.0;
       }
       return false;
     } finally {
       isApplyingOffer.value = false;
     }
+  }
+
+  void clearPromo() {
+    couponCode.value = '';
+    discountAmount.value = 0.0;
+    promoInputController.clear();
+  }
+
+  Future<void> _refreshBookingOffers() async {
+    final price = selectedService.value.price;
+    final vType = selectedService.value.id;
+    if (bookingOffers.isEmpty && Get.isRegistered<HomeController>()) {
+      final cached = Get.find<HomeController>().offersForYou;
+      if (cached.isNotEmpty) {
+        bookingOffers.assignAll(cached);
+      }
+    }
+    final live = await UserOffersService.instance.fetchOffersResult(
+      amount: price,
+      vehicleType: vType,
+    );
+    if (live != null) {
+      bookingOffers.assignAll(live);
+    }
+  }
+
+  void showPromoPickerSheet() {
+    promoInputController.text = couponCode.value;
+    _refreshBookingOffers();
+
+    Get.bottomSheet(
+      Container(
+        constraints: BoxConstraints(maxHeight: 0.72.sh),
+        padding: EdgeInsets.all(20.r),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40.w,
+                height: 4.h,
+                decoration: BoxDecoration(
+                  color: AppColors.border,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+              ),
+            ),
+            SizedBox(height: 14.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Apply Promo Code',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.nearBlack,
+                  ),
+                ),
+                Obx(
+                  () => couponCode.value.isNotEmpty
+                      ? TextButton(
+                          onPressed: () {
+                            clearPromo();
+                            Get.back();
+                          },
+                          child: const Text(
+                            'Remove',
+                            style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontWeight: FontWeight.w700,
+                              color: Colors.red,
+                            ),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ),
+            SizedBox(height: 10.h),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: promoInputController,
+                    textCapitalization: TextCapitalization.characters,
+                    decoration: InputDecoration(
+                      hintText: 'Enter promo code',
+                      isDense: true,
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 14.w,
+                        vertical: 12.h,
+                      ),
+                      filled: true,
+                      fillColor: AppColors.stone,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                        borderSide: BorderSide(color: AppColors.warmBeige),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                        borderSide: BorderSide(color: AppColors.warmBeige),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 10.w),
+                Obx(
+                  () => ElevatedButton(
+                    onPressed: isApplyingOffer.value
+                        ? null
+                        : () async {
+                            final code = promoInputController.text.trim();
+                            if (code.isEmpty) return;
+                            final ok = await applyPromoByPrice(
+                              code,
+                              previewOnly: true,
+                            );
+                            if (ok) {
+                              Get.back();
+                            }
+                          },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.deepForestGreen,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 18.w,
+                        vertical: 13.h,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                    ),
+                    child: Text(
+                      isApplyingOffer.value ? '...' : 'Apply',
+                      style: const TextStyle(
+                        fontFamily: 'Manrope',
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 16.h),
+            Text(
+              'Available Offers',
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 13.sp,
+                fontWeight: FontWeight.w700,
+                color: AppColors.softSlate,
+              ),
+            ),
+            SizedBox(height: 8.h),
+            Flexible(
+              child: Obx(() {
+                if (bookingOffers.isEmpty) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16.h),
+                    child: Text(
+                      'No active promo offers found for this ride.',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 13.sp,
+                        color: AppColors.softSlate,
+                      ),
+                    ),
+                  );
+                }
+                return ListView.separated(
+                  shrinkWrap: true,
+                  itemCount: bookingOffers.length,
+                  separatorBuilder: (_, _) => SizedBox(height: 8.h),
+                  itemBuilder: (context, index) {
+                    final offer = bookingOffers[index];
+                    final isApplied =
+                        couponCode.value.toUpperCase() ==
+                        offer.code.toUpperCase();
+                    final isVehicleMatch = offer.isCompatibleWithVehicle(
+                      selectedService.value.id,
+                    );
+                    final canApply = offer.isEligible && isVehicleMatch;
+                    final disabledReason = !isVehicleMatch
+                        ? 'Only valid for ${offer.vehicleType.toUpperCase()} rides'
+                        : (offer.ineligibleReason ?? offer.eligibilityHint);
+                    return Container(
+                      padding: EdgeInsets.all(12.r),
+                      decoration: BoxDecoration(
+                        color: isApplied
+                            ? const Color(0xFFEBF2ED)
+                            : AppColors.stone,
+                        borderRadius: BorderRadius.circular(14.r),
+                        border: Border.all(
+                          color: isApplied
+                              ? AppColors.deepForestGreen
+                              : AppColors.warmBeige,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 7.w,
+                                        vertical: 2.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: offer.tagBgColor ??
+                                            const Color(0xFFDAE8DE),
+                                        borderRadius:
+                                            BorderRadius.circular(5.r),
+                                      ),
+                                      child: Text(
+                                        offer.code,
+                                        style: TextStyle(
+                                          fontFamily: 'Manrope',
+                                          fontSize: 10.sp,
+                                          fontWeight: FontWeight.w800,
+                                          color: offer.tagTextColor ??
+                                              AppColors.deepForestGreen,
+                                        ),
+                                      ),
+                                    ),
+                                    if (offer.calculatedDiscount != null &&
+                                        offer.calculatedDiscount! > 0) ...[
+                                      SizedBox(width: 6.w),
+                                      Text(
+                                        'Save ₹${offer.calculatedDiscount!.toInt()}',
+                                        style: TextStyle(
+                                          fontFamily: 'Manrope',
+                                          fontSize: 11.sp,
+                                          fontWeight: FontWeight.w800,
+                                          color: AppColors.deepForestGreen,
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                                SizedBox(height: 4.h),
+                                Text(
+                                  offer.title,
+                                  style: TextStyle(
+                                    fontFamily: 'Manrope',
+                                    fontSize: 13.5.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.nearBlack,
+                                  ),
+                                ),
+                                SizedBox(height: 2.h),
+                                Text(
+                                  canApply
+                                      ? offer.eligibilityHint
+                                      : disabledReason,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontFamily: 'Manrope',
+                                    fontSize: 11.5.sp,
+                                    color: canApply
+                                        ? AppColors.softSlate
+                                        : Colors.red.shade700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(width: 8.w),
+                          TextButton(
+                            onPressed: (!canApply || isApplyingOffer.value)
+                                ? null
+                                : () async {
+                                    if (isApplied) {
+                                      clearPromo();
+                                      Get.back();
+                                      return;
+                                    }
+                                    final ok = await applyPromoByPrice(
+                                      offer.code,
+                                      previewOnly: true,
+                                    );
+                                    if (ok) {
+                                      Get.back();
+                                    }
+                                  },
+                            child: Text(
+                              isApplied ? 'Applied' : 'Apply',
+                              style: TextStyle(
+                                fontFamily: 'Manrope',
+                                fontWeight: FontWeight.w800,
+                                color: !canApply
+                                    ? AppColors.softSlate
+                                    : AppColors.deepForestGreen,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                );
+              }),
+            ),
+          ],
+        ),
+      ),
+      isScrollControlled: true,
+    );
   }
 
   double get finalFare {
@@ -213,9 +564,13 @@ class BookingController extends GetxController {
   }
 
   Future<void> startBooking() async {
-    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains(
+      'Test',
+    );
     if (!isTest && Get.isRegistered<LocationService>()) {
-      final isEnabled = await Get.find<LocationService>().checkLocationStatus(showPromptIfOff: true);
+      final isEnabled = await Get.find<LocationService>().checkLocationStatus(
+        showPromptIfOff: true,
+      );
       if (!isEnabled) return;
     }
 
@@ -240,7 +595,11 @@ class BookingController extends GetxController {
       );
       if (!res.success || res.rideId == null) {
         bookingStatus.value = RideBookingStatus.idle;
-        Get.snackbar('Booking Failed', res.message);
+        if (res.requiresDuePayment && (res.pendingDue ?? 0) > 0) {
+          _showPendingDueSheet(res.pendingDue!, res.message);
+        } else {
+          Get.snackbar('Booking Failed', res.message);
+        }
         return;
       }
       activeRideId.value = res.rideId;
@@ -268,10 +627,16 @@ class BookingController extends GetxController {
       final captain = data['captain'] as Map<String, dynamic>?;
       if (captain != null) {
         captainName.value = (captain['name'] ?? captainName.value).toString();
-        captainPhone.value = (captain['phone'] ?? captainPhone.value).toString();
-        vehicleNumber.value = (captain['vehicle_number'] ?? vehicleNumber.value).toString();
-        captainRating.value = double.tryParse('${captain['rating'] ?? captainRating.value}') ?? captainRating.value;
-        totalTrips.value = int.tryParse('${captain['total_rides'] ?? totalTrips.value}') ?? totalTrips.value;
+        captainPhone.value = (captain['phone'] ?? captainPhone.value)
+            .toString();
+        vehicleNumber.value = (captain['vehicle_number'] ?? vehicleNumber.value)
+            .toString();
+        captainRating.value =
+            double.tryParse('${captain['rating'] ?? captainRating.value}') ??
+            captainRating.value;
+        totalTrips.value =
+            int.tryParse('${captain['total_rides'] ?? totalTrips.value}') ??
+            totalTrips.value;
       }
 
       if (status == 'accepted') {
@@ -283,6 +648,13 @@ class BookingController extends GetxController {
       } else if (status == 'completed') {
         bookingStatus.value = RideBookingStatus.completed;
         _statusPollTimer?.cancel();
+        if (Get.isRegistered<HomeController>()) {
+          Get.find<HomeController>().recordCompletedDestination(
+            address: dropoffAddress.value,
+            lat: dropLat.value,
+            lng: dropLng.value,
+          );
+        }
       } else if (status == 'cancelled') {
         bookingStatus.value = RideBookingStatus.idle;
         _statusPollTimer?.cancel();
@@ -300,14 +672,108 @@ class BookingController extends GetxController {
     CancelRideReasonSheet.show();
   }
 
+  void _showPendingDueSheet(double dueAmount, String reasonMessage) {
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(22.r),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Pending Due: ₹${dueAmount.toStringAsFixed(0)}',
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 18.sp,
+                fontWeight: FontWeight.w800,
+                color: Colors.red.shade700,
+              ),
+            ),
+            SizedBox(height: 8.h),
+            Text(
+              reasonMessage,
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 13.5.sp,
+                color: AppColors.softSlate,
+                height: 1.4,
+              ),
+            ),
+            SizedBox(height: 18.h),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Get.back(),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: Size(double.infinity, 48.h),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14.r),
+                      ),
+                    ),
+                    child: const Text('Cancel'),
+                  ),
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () async {
+                      final clearRes = await UserRidesService.instance
+                          .clearPendingDue(paymentMode: 'upi');
+                      Get.back();
+                      if (clearRes.success) {
+                        Get.snackbar(
+                          'Due Cleared',
+                          clearRes.message,
+                          backgroundColor: AppColors.deepForestGreen,
+                          colorText: Colors.white,
+                        );
+                      } else {
+                        Get.snackbar('Payment Failed', clearRes.message);
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.deepForestGreen,
+                      minimumSize: Size(double.infinity, 48.h),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14.r),
+                      ),
+                    ),
+                    child: const Text(
+                      'Pay & Clear Due',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      isScrollControlled: true,
+    );
+  }
+
   Future<void> confirmCancellation() async {
     _searchTimer?.cancel();
     _statusPollTimer?.cancel();
+    String cancelMsg = 'Reason: ${selectedCancelReason.value}';
     if (activeRideId.value != null) {
-      await UserRidesService.instance.cancelRide(
+      final res = await UserRidesService.instance.cancelRideDetailed(
         activeRideId.value!,
         selectedCancelReason.value,
       );
+      if (res.cancellationCharge > 0) {
+        cancelMsg = res.message;
+      }
       activeRideId.value = null;
     }
     bookingStatus.value = RideBookingStatus.idle;
@@ -316,12 +782,12 @@ class BookingController extends GetxController {
     }
     Get.snackbar(
       'Ride Cancelled',
-      'Reason: ${selectedCancelReason.value}',
+      cancelMsg,
       snackPosition: SnackPosition.TOP,
       backgroundColor: AppColors.nearBlack,
       colorText: Colors.white,
       margin: EdgeInsets.all(16.r),
-      duration: const Duration(seconds: 3),
+      duration: const Duration(seconds: 4),
       icon: const Icon(Icons.info_outline, color: Colors.white),
     );
   }
@@ -332,10 +798,26 @@ class BookingController extends GetxController {
 
   void showPaymentPickerSheet() {
     final options = [
-      {'title': 'GoPay Wallet (₹450)', 'sub': 'Fast 1-tap checkout', 'icon': Iconsax.wallet_3},
-      {'title': 'Cash on Ride', 'sub': 'Pay cash directly to driver', 'icon': Iconsax.money},
-      {'title': 'Google Pay UPI', 'sub': 'sbs@okhdfcbank', 'icon': Iconsax.scan_barcode},
-      {'title': 'HDFC Bank Visa Card', 'sub': '•••• 4829', 'icon': Iconsax.card},
+      {
+        'title': 'GoPay Wallet (₹450)',
+        'sub': 'Fast 1-tap checkout',
+        'icon': Iconsax.wallet_3,
+      },
+      {
+        'title': 'Cash on Ride',
+        'sub': 'Pay cash directly to driver',
+        'icon': Iconsax.money,
+      },
+      {
+        'title': 'Google Pay UPI',
+        'sub': 'sbs@okhdfcbank',
+        'icon': Iconsax.scan_barcode,
+      },
+      {
+        'title': 'HDFC Bank Visa Card',
+        'sub': '•••• 4829',
+        'icon': Iconsax.card,
+      },
     ];
 
     Get.bottomSheet(
@@ -385,18 +867,41 @@ class BookingController extends GetxController {
                       Container(
                         padding: EdgeInsets.all(8.r),
                         decoration: BoxDecoration(
-                          color: isSel ? AppColors.deepForestGreen.withOpacity(0.12) : AppColors.stone,
+                          color: isSel
+                              ? AppColors.deepForestGreen.withOpacity(0.12)
+                              : AppColors.stone,
                           borderRadius: BorderRadius.circular(10.r),
                         ),
-                        child: Icon(opt['icon'] as IconData, color: isSel ? AppColors.deepForestGreen : AppColors.softSlate, size: 20.sp),
+                        child: Icon(
+                          opt['icon'] as IconData,
+                          color: isSel
+                              ? AppColors.deepForestGreen
+                              : AppColors.softSlate,
+                          size: 20.sp,
+                        ),
                       ),
                       SizedBox(width: 14.w),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(title, style: TextStyle(fontFamily: 'Manrope', fontSize: 14.5.sp, fontWeight: FontWeight.w700, color: AppColors.nearBlack)),
-                            Text(opt['sub'] as String, style: TextStyle(fontFamily: 'Manrope', fontSize: 12.sp, color: AppColors.softSlate)),
+                            Text(
+                              title,
+                              style: TextStyle(
+                                fontFamily: 'Manrope',
+                                fontSize: 14.5.sp,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.nearBlack,
+                              ),
+                            ),
+                            Text(
+                              opt['sub'] as String,
+                              style: TextStyle(
+                                fontFamily: 'Manrope',
+                                fontSize: 12.sp,
+                                color: AppColors.softSlate,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -437,28 +942,52 @@ class BookingController extends GetxController {
               backgroundColor: AppColors.deepForestGreen,
               child: Text(
                 captainName.value[0],
-                style: TextStyle(fontFamily: 'Manrope', fontSize: 28.sp, fontWeight: FontWeight.w800, color: Colors.white),
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 28.sp,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                ),
               ),
             ),
             SizedBox(height: 14.h),
             Text(
               'Calling Captain ${captainName.value}',
-              style: TextStyle(fontFamily: 'Manrope', fontSize: 18.sp, fontWeight: FontWeight.w800, color: AppColors.nearBlack),
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 18.sp,
+                fontWeight: FontWeight.w800,
+                color: AppColors.nearBlack,
+              ),
             ),
             SizedBox(height: 4.h),
             Text(
               captainPhone.value,
-              style: TextStyle(fontFamily: 'Manrope', fontSize: 16.sp, fontWeight: FontWeight.w700, color: AppColors.deepForestGreen),
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w700,
+                color: AppColors.deepForestGreen,
+              ),
             ),
             SizedBox(height: 24.h),
             ElevatedButton.icon(
               onPressed: () => Get.back(),
               icon: const Icon(Icons.call_end, color: Colors.white),
-              label: const Text('End Call', style: TextStyle(fontFamily: 'Manrope', fontWeight: FontWeight.w700, color: Colors.white)),
+              label: const Text(
+                'End Call',
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red.shade700,
                 minimumSize: Size(double.infinity, 50.h),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
               ),
             ),
           ],
@@ -492,39 +1021,68 @@ class BookingController extends GetxController {
                 Expanded(
                   child: Text(
                     'Message ${captainName.value}',
-                    style: TextStyle(fontFamily: 'Manrope', fontSize: 17.sp, fontWeight: FontWeight.w800, color: AppColors.nearBlack),
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 17.sp,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.nearBlack,
+                    ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                IconButton(icon: const Icon(Icons.close), onPressed: () => Get.back()),
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Get.back(),
+                ),
               ],
             ),
             SizedBox(height: 10.h),
-            Text('Quick Replies:', style: TextStyle(fontFamily: 'Manrope', fontSize: 12.sp, fontWeight: FontWeight.w700, color: AppColors.softSlate)),
+            Text(
+              'Quick Replies:',
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 12.sp,
+                fontWeight: FontWeight.w700,
+                color: AppColors.softSlate,
+              ),
+            ),
             SizedBox(height: 8.h),
-            ...presets.map((msg) => InkWell(
-                  onTap: () {
-                    Get.back();
-                    Get.snackbar(
-                      'Message Sent to Captain',
-                      msg,
-                      snackPosition: SnackPosition.TOP,
-                      backgroundColor: const Color(0xFF075B30),
-                      colorText: Colors.white,
-                      margin: const EdgeInsets.all(16),
-                    );
-                  },
-                  child: Container(
-                    width: double.infinity,
-                    margin: EdgeInsets.symmetric(vertical: 4.h),
-                    padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
-                    decoration: BoxDecoration(
-                      color: AppColors.stone,
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    child: Text(msg, style: TextStyle(fontFamily: 'Manrope', fontSize: 13.sp, fontWeight: FontWeight.w600, color: AppColors.nearBlack)),
+            ...presets.map(
+              (msg) => InkWell(
+                onTap: () {
+                  Get.back();
+                  Get.snackbar(
+                    'Message Sent to Captain',
+                    msg,
+                    snackPosition: SnackPosition.TOP,
+                    backgroundColor: const Color(0xFF075B30),
+                    colorText: Colors.white,
+                    margin: const EdgeInsets.all(16),
+                  );
+                },
+                child: Container(
+                  width: double.infinity,
+                  margin: EdgeInsets.symmetric(vertical: 4.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 14.w,
+                    vertical: 10.h,
                   ),
-                )),
+                  decoration: BoxDecoration(
+                    color: AppColors.stone,
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Text(
+                    msg,
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.nearBlack,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -537,6 +1095,7 @@ class BookingController extends GetxController {
     _searchTimer?.cancel();
     _statusPollTimer?.cancel();
     otherCancelReasonController.dispose();
+    promoInputController.dispose();
     super.onClose();
   }
 }

@@ -154,7 +154,7 @@ class SosSafetySheet extends GetView {
             _buildEmergencyCallCard(
               title: 'Grievance Helpline',
               subtitle: 'Mon–Sun • Priority escalation desk',
-              number: '7003318440',
+              number: '9088188440',
               accentColor: AppColors.deepForestGreen,
               icon: Iconsax.call,
             ),

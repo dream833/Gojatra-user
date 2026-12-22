@@ -69,6 +69,8 @@ class OnboardingService {
               }
             }
           }
+        } else {
+          await getBox.remove(ONBOARDING_CACHE_KEY);
         }
       }
     } catch (_) {

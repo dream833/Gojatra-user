@@ -282,33 +282,36 @@ class BookingOptionsSheet extends GetView<BookingController> {
   }
 
   Widget _buildPaymentAndCouponRow() {
-    return InkWell(
-      onTap: () => controller.showPaymentPickerSheet(),
-      borderRadius: BorderRadius.circular(14.r),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceMuted,
-          borderRadius: BorderRadius.circular(14.r),
-          border: Border.all(
-            color: AppColors.border.withOpacity(0.8),
-            width: 1.0,
-          ),
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceMuted,
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(
+          color: AppColors.border.withOpacity(0.8),
+          width: 1.0,
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Expanded(
-              child: Row(
-                children: [
-                  Icon(
-                    Iconsax.wallet_3,
-                    size: 20.sp,
-                    color: AppColors.primary,
-                  ),
-                  SizedBox(width: 8.w),
-                  Flexible(
-                    child: Obx(() => Text(
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: InkWell(
+              onTap: () => controller.showPaymentPickerSheet(),
+              borderRadius: BorderRadius.circular(8.r),
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 2.h),
+                child: Row(
+                  children: [
+                    Icon(
+                      Iconsax.wallet_3,
+                      size: 20.sp,
+                      color: AppColors.primary,
+                    ),
+                    SizedBox(width: 8.w),
+                    Flexible(
+                      child: Obx(
+                        () => Text(
                           controller.paymentMethod.value,
                           style: TextStyle(
                             fontFamily: 'Manrope',
@@ -318,17 +321,29 @@ class BookingOptionsSheet extends GetView<BookingController> {
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                        )),
-                  ),
-                ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 4.w),
+                    Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      size: 16.sp,
+                      color: AppColors.softSlate,
+                    ),
+                  ],
+                ),
               ),
             ),
-            SizedBox(width: 8.w),
-            Row(
+          ),
+          SizedBox(width: 8.w),
+          InkWell(
+            onTap: () => controller.showPromoPickerSheet(),
+            borderRadius: BorderRadius.circular(8.r),
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 3.h),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                   decoration: BoxDecoration(
                     color: AppColors.accentLight,
                     borderRadius: BorderRadius.circular(6.r),
@@ -355,8 +370,8 @@ class BookingOptionsSheet extends GetView<BookingController> {
                 ),
               ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

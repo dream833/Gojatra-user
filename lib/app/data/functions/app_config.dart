@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 const String BASE_URL = 'https://api.gojatra.in';
-const String GOOGLE_MAPS_API_KEY = 'YOUR_GOOGLE_MAPS_API_KEY';
+const String GOOGLE_MAPS_API_KEY = 'AIzaSyCPyqZOlTqJkk-41pB9SKIVS7OqzpK2Ocs';
 const String USER_TOKEN = 'auth_token';
 const String USER_DATA = 'user_data';
 const String ONBOARDING_CACHE_KEY = 'cached_onboarding_screens';
@@ -30,6 +30,7 @@ const String RIDES_ESTIMATE_URL = '/app/api/user/rides/estimate';
 const String RIDES_CREATE_URL = '/app/api/user/rides/create';
 const String RIDES_STATUS_URL = '/app/api/user/rides/status';
 const String RIDES_CANCEL_URL = '/app/api/user/rides/cancel';
+const String RIDES_CLEAR_DUE_URL = '/app/api/user/rides/clear_due';
 
 final GetStorage getBox = GetStorage();
 final RxBool isDebugMode = kDebugMode.obs;

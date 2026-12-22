@@ -21,7 +21,7 @@ import '../views/widgets/parcel_coming_soon_sheet.dart';
 class HomeController extends GetxController
     with GetSingleTickerProviderStateMixin {
   final currentTab = 0.obs;
-  final isLoading = true.obs;
+  final isLoading = false.obs;
 
   // Live Map Vehicles Roaming Animation Controller
   late final AnimationController mapVehiclesAnim;
@@ -37,6 +37,11 @@ class HomeController extends GetxController
   final showCurrentLocationCallout = false.obs;
   final searchController = TextEditingController();
   final isNotificationEnabled = true.obs;
+  final completedDestinations = <Map<String, dynamic>>[].obs;
+
+  static const String _completedDestKey = 'completed_ride_destinations';
+  static const String _cachedOffersKey = 'cached_home_offers';
+  static const String _cachedPickupKey = 'cached_pickup_address';
 
   String get greetingText {
     final hour = DateTime.now().hour;
@@ -74,8 +79,9 @@ class HomeController extends GetxController
   // Parcel Coming Soon
   final isParcelNotified = false.obs;
 
-  // Live offers from backend (falls back to mock list only if network unavailable)
-  final offersForYou = <PromoOfferModel>[...HomeMockData.offersForYou].obs;
+  // Live offers from backend (loaded immediately from GetStorage cache, synced silently)
+  final offersForYou = <PromoOfferModel>[].obs;
+  final selectedOfferFilter = 0.obs;
   List<RideServiceModel> get rideServices => HomeMockData.rideServices;
   List<SavedPlaceModel> get savedPlaces => HomeMockData.savedPlaces;
   List<RecentSearchModel> get recentSearches => HomeMockData.recentSearches;
@@ -117,7 +123,9 @@ class HomeController extends GetxController
 
   /// Request location permission / GPS after login, then fetch live location
   Future<void> _initLocationAfterLogin() async {
-    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains(
+      'Test',
+    );
     if (isTest) return;
     await Future.delayed(const Duration(milliseconds: 350));
     await checkDeviceLocationStatus(showPromptIfOff: true);
@@ -126,7 +134,9 @@ class HomeController extends GetxController
 
   /// Fetch user's real original location via GPS and reverse-geocode to address
   Future<void> fetchOriginalLocation() async {
-    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains(
+      'Test',
+    );
     if (isTest) return;
     try {
       if (Get.isRegistered<LocationService>()) {
@@ -134,6 +144,7 @@ class HomeController extends GetxController
         final pos = await loc.fetchOriginalLocation(askPermission: false);
         if (pos != null && loc.liveAddress.value.isNotEmpty) {
           pickupLocation.value = loc.liveAddress.value;
+          fn_cfg.getBox.write(_cachedPickupKey, loc.liveAddress.value);
         }
       }
     } catch (_) {}
@@ -141,11 +152,15 @@ class HomeController extends GetxController
 
   /// Automatically check if device location (GPS) is ON or OFF
   Future<void> checkDeviceLocationStatus({bool showPromptIfOff = true}) async {
-    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains(
+      'Test',
+    );
     if (isTest) return;
     try {
       if (Get.isRegistered<LocationService>()) {
-        await Get.find<LocationService>().checkLocationStatus(showPromptIfOff: showPromptIfOff);
+        await Get.find<LocationService>().checkLocationStatus(
+          showPromptIfOff: showPromptIfOff,
+        );
       } else {
         final status = await Permission.location.status;
         if (!status.isGranted) {
@@ -156,24 +171,51 @@ class HomeController extends GetxController
   }
 
   Future<void> loadHomeData() async {
-    isLoading.value = true;
-    await Future.wait([
-      fetchLiveOffers(),
-      Future.delayed(const Duration(milliseconds: 600)),
-    ]);
-    isLoading.value = false;
+    _loadCompletedDestinations();
+    _loadCachedOffers();
+    _loadCachedPickup();
     if (Get.isRegistered<ShimmerAnimationController>()) {
       Get.find<ShimmerAnimationController>().stop();
     }
+    await fetchLiveOffers();
+  }
+
+  void _loadCachedPickup() {
+    if (pickupLocation.value.isNotEmpty) return;
+    final cached = fn_cfg.getBox.read(_cachedPickupKey)?.toString() ?? '';
+    if (cached.isNotEmpty) {
+      pickupLocation.value = cached;
+    }
+  }
+
+  void _loadCachedOffers() {
+    try {
+      final raw = fn_cfg.getBox.read(_cachedOffersKey);
+      if (raw is List && raw.isNotEmpty) {
+        final parsed = raw
+            .whereType<Map>()
+            .map((e) => PromoOfferModel.fromJson(Map<String, dynamic>.from(e)))
+            .toList();
+        if (parsed.isNotEmpty) {
+          offersForYou.assignAll(parsed);
+        }
+      }
+    } catch (_) {}
   }
 
   Future<void> fetchLiveOffers({double? amount, String? vehicleType}) async {
-    final liveOffers = await UserOffersService.instance.fetchOffers(
+    final liveOffers = await UserOffersService.instance.fetchOffersResult(
       amount: amount,
       vehicleType: vehicleType,
     );
-    if (liveOffers.isNotEmpty) {
+    if (liveOffers != null) {
       offersForYou.assignAll(liveOffers);
+      if (amount == null && vehicleType == null) {
+        fn_cfg.getBox.write(
+          _cachedOffersKey,
+          liveOffers.map((o) => o.toJson()).toList(),
+        );
+      }
     }
   }
 
@@ -183,7 +225,9 @@ class HomeController extends GetxController
 
   void selectCategory(int index) {
     selectedCategoryIndex.value = index;
-    if (index >= 0 && index < categories.length && categories[index].id == 'parcel') {
+    if (index >= 0 &&
+        index < categories.length &&
+        categories[index].id == 'parcel') {
       showParcelComingSoon();
       return;
     }
@@ -228,7 +272,9 @@ class HomeController extends GetxController
   }
 
   Future<void> locateCurrentPosition() async {
-    final isTest = WidgetsBinding.instance.runtimeType.toString().contains('Test');
+    final isTest = WidgetsBinding.instance.runtimeType.toString().contains(
+      'Test',
+    );
     if (!isTest && Get.isRegistered<LocationService>()) {
       final loc = Get.find<LocationService>();
       final isEnabled = await loc.checkLocationStatus(showPromptIfOff: true);
@@ -257,6 +303,50 @@ class HomeController extends GetxController
       Routes.PLAN_RIDE,
       arguments: {'isChangingPickup': isChangingPickup},
     );
+  }
+
+  void _loadCompletedDestinations() {
+    try {
+      final raw = fn_cfg.getBox.read(_completedDestKey);
+      if (raw is List) {
+        completedDestinations.assignAll(
+          raw
+              .whereType<Map>()
+              .map((e) => Map<String, dynamic>.from(e))
+              .toList(),
+        );
+      }
+    } catch (_) {}
+  }
+
+  void recordCompletedDestination({
+    required String address,
+    double? lat,
+    double? lng,
+  }) {
+    final clean = address.trim();
+    if (clean.isEmpty) return;
+
+    final updated = completedDestinations
+        .where(
+          (item) =>
+              (item['address'] ?? '').toString().toLowerCase() !=
+              clean.toLowerCase(),
+        )
+        .toList();
+
+    updated.insert(0, <String, dynamic>{
+      'address': clean,
+      'lat': ?lat,
+      'lng': ?lng,
+    });
+
+    if (updated.length > 3) {
+      updated.removeRange(3, updated.length);
+    }
+
+    completedDestinations.assignAll(updated);
+    fn_cfg.getBox.write(_completedDestKey, updated);
   }
 
   void selectDestinationAndBook(String destination) {
@@ -365,7 +455,9 @@ class HomeController extends GetxController
           ? 'You will receive ride status alerts and offers.'
           : 'Ride status alerts and promo offers are muted.',
       snackPosition: SnackPosition.TOP,
-      backgroundColor: value ? const Color(0xFF075B30) : const Color(0xFF171A18),
+      backgroundColor: value
+          ? const Color(0xFF075B30)
+          : const Color(0xFF171A18),
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),
       borderRadius: 14,

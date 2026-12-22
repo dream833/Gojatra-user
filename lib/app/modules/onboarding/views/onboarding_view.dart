@@ -135,11 +135,8 @@ class OnboardingView extends GetView<OnboardingController> {
                   fit: BoxFit.contain,
                   loadingBuilder: (context, child, loadingProgress) {
                     if (loadingProgress == null) return child;
-                    return Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primary,
-                        strokeWidth: 2.2,
-                      ),
+                    return OnboardingFlatIllustration(
+                      illustrationId: item.illustrationId,
                     );
                   },
                   errorBuilder: (context, error, stackTrace) =>

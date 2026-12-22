@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../data/functions/app_config.dart' as fn_cfg;
 import '../../../data/services/onboarding_service.dart';
+import '../../../data/services/user_offers_service.dart';
 import '../../../routes/app_pages.dart';
 import '../models/splash_feature_model.dart';
 
@@ -26,7 +27,19 @@ class SplashController extends GetxController with GetSingleTickerProviderStateM
   void onInit() {
     super.onInit();
     _initAnimations();
-    OnboardingService.instance.preloadAndCache();
+    final token = fn_cfg.getBox.read(fn_cfg.USER_TOKEN)?.toString().trim();
+    if (token != null && token.isNotEmpty) {
+      UserOffersService.instance.fetchOffersResult().then((offers) {
+        if (offers != null) {
+          fn_cfg.getBox.write(
+            'cached_home_offers',
+            offers.map((o) => o.toJson()).toList(),
+          );
+        }
+      }).catchError((_) {});
+    } else {
+      OnboardingService.instance.preloadAndCache();
+    }
     _navigateToNext();
   }
 

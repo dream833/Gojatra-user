@@ -33,6 +33,8 @@ class RideBookingResponse {
   final String? startOtp;
   final String? status;
   final double? estimatedFare;
+  final double? pendingDue;
+  final bool requiresDuePayment;
 
   const RideBookingResponse({
     required this.success,
@@ -42,6 +44,22 @@ class RideBookingResponse {
     this.startOtp,
     this.status,
     this.estimatedFare,
+    this.pendingDue,
+    this.requiresDuePayment = false,
+  });
+}
+
+class RideCancelResponse {
+  final bool success;
+  final String message;
+  final double cancellationCharge;
+  final double pendingDue;
+
+  const RideCancelResponse({
+    required this.success,
+    required this.message,
+    this.cancellationCharge = 0,
+    this.pendingDue = 0,
   });
 }
 
@@ -191,6 +209,8 @@ class UserRidesService {
           startOtp: d?['start_otp']?.toString(),
           status: d?['status']?.toString(),
           estimatedFare: double.tryParse('${d?['estimated_fare']}'),
+          pendingDue: double.tryParse('${d?['pending_due'] ?? ''}'),
+          requiresDuePayment: d?['requires_due_payment'] == true,
         );
       }
     } catch (_) {}
@@ -218,8 +238,10 @@ class UserRidesService {
     return null;
   }
 
-  Future<bool> cancelRide(int rideId, String reason) async {
-    if (!hasAuthToken) return false;
+  Future<RideCancelResponse> cancelRideDetailed(int rideId, String reason) async {
+    if (!hasAuthToken) {
+      return const RideCancelResponse(success: false, message: 'Authentication required.');
+    }
     try {
       final res = await http
           .post(
@@ -229,9 +251,46 @@ class UserRidesService {
           )
           .timeout(const Duration(seconds: 10));
       final decoded = jsonDecode(res.body);
-      return decoded is Map<String, dynamic> && decoded['success'] == true;
-    } catch (_) {
-      return false;
+      if (decoded is Map<String, dynamic>) {
+        final d = decoded['data'] as Map<String, dynamic>?;
+        return RideCancelResponse(
+          success: decoded['success'] == true,
+          message: (decoded['message'] ?? 'Ride cancelled.').toString(),
+          cancellationCharge: double.tryParse('${d?['cancellation_charge'] ?? 0}') ?? 0,
+          pendingDue: double.tryParse('${d?['pending_due'] ?? 0}') ?? 0,
+        );
+      }
+    } catch (_) {}
+    return const RideCancelResponse(success: false, message: 'Network error while cancelling ride.');
+  }
+
+  Future<bool> cancelRide(int rideId, String reason) async {
+    final res = await cancelRideDetailed(rideId, reason);
+    return res.success;
+  }
+
+  Future<RideCancelResponse> clearPendingDue({String paymentMode = 'upi'}) async {
+    if (!hasAuthToken) {
+      return const RideCancelResponse(success: false, message: 'Authentication required.');
     }
+    try {
+      final res = await http
+          .post(
+            Uri.parse('$BASE_URL$RIDES_CLEAR_DUE_URL'),
+            headers: _headers(),
+            body: jsonEncode({'payment_mode': paymentMode}),
+          )
+          .timeout(const Duration(seconds: 12));
+      final decoded = jsonDecode(res.body);
+      if (decoded is Map<String, dynamic>) {
+        final d = decoded['data'] as Map<String, dynamic>?;
+        return RideCancelResponse(
+          success: decoded['success'] == true,
+          message: (decoded['message'] ?? '').toString(),
+          pendingDue: double.tryParse('${d?['pending_due'] ?? 0}') ?? 0,
+        );
+      }
+    } catch (_) {}
+    return const RideCancelResponse(success: false, message: 'Network error while clearing pending due.');
   }
 }

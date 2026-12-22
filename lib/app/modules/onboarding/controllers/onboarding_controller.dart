@@ -50,19 +50,41 @@ class OnboardingController extends GetxController {
     final cached = OnboardingService.instance.getCachedScreens();
     if (cached.isNotEmpty) {
       pages.assignAll(cached);
-      return;
     }
 
-    // Fallback if user landed directly without splash finishing preload
     await OnboardingService.instance.preloadAndCache();
     final fresh = OnboardingService.instance.getCachedScreens();
-    if (fresh.isNotEmpty) {
+
+    if (fresh.isNotEmpty && _hasListChanged(pages, fresh)) {
       pages.assignAll(fresh);
+      if (currentIndex.value >= pages.length) {
+        currentIndex.value = 0;
+        if (pageController.hasClients) {
+          pageController.jumpToPage(0);
+        }
+      }
+    } else if (fresh.isEmpty && cached.isNotEmpty) {
+      pages.assignAll(_defaultPages);
       currentIndex.value = 0;
       if (pageController.hasClients) {
         pageController.jumpToPage(0);
       }
     }
+  }
+
+  bool _hasListChanged(
+    List<OnboardingModel> current,
+    List<OnboardingModel> next,
+  ) {
+    if (current.length != next.length) return true;
+    for (var i = 0; i < current.length; i++) {
+      if (current[i].headline != next[i].headline ||
+          current[i].body != next[i].body ||
+          current[i].imageUrl != next[i].imageUrl) {
+        return true;
+      }
+    }
+    return false;
   }
 
   void onPageChanged(int index) {

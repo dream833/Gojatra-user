@@ -33,9 +33,7 @@ class HomeMapSearchCard extends GetView<HomeController> {
             children: [
               _buildRoundGreenSearchBar(context),
 
-              SizedBox(height: 10.h),
-
-              // 3. Quick Destination Recommendations Card (Ola Style)
+              // 3. Quick Destination Recommendations Card (Only from completed rides)
               _buildQuickDestinationsCard(context),
             ],
           ),
@@ -382,55 +380,60 @@ class HomeMapSearchCard extends GetView<HomeController> {
   }
 
   // ===========================================================================
-  // 3. QUICK DESTINATIONS CARD (Ola Style)
+  // 3. QUICK DESTINATIONS CARD (Only from completed rides)
   // ===========================================================================
   Widget _buildQuickDestinationsCard(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20.r),
-        border: Border.all(color: AppColors.warmBeige, width: 1.0),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 10.r,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          _buildDestinationItem(
-            title: 'Howrah Railway Station, Howrah Railway Sta...',
-            onTap: () =>
-                controller.selectDestinationAndBook('Howrah Railway Station'),
-          ),
-          Divider(
-            height: 1,
-            thickness: 0.8,
-            indent: 50.w,
-            color: AppColors.warmBeige.withOpacity(0.7),
-          ),
-          _buildDestinationItem(
-            title: 'Sealdah Railway Station, Sealdah Railway St...',
-            onTap: () =>
-                controller.selectDestinationAndBook('Sealdah Railway Station'),
-          ),
-          Divider(
-            height: 1,
-            thickness: 0.8,
-            indent: 50.w,
-            color: AppColors.warmBeige.withOpacity(0.7),
-          ),
-          _buildDestinationItem(
-            title: 'Netaji Subhash Chandra Bose International A...',
-            onTap: () => controller.selectDestinationAndBook(
-              'Netaji Subhash Chandra Bose Airport',
+    return Obx(() {
+      final items = controller.completedDestinations;
+      if (items.isEmpty) {
+        return const SizedBox.shrink();
+      }
+
+      return Container(
+        margin: EdgeInsets.only(top: 10.h),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20.r),
+          border: Border.all(color: AppColors.warmBeige, width: 1.0),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 10.r,
+              offset: const Offset(0, 2),
             ),
-          ),
-        ],
-      ),
-    );
+          ],
+        ),
+        child: Column(
+          children: List.generate(items.length, (index) {
+            final item = items[index];
+            final address = (item['address'] ?? '').toString();
+            final lat = double.tryParse('${item['lat']}');
+            final lng = double.tryParse('${item['lng']}');
+            return Column(
+              children: [
+                _buildDestinationItem(
+                  title: address,
+                  onTap: () {
+                    if (lat != null && lng != null) {
+                      controller.destinationLat.value = lat;
+                      controller.destinationLng.value = lng;
+                    }
+                    controller.selectDestinationAndBook(address);
+                  },
+                ),
+                if (index < items.length - 1)
+                  Divider(
+                    height: 1,
+                    thickness: 0.8,
+                    indent: 50.w,
+                    color: AppColors.warmBeige.withOpacity(0.7),
+                  ),
+              ],
+            );
+          }),
+        ),
+      );
+    });
   }
 
   Widget _buildDestinationItem({

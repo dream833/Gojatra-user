@@ -186,21 +186,6 @@ class PlanRideView extends GetView<PlanRideController> {
             label: 'Use GPS',
             onTap: () => controller.useCurrentGpsLocation(),
           ),
-          SizedBox(width: 8.w),
-          _buildShortcutChip(
-            icon: Iconsax.clock,
-            label: 'Ride later',
-            onTap: () {
-              Get.snackbar(
-                'Ride Later',
-                'Advance ride scheduled for this route.',
-                snackPosition: SnackPosition.TOP,
-                backgroundColor: AppColors.nearBlack.withOpacity(0.85),
-                colorText: Colors.white,
-                duration: const Duration(seconds: 2),
-              );
-            },
-          ),
         ],
       ),
     );
@@ -309,17 +294,8 @@ class PlanRideView extends GetView<PlanRideController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (searching)
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 10.h),
-              child: const Center(
-                child: SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-              ),
-            ),
-          if (predictions.isNotEmpty) ...[
+            const _PlaceSearchSkeleton()
+          else if (predictions.isNotEmpty) ...[
             ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -526,6 +502,104 @@ class PlanRideView extends GetView<PlanRideController> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _PlaceSearchSkeleton extends StatefulWidget {
+  const _PlaceSearchSkeleton();
+
+  @override
+  State<_PlaceSearchSkeleton> createState() => _PlaceSearchSkeletonState();
+}
+
+class _PlaceSearchSkeletonState extends State<_PlaceSearchSkeleton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulseController;
+  late final Animation<double> _opacityAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 850),
+    )..repeat(reverse: true);
+    _opacityAnimation = Tween<double>(begin: 0.35, end: 0.75).animate(
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _pulseController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _opacityAnimation,
+      builder: (context, _) {
+        final baseColor = AppColors.warmBeige.withValues(
+          alpha: _opacityAnimation.value,
+        );
+        return Column(
+          children: List.generate(4, (index) {
+            return Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 10.h),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 38.w,
+                        height: 38.w,
+                        decoration: BoxDecoration(
+                          color: baseColor,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      SizedBox(width: 14.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              height: 13.h,
+                              width: index.isEven ? 170.w : 140.w,
+                              decoration: BoxDecoration(
+                                color: baseColor,
+                                borderRadius: BorderRadius.circular(6.r),
+                              ),
+                            ),
+                            SizedBox(height: 7.h),
+                            Container(
+                              height: 10.h,
+                              width: index.isEven ? 220.w : 190.w,
+                              decoration: BoxDecoration(
+                                color: baseColor,
+                                borderRadius: BorderRadius.circular(6.r),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (index < 3)
+                  Divider(
+                    height: 1.h,
+                    thickness: 0.8,
+                    indent: 48.w,
+                    color: AppColors.warmBeige.withValues(alpha: 0.5),
+                  ),
+              ],
+            );
+          }),
+        );
+      },
     );
   }
 }

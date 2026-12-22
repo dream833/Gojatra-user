@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../functions/app_config.dart';
@@ -35,7 +36,7 @@ class UserOffersService {
     };
   }
 
-  Future<List<PromoOfferModel>> fetchOffers({
+  Future<List<PromoOfferModel>?> fetchOffersResult({
     double? amount,
     String? vehicleType,
   }) async {
@@ -50,21 +51,64 @@ class UserOffersService {
       final res = await http
           .get(uri, headers: _headers())
           .timeout(const Duration(seconds: 15));
-      final decoded = jsonDecode(res.body);
+      if (res.statusCode != 200) {
+        debugPrint('UserOffersService.fetchOffersResult HTTP ${res.statusCode}: ${res.body}');
+      }
+      final bodyText = res.body.trimLeft();
+      if (!bodyText.startsWith('{')) {
+        // Fallback: retry without auth header if server threw a token-related error
+        final publicRes = await http
+            .get(uri, headers: const {'Accept': 'application/json'})
+            .timeout(const Duration(seconds: 12));
+        final pubBody = publicRes.body.trimLeft();
+        if (pubBody.startsWith('{')) {
+          final pubDecoded = jsonDecode(pubBody);
+          if (pubDecoded is Map<String, dynamic> &&
+              pubDecoded['success'] == true &&
+              pubDecoded['data'] is Map<String, dynamic>) {
+            final rawList = pubDecoded['data']['offers'];
+            if (rawList is List) {
+              return rawList
+                  .whereType<Map>()
+                  .map((item) => PromoOfferModel.fromJson(Map<String, dynamic>.from(item)))
+                  .where((o) => o.code.isNotEmpty)
+                  .toList();
+            }
+          }
+        }
+        return null;
+      }
+      final decoded = jsonDecode(bodyText);
       if (decoded is Map<String, dynamic> &&
           decoded['success'] == true &&
           decoded['data'] is Map<String, dynamic>) {
         final rawList = decoded['data']['offers'];
         if (rawList is List) {
-          return rawList
-              .whereType<Map<String, dynamic>>()
-              .map(PromoOfferModel.fromJson)
-              .where((o) => o.code.isNotEmpty)
-              .toList();
+          final parsed = <PromoOfferModel>[];
+          for (final item in rawList) {
+            if (item is Map) {
+              final model = PromoOfferModel.fromJson(Map<String, dynamic>.from(item));
+              if (model.code.isNotEmpty) parsed.add(model);
+            }
+          }
+          return parsed;
         }
       }
-    } catch (_) {}
-    return [];
+    } catch (e) {
+      debugPrint('UserOffersService.fetchOffersResult error: $e');
+    }
+    return null;
+  }
+
+  Future<List<PromoOfferModel>> fetchOffers({
+    double? amount,
+    String? vehicleType,
+  }) async {
+    return (await fetchOffersResult(
+          amount: amount,
+          vehicleType: vehicleType,
+        )) ??
+        [];
   }
 
   Future<OfferApplyResult> applyOffer({
