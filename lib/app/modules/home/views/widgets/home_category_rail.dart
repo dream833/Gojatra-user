@@ -7,7 +7,7 @@ import 'vehicle_art_icon.dart';
 
 /// "Choose a way to go" Horizontal Category Discovery Rail
 /// Compact, sleek, high-end design:
-/// - Cards: 88 Ã— 96 dp, Gap: 10 dp, Radius: 16 dp
+/// - Cards: 88 × 96 dp, Gap: 10 dp, Radius: 16 dp
 /// - Unselected: Stone background (#F0EDE5), Deep green vector icon, Near black text
 /// - Selected: Deep forest green (#075B30), White icon & text, Gold pill at top: "Recommended"
 class HomeCategoryRail extends GetView<HomeController> {

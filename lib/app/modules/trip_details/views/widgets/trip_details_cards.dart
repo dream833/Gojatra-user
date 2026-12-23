@@ -60,7 +60,7 @@ class TripVehicleCard extends GetView<TripDetailsController> {
                   ),
                   SizedBox(height: 2.h),
                   Text(
-                    '${ride.distance} Â· ${ride.duration}',
+                    '${ride.distance} · ${ride.duration}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -355,7 +355,7 @@ class TripDriverCard extends GetView<TripDetailsController> {
                                   const Icon(Icons.star_rounded, size: 18, color: Color(0xFFF59E0B)),
                                   SizedBox(width: 4.w),
                                   Text(
-                                    'Your Rating: ${ride.userRating!.toStringAsFixed(1)} â˜…',
+                                    'Your Rating: ${ride.userRating!.toStringAsFixed(1)} ★',
                                     style: TextStyle(
                                                                             fontSize: 13.sp,
                                       fontWeight: FontWeight.w800,
@@ -391,7 +391,7 @@ class TripDriverCard extends GetView<TripDetailsController> {
                           if ((ride.userReview ?? '').isNotEmpty) ...[
                             SizedBox(height: 4.h),
                             Text(
-                              'â€œ${ride.userReview!}â€',
+                              '“${ride.userReview!}”',
                               style: TextStyle(
                                                                 fontSize: 12.5.sp,
                                 color: AppColors.nearBlack,

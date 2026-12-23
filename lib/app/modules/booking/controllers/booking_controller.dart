@@ -40,6 +40,7 @@ class BookingController extends GetxController {
   final captainUpiId = ''.obs;
   final captainUpiQrUrl = ''.obs;
   String _lastNotifiedStatus = '';
+  bool _hasShownCompletionRating = false;
 
   // Cancellation state
   final selectedCancelReason = 'Driver is taking too long to arrive'.obs;
@@ -462,7 +463,7 @@ class BookingController extends GetxController {
                                         offer.calculatedDiscount! > 0) ...[
                                       SizedBox(width: 6.w),
                                       Text(
-                                        'Save â‚¹${offer.calculatedDiscount!.toInt()}',
+                                        'Save ₹${offer.calculatedDiscount!.toInt()}',
                                         style: TextStyle(
                                                                                     fontSize: 11.sp,
                                           fontWeight: FontWeight.w800,
@@ -716,8 +717,8 @@ class BookingController extends GetxController {
     } else if (status == 'completed') {
       bookingStatus.value = RideBookingStatus.completed;
       _statusPollTimer?.cancel();
-      final shouldNavigateHome = _lastNotifiedStatus != 'completed';
-      if (shouldNavigateHome) {
+      final isFirstCompletion = _lastNotifiedStatus != 'completed';
+      if (isFirstCompletion) {
         _lastNotifiedStatus = 'completed';
         Get.snackbar(
           'Trip Completed!',
@@ -735,12 +736,14 @@ class BookingController extends GetxController {
         );
       }
       _refreshActivityTab();
-      if (shouldNavigateHome) {
-        Future.delayed(const Duration(seconds: 2), () {
-          if (Get.currentRoute == Routes.BOOKING) {
-            Get.until(
-              (route) => route.settings.name == Routes.HOME || route.isFirst,
-            );
+      if (isFirstCompletion && !_hasShownCompletionRating) {
+        _hasShownCompletionRating = true;
+        final completedRideId = activeRideId.value ?? 0;
+        Future.delayed(const Duration(milliseconds: 600), () {
+          if (completedRideId > 0 && Get.currentRoute == Routes.BOOKING) {
+            _showPostRideRatingSheet(completedRideId);
+          } else {
+            _navigateHomeAfterCompletion();
           }
         });
       }
@@ -748,6 +751,255 @@ class BookingController extends GetxController {
       bookingStatus.value = RideBookingStatus.idle;
       _statusPollTimer?.cancel();
     }
+  }
+
+  void _navigateHomeAfterCompletion() {
+    if (Get.currentRoute == Routes.BOOKING) {
+      Get.until(
+        (route) => route.settings.name == Routes.HOME || route.isFirst,
+      );
+    }
+  }
+
+  void _showPostRideRatingSheet(int rideId) {
+    final selectedStars = 5.obs;
+    final selectedTags = <String>[].obs;
+    final isSubmitting = false.obs;
+    final reviewCtrl = TextEditingController();
+
+    const tagOptions = [
+      'Polite Captain',
+      'Safe Driving',
+      'Clean Vehicle',
+      'On Time',
+      'Smooth Route',
+    ];
+
+    Get.bottomSheet(
+      SafeArea(
+        top: false,
+        child: Material(
+          color: Colors.transparent,
+          child: Container(
+            padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 22.h),
+            decoration: BoxDecoration(
+              color: AppColors.warmIvory,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+            ),
+            child: SingleChildScrollView(
+              child: Obx(() {
+                final stars = selectedStars.value;
+                final submitting = isSubmitting.value;
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 42.w,
+                        height: 4.h,
+                        decoration: BoxDecoration(
+                          color: AppColors.warmBeige,
+                          borderRadius: BorderRadius.circular(4.r),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 14.h),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Rate Captain ${captainName.value}',
+                                style: TextStyle(
+                                  fontSize: 18.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.nearBlack,
+                                ),
+                              ),
+                              SizedBox(height: 2.h),
+                              Text(
+                                activeRideCode.value.isNotEmpty
+                                    ? 'How was your ride #${activeRideCode.value}?'
+                                    : 'How was your ride experience?',
+                                style: TextStyle(
+                                  fontSize: 12.5.sp,
+                                  color: AppColors.softSlate,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: submitting
+                              ? null
+                              : () {
+                                  Get.back();
+                                },
+                          child: Text(
+                            'Skip',
+                            style: TextStyle(
+                              fontSize: 13.sp,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.softSlate,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 14.h),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List.generate(5, (idx) {
+                        final value = idx + 1;
+                        final filled = value <= stars;
+                        return IconButton(
+                          onPressed: submitting
+                              ? null
+                              : () => selectedStars.value = value,
+                          icon: Icon(
+                            filled
+                                ? Icons.star_rounded
+                                : Icons.star_outline_rounded,
+                            size: 38.sp,
+                            color: filled
+                                ? const Color(0xFFF59E0B)
+                                : AppColors.warmBeige,
+                          ),
+                        );
+                      }),
+                    ),
+                    SizedBox(height: 10.h),
+                    Wrap(
+                      spacing: 8.w,
+                      runSpacing: 8.h,
+                      children: tagOptions.map((tag) {
+                        final active = selectedTags.contains(tag);
+                        return FilterChip(
+                          label: Text(tag),
+                          selected: active,
+                          selectedColor: const Color(0xFFEBF2ED),
+                          checkmarkColor: AppColors.deepForestGreen,
+                          labelStyle: TextStyle(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w700,
+                            color: active
+                                ? AppColors.deepForestGreen
+                                : AppColors.nearBlack,
+                          ),
+                          onSelected: submitting
+                              ? null
+                              : (val) {
+                                  if (val) {
+                                    selectedTags.add(tag);
+                                  } else {
+                                    selectedTags.remove(tag);
+                                  }
+                                },
+                        );
+                      }).toList(),
+                    ),
+                    SizedBox(height: 12.h),
+                    TextField(
+                      controller: reviewCtrl,
+                      maxLines: 3,
+                      enabled: !submitting,
+                      decoration: InputDecoration(
+                        hintText:
+                            'Write a quick review about your ride (optional)...',
+                        filled: true,
+                        fillColor: AppColors.softWhite,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14.r),
+                          borderSide:
+                              const BorderSide(color: AppColors.warmBeige),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 16.h),
+                    ElevatedButton(
+                      onPressed: submitting
+                          ? null
+                          : () async {
+                              isSubmitting.value = true;
+                              try {
+                                final res = await UserRidesService.instance
+                                    .submitRideRating(
+                                  rideId: rideId,
+                                  rating: selectedStars.value,
+                                  review: reviewCtrl.text,
+                                  tags: selectedTags.toList(),
+                                );
+                                if (res['success'] == true) {
+                                  _refreshActivityTab();
+                                  Get.back();
+                                  Get.snackbar(
+                                    'Review Submitted',
+                                    (res['message'] ??
+                                            'Thank you for rating your ride!')
+                                        .toString(),
+                                    snackPosition: SnackPosition.TOP,
+                                    backgroundColor: AppColors.deepForestGreen,
+                                    colorText: Colors.white,
+                                    margin: EdgeInsets.all(16.r),
+                                    borderRadius: 14,
+                                  );
+                                } else {
+                                  Get.snackbar(
+                                    'Unable to Submit',
+                                    (res['message'] ?? 'Please try again.')
+                                        .toString(),
+                                    snackPosition: SnackPosition.TOP,
+                                    backgroundColor: Colors.red.shade700,
+                                    colorText: Colors.white,
+                                    margin: EdgeInsets.all(16.r),
+                                    borderRadius: 14,
+                                  );
+                                }
+                              } finally {
+                                isSubmitting.value = false;
+                              }
+                            },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.deepForestGreen,
+                        foregroundColor: Colors.white,
+                        minimumSize: Size(double.infinity, 48.h),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14.r),
+                        ),
+                      ),
+                      child: submitting
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : Text(
+                              'Submit Rating',
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                    ),
+                  ],
+                );
+              }),
+            ),
+          ),
+        ),
+      ),
+      isScrollControlled: true,
+    ).whenComplete(() {
+      reviewCtrl.dispose();
+      _navigateHomeAfterCompletion();
+    });
   }
 
   void cancelBooking() {
@@ -773,7 +1025,7 @@ class BookingController extends GetxController {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Pending Due: â‚¹${dueAmount.toStringAsFixed(0)}',
+              'Pending Due: ₹${dueAmount.toStringAsFixed(0)}',
               style: TextStyle(
                                 fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
@@ -887,7 +1139,7 @@ class BookingController extends GetxController {
         : 0.0;
     final options = [
       {
-        'title': 'GoPay Wallet (â‚¹${walletBal.toStringAsFixed(0)})',
+        'title': 'GoPay Wallet (₹${walletBal.toStringAsFixed(0)})',
         'sub': 'Fast 1-tap checkout',
         'icon': Iconsax.wallet_3,
       },
@@ -903,7 +1155,7 @@ class BookingController extends GetxController {
       },
       {
         'title': 'HDFC Bank Visa Card',
-        'sub': 'â€¢â€¢â€¢â€¢ 4829',
+        'sub': '•••• 4829',
         'icon': Iconsax.card,
       },
     ];

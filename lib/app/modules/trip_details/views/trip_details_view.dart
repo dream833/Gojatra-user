@@ -93,7 +93,7 @@ class TripDetailsView extends GetView<TripDetailsController> {
               ),
             ),
             Text(
-              'Ride ID: ${ride.id} Â· ${ride.date}',
+              'Ride ID: ${ride.id} · ${ride.date}',
               style: TextStyle(
                                 fontSize: 12.sp,
                 fontWeight: FontWeight.w500,

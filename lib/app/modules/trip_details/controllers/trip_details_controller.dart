@@ -24,7 +24,7 @@ class TripDetailsController extends GetxController {
     serviceId: 'sedan',
     date: 'Today, 21 Nov',
     time: '02:45 PM',
-    fare: 'â‚¹249',
+    fare: '₹249',
     pickup: 'Salt Lake Sector V, Kolkata',
     drop: 'Park Street, Kolkata',
     distance: '12.4 km',
@@ -33,9 +33,9 @@ class TripDetailsController extends GetxController {
     driverName: 'Rajesh Kumar',
     driverVehicleNumber: 'WB 02 AK 4920',
     driverRating: 4.9,
-    baseFare: 'â‚¹50',
-    distanceFare: 'â‚¹175',
-    taxes: 'â‚¹24',
+    baseFare: '₹50',
+    distanceFare: '₹175',
+    taxes: '₹24',
     status: ActivityRideStatus.completed,
   );
 
@@ -52,7 +52,7 @@ class TripDetailsController extends GetxController {
     }
   }
 
-  String _pdfSafeMoney(String raw) => raw.replaceAll('â‚¹', 'Rs. ').trim();
+  String _pdfSafeMoney(String raw) => raw.replaceAll('₹', 'Rs. ').trim();
 
   Future<Uint8List> _buildInvoicePdf(ActivityRideModel r) async {
     final doc = pw.Document();
@@ -110,7 +110,7 @@ class TripDetailsController extends GetxController {
                       ),
                       pw.SizedBox(height: 3),
                       pw.Text(
-                        '${r.date} â€¢ ${r.time}',
+                        '${r.date} • ${r.time}',
                         style: const pw.TextStyle(
                           color: PdfColors.white,
                           fontSize: 10,
@@ -148,7 +148,7 @@ class TripDetailsController extends GetxController {
                     _pdfRow('Vehicle No.', r.driverVehicleNumber),
                   _pdfRow('Pickup', r.pickup),
                   _pdfRow('Dropoff', r.drop),
-                  _pdfRow('Distance / Time', '${r.distance} â€¢ ${r.duration}'),
+                  _pdfRow('Distance / Time', '${r.distance} • ${r.duration}'),
                   _pdfRow('Payment Mode', r.paidVia),
                 ],
               ),

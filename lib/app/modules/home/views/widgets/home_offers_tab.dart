@@ -279,7 +279,7 @@ class HomeOffersTab extends GetView<HomeController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: 0.60.sw),
                 child: Text(
-                  'Code: ${offer.code} â€¢ ${offer.eligibilityHint}',
+                  'Code: ${offer.code} • ${offer.eligibilityHint}',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -576,9 +576,9 @@ class HomeOffersTab extends GetView<HomeController> {
                 _metaChip(offer.savingsSummary),
                 _metaChip('Valid on: $vehicleLabel'),
                 if (offer.minAmount > 0)
-                  _metaChip('Min fare: â‚¹${offer.minAmount.toInt()}'),
+                  _metaChip('Min fare: ₹${offer.minAmount.toInt()}'),
                 if (offer.maxDiscount != null && offer.maxDiscount! > 0)
-                  _metaChip('Up to: â‚¹${offer.maxDiscount!.toInt()}'),
+                  _metaChip('Up to: ₹${offer.maxDiscount!.toInt()}'),
               ],
             ),
             SizedBox(height: 20.h),

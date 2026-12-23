@@ -244,7 +244,7 @@ class CancelRideReasonSheet extends GetView<BookingController> {
                     ),
                   ),
                   child: Text(
-                    "Don't Cancel Â· Keep Ride",
+                    "Don't Cancel · Keep Ride",
                     style: TextStyle(
                                             fontSize: 14.5.sp,
                       fontWeight: FontWeight.w800,

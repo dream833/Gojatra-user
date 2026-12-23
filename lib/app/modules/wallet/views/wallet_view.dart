@@ -16,236 +16,378 @@ class WalletView extends GetView<WalletController> {
       appBar: AppBar(
         backgroundColor: AppColors.warmIvory,
         elevation: 0,
+        scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: AppColors.nearBlack,
-            size: 20.sp,
+          icon: Container(
+            padding: EdgeInsets.all(6.r),
+            decoration: BoxDecoration(
+              color: AppColors.softWhite,
+              shape: BoxShape.circle,
+              border: Border.all(color: AppColors.warmBeige),
+            ),
+            child: Icon(
+              Icons.arrow_back_ios_new_rounded,
+              color: AppColors.nearBlack,
+              size: 16.sp,
+            ),
           ),
           onPressed: () => Get.back(),
         ),
         title: Text(
           'Go Jatra Wallet',
           style: TextStyle(
-                        fontSize: 17.sp,
+            fontSize: 18.sp,
             fontWeight: FontWeight.w800,
             color: AppColors.nearBlack,
+            letterSpacing: -0.3,
           ),
         ),
         centerTitle: true,
+        actions: [
+          IconButton(
+            onPressed: controller.fetchWalletData,
+            icon: Icon(
+              Iconsax.refresh,
+              color: AppColors.deepForestGreen,
+              size: 19.sp,
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildBalanceCard(),
-              SizedBox(height: 16.h),
-              _buildSectionTitle('Quick Top-up'),
-              SizedBox(height: 8.h),
-              _buildTopUpCard(),
-              SizedBox(height: 16.h),
-              _buildSectionTitle('Recent Transactions'),
-              SizedBox(height: 8.h),
-              Obx(() => _buildTransactionsList()),
-              SizedBox(height: 24.h),
-            ],
+        child: RefreshIndicator(
+          color: AppColors.deepForestGreen,
+          onRefresh: controller.fetchWalletData,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics(),
+            ),
+            padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 28.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeroWalletCard(),
+                SizedBox(height: 20.h),
+                _buildSectionHeader(
+                  'Quick Top-Up',
+                  subtitle: 'Instant UPI & zero fee',
+                ),
+                SizedBox(height: 10.h),
+                _buildTopUpCard(),
+                SizedBox(height: 22.h),
+                Obx(() => _buildSectionHeader(
+                      'Recent Activity',
+                      subtitle: controller.transactions.isEmpty
+                          ? null
+                          : '${controller.transactions.length} entries',
+                    )),
+                SizedBox(height: 10.h),
+                Obx(() => _buildTransactionsList()),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: TextStyle(
-                fontSize: 12.sp,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 0.4,
-        color: AppColors.softSlate,
-      ),
+  Widget _buildSectionHeader(String title, {String? subtitle}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          title,
+          style: TextStyle(
+            fontSize: 13.5.sp,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 0.1,
+            color: AppColors.nearBlack,
+          ),
+        ),
+        if (subtitle != null)
+          Text(
+            subtitle,
+            style: TextStyle(
+              fontSize: 11.sp,
+              fontWeight: FontWeight.w600,
+              color: AppColors.softSlate,
+            ),
+          ),
+      ],
     );
   }
 
-  Widget _buildBalanceCard() {
+  Widget _buildHeroWalletCard() {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF075B30), Color(0xFF0A7B42)],
+          colors: [Color(0xFF0A4A29), Color(0xFF075B30), Color(0xFF05331B)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(24.r),
+        border: Border.all(
+          color: AppColors.champagneGold.withOpacity(0.45),
+          width: 1.2,
+        ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF075B30).withOpacity(0.22),
-            blurRadius: 12.r,
-            offset: const Offset(0, 4),
+            color: const Color(0xFF075B30).withOpacity(0.28),
+            blurRadius: 22.r,
+            offset: const Offset(0, 10),
           ),
         ],
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            right: -28.w,
+            top: -28.h,
+            child: Container(
+              width: 130.r,
+              height: 130.r,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.champagneGold.withOpacity(0.08),
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.all(20.r),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.all(8.r),
+                          decoration: BoxDecoration(
+                            color: AppColors.champagneGold.withOpacity(0.18),
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
+                          child: Icon(
+                            Iconsax.wallet_2,
+                            color: AppColors.champagneGold,
+                            size: 18.sp,
+                          ),
+                        ),
+                        SizedBox(width: 10.w),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'GOPAY WALLET',
+                              style: TextStyle(
+                                fontSize: 10.sp,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 1.1,
+                                color: AppColors.champagneGold,
+                              ),
+                            ),
+                            Text(
+                              'Total Available Balance',
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white.withOpacity(0.85),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 9.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.12),
+                        borderRadius: BorderRadius.circular(20.r),
+                        border: Border.all(
+                          color: Colors.white.withOpacity(0.16),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Iconsax.shield_tick,
+                            size: 12.sp,
+                            color: const Color(0xFF86EFAC),
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            'Verified',
+                            style: TextStyle(
+                              fontSize: 10.sp,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 16.h),
+                Obx(() => Text(
+                      '₹${controller.walletBalance.value.toStringAsFixed(2)}',
+                      style: TextStyle(
+                        fontSize: 32.sp,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -0.8,
+                        color: Colors.white,
+                      ),
+                    )),
+                SizedBox(height: 16.h),
+                Obx(() => Row(
+                      children: [
+                        Expanded(
+                          child: _buildBalanceBreakdownPill(
+                            icon: Iconsax.money_recive,
+                            label: 'Withdrawable',
+                            value:
+                                '₹${controller.withdrawableBalance.value.toStringAsFixed(0)}',
+                            accent: const Color(0xFF86EFAC),
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          child: _buildBalanceBreakdownPill(
+                            icon: Iconsax.ticket_discount,
+                            label: 'Promo (Ride Only)',
+                            value:
+                                '₹${controller.promoBalance.value.toStringAsFixed(0)}',
+                            accent: AppColors.champagneGold,
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+                        Material(
+                          color: AppColors.champagneGold,
+                          borderRadius: BorderRadius.circular(14.r),
+                          child: InkWell(
+                            onTap: _openWithdrawSheet,
+                            borderRadius: BorderRadius.circular(14.r),
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 14.w,
+                                vertical: 14.h,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Iconsax.export_1,
+                                    size: 14.sp,
+                                    color: AppColors.nearBlack,
+                                  ),
+                                  SizedBox(width: 5.w),
+                                  Text(
+                                    'Withdraw',
+                                    style: TextStyle(
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.nearBlack,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    )),
+                Obx(() {
+                  final due = controller.pendingDue.value;
+                  if (due <= 0) return const SizedBox.shrink();
+                  return Container(
+                    margin: EdgeInsets.only(top: 12.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 9.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFB3261E).withOpacity(0.92),
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Iconsax.info_circle,
+                          color: Colors.white,
+                          size: 15.sp,
+                        ),
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          child: Text(
+                            'Pending Cancellation Due: ₹${due.toStringAsFixed(0)} (added to next confirmed ride)',
+                            style: TextStyle(
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBalanceBreakdownPill({
+    required IconData icon,
+    required String label,
+    required String value,
+    required Color accent,
+  }) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 9.h),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.11),
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: Colors.white.withOpacity(0.12)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(
-                padding: EdgeInsets.all(6.r),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.18),
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                child: Icon(Iconsax.wallet_2, color: Colors.white, size: 18.sp),
-              ),
-              SizedBox(width: 8.w),
-              Text(
-                'Available Balance',
-                style: TextStyle(
-                                    fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white.withOpacity(0.9),
+              Icon(icon, size: 11.sp, color: accent),
+              SizedBox(width: 4.w),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10.sp,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white.withOpacity(0.84),
+                  ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: 10.h),
-          Obx(() => Text(
-                'â‚¹${controller.walletBalance.value.toStringAsFixed(2)}',
-                style: TextStyle(
-                  fontSize: 26.sp,
-                  fontWeight: FontWeight.w900,
-                  color: Colors.white,
-                ),
-              )),
-          SizedBox(height: 12.h),
-          Obx(() => Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 8.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.14),
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Withdrawable',
-                            style: TextStyle(
-                              fontSize: 10.5.sp,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white.withOpacity(0.85),
-                            ),
-                          ),
-                          SizedBox(height: 2.h),
-                          Text(
-                            'â‚¹${controller.withdrawableBalance.value.toStringAsFixed(0)}',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 8.w),
-                  Expanded(
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 8.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.14),
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Promo (Ride Only)',
-                            style: TextStyle(
-                              fontSize: 10.5.sp,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white.withOpacity(0.85),
-                            ),
-                          ),
-                          SizedBox(height: 2.h),
-                          Text(
-                            'â‚¹${controller.promoBalance.value.toStringAsFixed(0)}',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 8.w),
-                  InkWell(
-                    onTap: _openWithdrawSheet,
-                    borderRadius: BorderRadius.circular(12.r),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12.w,
-                        vertical: 12.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      child: Text(
-                        'Withdraw',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.deepForestGreen,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              )),
-          Obx(() {
-            final due = controller.pendingDue.value;
-            if (due <= 0) return const SizedBox.shrink();
-            return Container(
-              margin: EdgeInsets.only(top: 10.h),
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
-              decoration: BoxDecoration(
-                color: const Color(0xFFB3261E).withOpacity(0.9),
-                borderRadius: BorderRadius.circular(10.r),
-              ),
-              child: Row(
-                children: [
-                  Icon(Iconsax.info_circle, color: Colors.white, size: 15.sp),
-                  SizedBox(width: 6.w),
-                  Expanded(
-                    child: Text(
-                      'Pending Cancellation Due: â‚¹${due.toStringAsFixed(0)} (added to next confirmed ride fare)',
-                      style: TextStyle(
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }),
+          SizedBox(height: 3.h),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 14.5.sp,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+            ),
+          ),
         ],
       ),
     );
@@ -256,12 +398,13 @@ class WalletView extends GetView<WalletController> {
       Get.snackbar(
         'Nothing to Withdraw',
         controller.promoBalance.value > 0
-            ? 'Coupon/promo money can only be used on rides. Only self-added money (â‚¹10+) can be withdrawn.'
+            ? 'Coupon/promo money can only be used on rides. Only self-added money (₹10+) can be withdrawn.'
             : 'Add money to your wallet first to withdraw self-added funds.',
         snackPosition: SnackPosition.TOP,
         backgroundColor: AppColors.nearBlack,
         colorText: Colors.white,
         margin: EdgeInsets.all(16.r),
+        borderRadius: 14,
       );
       return;
     }
@@ -274,70 +417,132 @@ class WalletView extends GetView<WalletController> {
         child: Material(
           color: Colors.transparent,
           child: Container(
-            padding: EdgeInsets.fromLTRB(18.w, 16.h, 18.w, 20.h),
+            padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 22.h),
             decoration: BoxDecoration(
               color: AppColors.warmIvory,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(26.r)),
+              border: Border.all(color: AppColors.warmBeige),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Withdraw Self-Added Money',
-                  style: TextStyle(
-                    fontSize: 17.sp,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.nearBlack,
+                Center(
+                  child: Container(
+                    width: 42.w,
+                    height: 4.h,
+                    decoration: BoxDecoration(
+                      color: AppColors.warmBeige,
+                      borderRadius: BorderRadius.circular(4.r),
+                    ),
                   ),
                 ),
-                SizedBox(height: 4.h),
-                Text(
-                  'Available to withdraw: â‚¹${controller.withdrawableBalance.value.toStringAsFixed(2)} (Promo balance is ride-only)',
-                  style: TextStyle(
-                    fontSize: 12.sp,
-                    color: AppColors.softSlate,
-                  ),
+                SizedBox(height: 16.h),
+                Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(10.r),
+                      decoration: BoxDecoration(
+                        color: AppColors.deepForestGreen.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      child: Icon(
+                        Iconsax.export_1,
+                        size: 20.sp,
+                        color: AppColors.deepForestGreen,
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Withdraw Self-Added Money',
+                            style: TextStyle(
+                              fontSize: 17.sp,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.nearBlack,
+                            ),
+                          ),
+                          SizedBox(height: 2.h),
+                          Text(
+                            'Withdrawable: ₹${controller.withdrawableBalance.value.toStringAsFixed(2)} • Promo is ride-only',
+                            style: TextStyle(
+                              fontSize: 11.5.sp,
+                              color: AppColors.softSlate,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                SizedBox(height: 14.h),
+                SizedBox(height: 16.h),
                 TextField(
                   controller: controller.withdrawAmountController,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.nearBlack,
+                  ),
                   decoration: InputDecoration(
-                    prefixText: 'â‚¹ ',
+                    prefixText: '₹ ',
                     labelText: 'Withdrawal Amount',
                     filled: true,
                     fillColor: AppColors.softWhite,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12.r),
+                      borderRadius: BorderRadius.circular(14.r),
+                      borderSide: const BorderSide(color: AppColors.warmBeige),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14.r),
+                      borderSide: const BorderSide(color: AppColors.warmBeige),
                     ),
                   ),
                 ),
-                SizedBox(height: 10.h),
+                SizedBox(height: 12.h),
                 TextField(
                   controller: controller.withdrawUpiController,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.nearBlack,
+                  ),
                   decoration: InputDecoration(
                     hintText: 'yourname@okaxis',
-                    labelText: 'UPI ID',
+                    labelText: 'Destination UPI ID',
+                    prefixIcon: Icon(
+                      Iconsax.scan_barcode,
+                      size: 18.sp,
+                      color: AppColors.deepForestGreen,
+                    ),
                     filled: true,
                     fillColor: AppColors.softWhite,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12.r),
+                      borderRadius: BorderRadius.circular(14.r),
+                      borderSide: const BorderSide(color: AppColors.warmBeige),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14.r),
+                      borderSide: const BorderSide(color: AppColors.warmBeige),
                     ),
                   ),
                 ),
-                SizedBox(height: 14.h),
+                SizedBox(height: 16.h),
                 Obx(
                   () => SizedBox(
                     width: double.infinity,
-                    height: 46.h,
+                    height: 48.h,
                     child: ElevatedButton(
                       onPressed: controller.isWithdrawing.value
                           ? null
                           : () {
                               final amt = double.tryParse(
-                                    controller.withdrawAmountController.text.trim(),
+                                    controller.withdrawAmountController.text
+                                        .trim(),
                                   ) ??
                                   0;
                               controller.withdrawSelfAdded(
@@ -348,8 +553,9 @@ class WalletView extends GetView<WalletController> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.deepForestGreen,
                         foregroundColor: Colors.white,
+                        elevation: 0,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12.r),
+                          borderRadius: BorderRadius.circular(14.r),
                         ),
                       ),
                       child: controller.isWithdrawing.value
@@ -362,9 +568,9 @@ class WalletView extends GetView<WalletController> {
                               ),
                             )
                           : Text(
-                              'Withdraw Now',
+                              'Withdraw to UPI',
                               style: TextStyle(
-                                fontSize: 14.sp,
+                                fontSize: 14.5.sp,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
@@ -382,42 +588,56 @@ class WalletView extends GetView<WalletController> {
 
   Widget _buildTopUpCard() {
     return Container(
-      padding: EdgeInsets.all(14.r),
+      padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
         color: AppColors.softWhite,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.warmBeige.withOpacity(0.85)),
+        borderRadius: BorderRadius.circular(22.r),
+        border: Border.all(color: AppColors.warmBeige.withOpacity(0.9)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 14.r,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            height: 46.h,
-            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            height: 54.h,
+            padding: EdgeInsets.symmetric(horizontal: 14.w),
             decoration: BoxDecoration(
               color: AppColors.warmIvory,
-              borderRadius: BorderRadius.circular(12.r),
+              borderRadius: BorderRadius.circular(14.r),
               border: Border.all(color: AppColors.warmBeige),
             ),
             child: Row(
               children: [
-                Text(
-                  'â‚¹',
-                  style: TextStyle(
-                                        fontSize: 16.sp,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.nearBlack,
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 5.h),
+                  decoration: BoxDecoration(
+                    color: AppColors.deepForestGreen.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: Text(
+                    '₹',
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w900,
+                      color: AppColors.deepForestGreen,
+                    ),
                   ),
                 ),
-                SizedBox(width: 8.w),
+                SizedBox(width: 10.w),
                 Expanded(
                   child: TextField(
                     controller: controller.amountController,
                     keyboardType: TextInputType.number,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     style: TextStyle(
-                                            fontSize: 15.sp,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 19.sp,
+                      fontWeight: FontWeight.w800,
                       color: AppColors.nearBlack,
                     ),
                     decoration: const InputDecoration(
@@ -430,7 +650,7 @@ class WalletView extends GetView<WalletController> {
               ],
             ),
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 12.h),
           Row(
             children: controller.presetAmounts.map((amt) {
               return Expanded(
@@ -438,23 +658,29 @@ class WalletView extends GetView<WalletController> {
                   padding: EdgeInsets.only(
                     right: amt == controller.presetAmounts.last ? 0 : 8.w,
                   ),
-                  child: InkWell(
-                    onTap: () => controller.selectPreset(amt),
-                    borderRadius: BorderRadius.circular(10.r),
-                    child: Container(
-                      padding: EdgeInsets.symmetric(vertical: 8.h),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: AppColors.warmIvory,
-                        borderRadius: BorderRadius.circular(10.r),
-                        border: Border.all(color: AppColors.warmBeige),
-                      ),
-                      child: Text(
-                        '+â‚¹$amt',
-                        style: TextStyle(
-                                                    fontSize: 12.sp,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.deepForestGreen,
+                  child: Material(
+                    color: AppColors.warmIvory,
+                    borderRadius: BorderRadius.circular(12.r),
+                    child: InkWell(
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        controller.selectPreset(amt);
+                      },
+                      borderRadius: BorderRadius.circular(12.r),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(vertical: 10.h),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12.r),
+                          border: Border.all(color: AppColors.warmBeige),
+                        ),
+                        child: Text(
+                          '+₹$amt',
+                          style: TextStyle(
+                            fontSize: 12.5.sp,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.deepForestGreen,
+                          ),
                         ),
                       ),
                     ),
@@ -463,26 +689,41 @@ class WalletView extends GetView<WalletController> {
               );
             }).toList(),
           ),
-          SizedBox(height: 12.h),
-          SizedBox(
-            width: double.infinity,
-            height: 44.h,
-            child: ElevatedButton.icon(
-              onPressed: controller.topUpWallet,
-              icon: Icon(Iconsax.add_circle, size: 18.sp),
-              label: Text(
-                'Add Money',
-                style: TextStyle(
-                                    fontSize: 13.5.sp,
-                  fontWeight: FontWeight.w800,
+          SizedBox(height: 14.h),
+          Obx(
+            () => SizedBox(
+              width: double.infinity,
+              height: 48.h,
+              child: ElevatedButton.icon(
+                onPressed: controller.isRecharging.value
+                    ? null
+                    : controller.topUpWallet,
+                icon: controller.isRecharging.value
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : Icon(Iconsax.add_circle, size: 19.sp),
+                label: Text(
+                  controller.isRecharging.value
+                      ? 'Adding Money...'
+                      : 'Add Money to Wallet',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.deepForestGreen,
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14.r),
+                  ),
                 ),
               ),
             ),
@@ -493,24 +734,60 @@ class WalletView extends GetView<WalletController> {
   }
 
   Widget _buildTransactionsList() {
+    if (controller.isLoading.value && controller.transactions.isEmpty) {
+      return Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(vertical: 32.h),
+        decoration: BoxDecoration(
+          color: AppColors.softWhite,
+          borderRadius: BorderRadius.circular(20.r),
+          border: Border.all(color: AppColors.warmBeige.withOpacity(0.85)),
+        ),
+        child: const Center(
+          child: CircularProgressIndicator(color: AppColors.deepForestGreen),
+        ),
+      );
+    }
+
     if (controller.transactions.isEmpty) {
       return Container(
         width: double.infinity,
-        padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 16.w),
+        padding: EdgeInsets.symmetric(vertical: 32.h, horizontal: 18.w),
         decoration: BoxDecoration(
           color: AppColors.softWhite,
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(20.r),
           border: Border.all(color: AppColors.warmBeige.withOpacity(0.85)),
         ),
         child: Column(
           children: [
-            Icon(Iconsax.receipt_item, size: 28.sp, color: AppColors.softSlate),
-            SizedBox(height: 8.h),
+            Container(
+              padding: EdgeInsets.all(14.r),
+              decoration: BoxDecoration(
+                color: AppColors.warmIvory,
+                shape: BoxShape.circle,
+                border: Border.all(color: AppColors.warmBeige),
+              ),
+              child: Icon(
+                Iconsax.receipt_item,
+                size: 26.sp,
+                color: AppColors.deepForestGreen,
+              ),
+            ),
+            SizedBox(height: 10.h),
             Text(
-              'No transactions yet',
+              'No wallet transactions yet',
               style: TextStyle(
-                                fontSize: 13.sp,
-                fontWeight: FontWeight.w600,
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w700,
+                color: AppColors.nearBlack,
+              ),
+            ),
+            SizedBox(height: 4.h),
+            Text(
+              'Top-ups, ride payments, and promo credits will appear here.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 12.sp,
                 color: AppColors.softSlate,
               ),
             ),
@@ -522,25 +799,46 @@ class WalletView extends GetView<WalletController> {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.softWhite,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(20.r),
         border: Border.all(color: AppColors.warmBeige.withOpacity(0.85)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.02),
+            blurRadius: 12.r,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
-      child: Column(
-        children: controller.transactions.map((tx) {
+      child: ListView.separated(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.symmetric(vertical: 6.h),
+        itemCount: controller.transactions.length,
+        separatorBuilder: (_, _) => Divider(
+          height: 1,
+          indent: 62.w,
+          endIndent: 14.w,
+          color: AppColors.warmBeige.withOpacity(0.7),
+        ),
+        itemBuilder: (_, index) {
+          final tx = controller.transactions[index];
+          final creditColor = AppColors.deepForestGreen;
+          const debitColor = Color(0xFFB3261E);
+          final accent = tx.isCredit ? creditColor : debitColor;
           return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 11.h),
             child: Row(
               children: [
                 Container(
-                  width: 34.r,
-                  height: 34.r,
+                  width: 38.r,
+                  height: 38.r,
                   decoration: BoxDecoration(
-                    color: AppColors.deepForestGreen.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(9.r),
+                    color: accent.withOpacity(0.11),
+                    borderRadius: BorderRadius.circular(11.r),
                   ),
                   child: Icon(
                     tx.isCredit ? Iconsax.arrow_down_2 : Iconsax.arrow_up_3,
-                    color: AppColors.deepForestGreen,
+                    color: accent,
                     size: 18.sp,
                   ),
                 ),
@@ -551,36 +849,50 @@ class WalletView extends GetView<WalletController> {
                     children: [
                       Text(
                         tx.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                                                    fontSize: 13.5.sp,
+                          fontSize: 13.5.sp,
                           fontWeight: FontWeight.w700,
                           color: AppColors.nearBlack,
                         ),
                       ),
+                      SizedBox(height: 2.h),
                       Text(
                         tx.subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                                                    fontSize: 11.5.sp,
+                          fontSize: 11.sp,
                           color: AppColors.softSlate,
                         ),
                       ),
                     ],
                   ),
                 ),
-                Text(
-                  '${tx.isCredit ? '+' : '-'}â‚¹${tx.amount.toStringAsFixed(0)}',
-                  style: TextStyle(
-                                        fontSize: 13.5.sp,
-                    fontWeight: FontWeight.w800,
-                    color: tx.isCredit
-                        ? AppColors.deepForestGreen
-                        : Colors.redAccent,
+                SizedBox(width: 8.w),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 9.w,
+                    vertical: 5.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: accent.withOpacity(0.09),
+                    borderRadius: BorderRadius.circular(9.r),
+                  ),
+                  child: Text(
+                    '${tx.isCredit ? '+' : '-'}₹${tx.amount.toStringAsFixed(0)}',
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w800,
+                      color: accent,
+                    ),
                   ),
                 ),
               ],
             ),
           );
-        }).toList(),
+        },
       ),
     );
   }

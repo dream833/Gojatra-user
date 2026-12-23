@@ -184,7 +184,7 @@ class SlideToBookButton extends GetView<SlideToBookController> {
                               ),
                               SizedBox(width: 6.w),
                               Text(
-                                'â€¢  â‚¹${fare.toInt()}',
+                                '•  ₹${fare.toInt()}',
                                 style: TextStyle(
                                                                     fontSize: 14.sp,
                                   fontWeight: FontWeight.w900,
@@ -217,6 +217,9 @@ class SlideToBookButton extends GetView<SlideToBookController> {
                       ctrl.dragPosition.value = maxDrag;
                       ctrl.isCompleted.value = true;
                       onConfirm();
+                      Future.delayed(const Duration(milliseconds: 520), () {
+                        ctrl.reset();
+                      });
                     },
                     onHorizontalDragStart: ctrl.onDragStart,
                     onHorizontalDragUpdate: (details) => ctrl.onDragUpdate(details, maxDrag),

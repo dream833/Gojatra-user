@@ -72,7 +72,7 @@ class AddCardSheet extends GetView<PaymentMethodsController> {
               style: TextStyle( fontSize: 15.sp, fontWeight: FontWeight.w600),
               decoration: InputDecoration(
                 labelText: 'Card Number',
-                hintText: '4532 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 8920',
+                hintText: '4532 •••• •••• 8920',
                 prefixIcon: const Icon(Iconsax.card, color: AppColors.deepForestGreen),
                 filled: true,
                 fillColor: AppColors.warmIvory,
@@ -128,7 +128,7 @@ class AddCardSheet extends GetView<PaymentMethodsController> {
                     style: TextStyle( fontSize: 15.sp, fontWeight: FontWeight.w600),
                     decoration: InputDecoration(
                       labelText: 'CVV',
-                      hintText: 'â€¢â€¢â€¢',
+                      hintText: '•••',
                       filled: true,
                       fillColor: AppColors.warmIvory,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16.r)),

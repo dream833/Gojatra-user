@@ -327,7 +327,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                       // Vehicle Name & Plate
                       Obx(
                         () => Text(
-                          '${controller.selectedService.value.name} â€¢ ${controller.vehicleNumber.value}',
+                          '${controller.selectedService.value.name} • ${controller.vehicleNumber.value}',
                           style: TextStyle(
                                                         fontSize: 12.sp,
                             fontWeight: FontWeight.w700,
@@ -418,7 +418,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Text(
-                    'Trip protected by GoJatra Safety Shield â€¢ SOS 24/7',
+                    'Trip protected by GoJatra Safety Shield • SOS 24/7',
                     style: TextStyle(
                                             fontSize: 11.5.sp,
                       fontWeight: FontWeight.w600,
@@ -542,7 +542,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                 },
                 icon: const Icon(Iconsax.scan_barcode, color: Colors.white),
                 label: Text(
-                  'Pay Captain UPI QR Â· â‚¹${controller.finalFare.round()}',
+                  'Pay Captain UPI QR · ₹${controller.finalFare.round()}',
                   style: TextStyle(
                                         fontSize: 13.5.sp,
                     fontWeight: FontWeight.w700,

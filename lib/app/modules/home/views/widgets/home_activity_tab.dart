@@ -9,7 +9,7 @@ import '../../../activity/models/activity_ride_model.dart';
 
 /// Professional Activity Tab with Active Rides and Completed Rides:
 /// - Tab 0 (Active Rides): "Now Book a ride" with sleek illustration & quick action
-/// - Tab 1 (Completed Rides): Cards with Ride ID, vehicle, route, fare, and "Invoice â€º"
+/// - Tab 1 (Completed Rides): Cards with Ride ID, vehicle, route, fare, and "Invoice ›"
 class HomeActivityTab extends GetView<ActivityController> {
   const HomeActivityTab({super.key});
 
@@ -285,7 +285,7 @@ class HomeActivityTab extends GetView<ActivityController> {
                         ),
                       ),
                       Text(
-                        'ID: ${ride.id} Â· ${ride.date}',
+                        'ID: ${ride.id} · ${ride.date}',
                         style: TextStyle(
                                                     fontSize: 11.5.sp,
                           fontWeight: FontWeight.w500,
@@ -333,7 +333,7 @@ class HomeActivityTab extends GetView<ActivityController> {
 
             SizedBox(height: 12.h),
 
-            // Bottom Action Bar: Payment status & "Invoice â€º"
+            // Bottom Action Bar: Payment status & "Invoice ›"
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -362,8 +362,8 @@ class HomeActivityTab extends GetView<ActivityController> {
                         ),
                         child: Text(
                           ride.userRating != null
-                              ? 'â˜… ${ride.userRating!.toStringAsFixed(1)}'
-                              : 'â˜… Rate',
+                              ? '★ ${ride.userRating!.toStringAsFixed(1)}'
+                              : '★ Rate',
                           style: TextStyle(
                                                         fontSize: 10.5.sp,
                             fontWeight: FontWeight.w800,

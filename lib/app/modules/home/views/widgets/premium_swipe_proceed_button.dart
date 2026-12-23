@@ -79,7 +79,7 @@ class SwipeProceedButtonController extends GetxController
 /// Ultra-Premium Tactile Swipe-to-Proceed Button
 /// Replaces the generic button with a luxurious, interactive slide-to-confirm control:
 /// - Pill Track: Deep Forest Green (#075B30) with subtle gradient & inner glow
-/// - Text: "Proceed to ride â€ºâ€ºâ€º" with smooth fade-out as knob is dragged
+/// - Text: "Proceed to ride ›››" with smooth fade-out as knob is dragged
 /// - Knob: Tactile white circular thumb with deep green arrow & drop shadow
 /// - Haptics: Heavy impact feedback upon completion
 class PremiumSwipeProceedButton extends GetView<SwipeProceedButtonController> {

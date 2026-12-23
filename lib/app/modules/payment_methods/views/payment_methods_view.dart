@@ -159,7 +159,7 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
             children: [
               Expanded(
                 child: Obx(() => Text(
-                      'â‚¹${controller.walletBalance.value.toStringAsFixed(2)}',
+                      '₹${controller.walletBalance.value.toStringAsFixed(2)}',
                       style: TextStyle(
                                                 fontSize: 26.sp,
                         fontWeight: FontWeight.w900,

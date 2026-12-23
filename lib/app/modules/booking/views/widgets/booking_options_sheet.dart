@@ -80,7 +80,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
                             borderRadius: BorderRadius.circular(8.r),
                           ),
                           child: Text(
-                            '${dist.toStringAsFixed(1)} km Â· $mins min',
+                            '${dist.toStringAsFixed(1)} km · $mins min',
                             style: TextStyle(
                                                             fontSize: 11.sp,
                               fontWeight: FontWeight.w700,
@@ -106,7 +106,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
                       border: Border.all(color: const Color(0xFFF59E0B)),
                     ),
                     child: Text(
-                      'Includes â‚¹${due.toStringAsFixed(0)} pending cancellation due in this ride fare.',
+                      'Includes ₹${due.toStringAsFixed(0)} pending cancellation due in this ride fare.',
                       style: TextStyle(
                                                 fontSize: 11.5.sp,
                         fontWeight: FontWeight.w700,
@@ -387,7 +387,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
 
                     Text(
                       service.eta.isNotEmpty
-                          ? '${service.eta} Â· ${service.capacity}s'
+                          ? '${service.eta} · ${service.capacity}s'
                           : '${service.capacity} ${service.capacity == 1 ? 'seat' : 'seats'}',
                       style: TextStyle(
                                                 fontSize: 9.5.sp,
@@ -401,7 +401,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
                     SizedBox(height: 2.h),
 
                     Text(
-                      'â‚¹${service.price.toInt()}',
+                      '₹${service.price.toInt()}',
                       style: TextStyle(
                                                 fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
@@ -489,7 +489,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
                   child: Obx(
                     () => Text(
                       controller.discountAmount.value > 0
-                          ? '${controller.couponCode.value} (-â‚¹${controller.discountAmount.value.toInt()})'
+                          ? '${controller.couponCode.value} (-₹${controller.discountAmount.value.toInt()})'
                           : 'Apply Promo',
                       style: TextStyle(
                                                 fontSize: 10.5.sp,

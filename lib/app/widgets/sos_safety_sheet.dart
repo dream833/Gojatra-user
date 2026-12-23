@@ -147,7 +147,7 @@ class SosSafetySheet extends GetView {
             SizedBox(height: 16.h),
             _buildEmergencyCallCard(
               title: 'Grievance Helpline',
-              subtitle: 'Monâ€“Sun â€¢ Priority escalation desk',
+              subtitle: 'Mon–Sun • Priority escalation desk',
               number: '9088188440',
               accentColor: AppColors.deepForestGreen,
               icon: Iconsax.call,
@@ -313,9 +313,9 @@ class SosSafetySheet extends GetView {
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  'â€¢ 100% safety with verified captains & background checks\n'
-                  'â€¢ 100% live GPS route monitoring on every trip\n'
-                  'â€¢ Instant emergency SOS dispatch & 24/7 support',
+                  '• 100% safety with verified captains & background checks\n'
+                  '• 100% live GPS route monitoring on every trip\n'
+                  '• Instant emergency SOS dispatch & 24/7 support',
                   style: TextStyle(
                                         fontSize: 12.5.sp,
                     fontWeight: FontWeight.w600,

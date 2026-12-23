@@ -30,7 +30,7 @@ class HomeGreetingHeader extends GetView<HomeController> {
 
         SizedBox(height: 4.h),
 
-        // Pickup Location Pill: "â— Salt Lake, Kolkata >" - navigates to dedicated Pickup Location view
+        // Pickup Location Pill: "● Salt Lake, Kolkata >" - navigates to dedicated Pickup Location view
         GestureDetector(
           onTap: () => Get.toNamed(Routes.PICKUP_LOCATION),
           behavior: HitTestBehavior.opaque,

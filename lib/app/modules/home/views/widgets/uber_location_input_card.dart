@@ -6,8 +6,8 @@ import 'package:gojtrauser/app/data/config/appcolor.dart';
 
 /// Uber / Ola / Rapido style Dual Location Input Card:
 /// - Green circle (Pickup) connected via vertical dotted line to Deep Green square (Drop)
-/// - Two text fields with clean typography, clear buttons (âœ•), and hints
-/// - Swap button (â‡…) on right side to invert pickup and destination
+/// - Two text fields with clean typography, clear buttons (✕), and hints
+/// - Swap button (⇅) on right side to invert pickup and destination
 class UberLocationInputCard extends GetView {
   final TextEditingController pickupController;
   final TextEditingController dropController;
@@ -161,7 +161,7 @@ class UberLocationInputCard extends GetView {
 
           SizedBox(width: 8.w),
 
-          // Swap Button (â‡…)
+          // Swap Button (⇅)
           GestureDetector(
             onTap: () {
               HapticFeedback.lightImpact();

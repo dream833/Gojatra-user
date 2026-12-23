@@ -90,7 +90,7 @@ class TopUpWalletSheet extends GetView<PaymentMethodsController> {
                 color: AppColors.deepForestGreen,
               ),
               decoration: InputDecoration(
-                prefixText: 'â‚¹ ',
+                prefixText: '₹ ',
                 prefixStyle: TextStyle(
                                     fontSize: 24.sp,
                   fontWeight: FontWeight.w800,
@@ -133,7 +133,7 @@ class TopUpWalletSheet extends GetView<PaymentMethodsController> {
                         ),
                       ),
                       child: Text(
-                        '+â‚¹${amt.toInt()}',
+                        '+₹${amt.toInt()}',
                         style: TextStyle(
                                                     fontSize: 13.sp,
                           fontWeight: FontWeight.w700,
@@ -152,7 +152,7 @@ class TopUpWalletSheet extends GetView<PaymentMethodsController> {
                 if (val <= 0) {
                   Get.snackbar(
                     'Invalid Amount',
-                    'Please enter a valid amount greater than â‚¹0.',
+                    'Please enter a valid amount greater than ₹0.',
                     snackPosition: SnackPosition.TOP,
                   );
                   return;

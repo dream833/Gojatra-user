@@ -17,7 +17,7 @@ class HomeAdBannerSlot extends GetView<HomeController> {
       Clipboard.setData(ClipboardData(text: ad.targetUrl!.trim()));
       Get.snackbar(
         ad.sponsorName?.isNotEmpty == true ? ad.sponsorName! : 'Sponsored',
-        '${ad.title} â€” link copied to clipboard.',
+        '${ad.title} — link copied to clipboard.',
         snackPosition: SnackPosition.BOTTOM,
         duration: const Duration(seconds: 2),
       );
@@ -99,7 +99,7 @@ class HomeAdBannerSlot extends GetView<HomeController> {
                             ),
                             child: Text(
                               ad.sponsorName?.isNotEmpty == true
-                                  ? '${ad.sponsorName} Â· Ad'
+                                  ? '${ad.sponsorName} · Ad'
                                   : 'Ad',
                               style: TextStyle(
                                                                 fontSize: 10.sp,

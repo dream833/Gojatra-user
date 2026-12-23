@@ -75,7 +75,7 @@ class HomeTrustBanner extends GetView<HomeController> {
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'Verified captains Â· Upfront pricing',
+                      'Verified captains · Upfront pricing',
                       style: TextStyle(
                                                 fontSize: 11.5.sp,
                         fontWeight: FontWeight.w500,

@@ -94,7 +94,7 @@ class OtpView extends GetView<OtpController> {
                       ),
                       child: Column(
                         children: [
-                          // â”€â”€ VERIFICATION â”€â”€
+                          // ── VERIFICATION ──
                           Row(
                             children: [
                               Expanded(

@@ -80,7 +80,7 @@ class ParcelComingSoonSheet extends GetView<HomeController> {
                     ),
                     SizedBox(width: 6.w),
                     Text(
-                      'GO PARCEL â€¢ COMING SOON',
+                      'GO PARCEL • COMING SOON',
                       style: TextStyle(
                                                 fontSize: 11.5.sp,
                         fontWeight: FontWeight.w800,
@@ -195,7 +195,7 @@ class ParcelComingSoonSheet extends GetView<HomeController> {
                         ),
                         SizedBox(width: 8.w),
                         Text(
-                          isNotified ? "You're on the Priority List! âœ“" : 'Notify Me When Available',
+                          isNotified ? "You're on the Priority List! ✓" : 'Notify Me When Available',
                           style: TextStyle(
                                                         fontSize: 14.sp,
                             fontWeight: FontWeight.w700,

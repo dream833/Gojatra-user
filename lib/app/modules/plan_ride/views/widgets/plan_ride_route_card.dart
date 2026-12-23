@@ -33,7 +33,7 @@ class PlanRideDualRouteCard extends GetView<PlanRideController> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Left route markers (â— dot, vertical dotted path, â–  square)
+            // Left route markers (● dot, vertical dotted path, ■ square)
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -105,7 +105,7 @@ class PlanRideDualRouteCard extends GetView<PlanRideController> {
 
             SizedBox(width: 8.w),
 
-            // Swap Button (â‡…)
+            // Swap Button (⇅)
             GestureDetector(
               onTap: () {
                 HapticFeedback.lightImpact();

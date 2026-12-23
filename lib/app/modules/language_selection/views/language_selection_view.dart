@@ -222,7 +222,7 @@ class LanguageSelectionView extends GetView<LanguageSelectionController> {
                   ),
                   SizedBox(height: 2.h),
                   Text(
-                    '${option.nativeName} â€¢ ${option.regionHint}',
+                    '${option.nativeName} • ${option.regionHint}',
                     style: TextStyle(
                                             fontSize: 12.5.sp,
                       fontWeight: FontWeight.w500,

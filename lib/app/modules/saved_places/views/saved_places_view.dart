@@ -152,7 +152,7 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
             ),
             SizedBox(height: 4.h),
             Text(
-              'Add your gym, parentsâ€™ house or favorite destinations for 1-tap booking.',
+              'Add your gym, parents’ house or favorite destinations for 1-tap booking.',
               textAlign: TextAlign.center,
               style: TextStyle(
                                 fontSize: 12.5.sp,
@@ -270,7 +270,7 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
                   if (place.landmark != null && place.landmark!.isNotEmpty) ...[
                     SizedBox(height: 2.h),
                     Text(
-                      'â€¢ ${place.landmark}',
+                      '• ${place.landmark}',
                       style: TextStyle(
                                                 fontSize: 11.5.sp,
                         fontWeight: FontWeight.w600,
