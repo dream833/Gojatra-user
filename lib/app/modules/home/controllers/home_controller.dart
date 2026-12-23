@@ -11,6 +11,7 @@ import '../../../widgets/app_shimmer.dart';
 import '../../../widgets/sos_safety_sheet.dart';
 import '../models/home_mock_data.dart';
 import '../models/promo_offer_model.dart';
+import '../../../data/services/user_ads_service.dart';
 import '../../../data/services/user_offers_service.dart';
 import '../models/recent_search_model.dart';
 import '../models/ride_service_model.dart';
@@ -38,6 +39,7 @@ class HomeController extends GetxController
   final searchController = TextEditingController();
   final isNotificationEnabled = true.obs;
   final completedDestinations = <Map<String, dynamic>>[].obs;
+  final homeAdBanners = <AdBannerItem>[].obs;
 
   static const String _completedDestKey = 'completed_ride_destinations';
   static const String _cachedOffersKey = 'cached_home_offers';
@@ -177,7 +179,20 @@ class HomeController extends GetxController
     if (Get.isRegistered<ShimmerAnimationController>()) {
       Get.find<ShimmerAnimationController>().stop();
     }
-    await fetchLiveOffers();
+    await Future.wait([
+      fetchLiveOffers(),
+      fetchLiveAdBanners(),
+    ]);
+  }
+
+  Future<void> fetchLiveAdBanners({String placement = 'home_banner'}) async {
+    final items = await UserAdsService.instance.fetchAds(placement: placement);
+    if (items.isNotEmpty) {
+      homeAdBanners.assignAll(items);
+      UserAdsService.instance.trackImpressionOnce(items.first.id);
+    } else {
+      homeAdBanners.clear();
+    }
   }
 
   void _loadCachedPickup() {

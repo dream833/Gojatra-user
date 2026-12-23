@@ -12,6 +12,7 @@ import '../controllers/home_controller.dart';
 import 'widgets/home_greeting_header.dart';
 import 'widgets/home_map_search_card.dart';
 import 'widgets/home_offers_section.dart';
+import 'widgets/home_ad_banner_slot.dart';
 import 'widgets/home_shimmer_skeleton.dart';
 import 'widgets/home_sub_tabs.dart';
 import 'widgets/home_top_bar.dart';
@@ -117,6 +118,14 @@ class HomeView extends GetView<HomeController> {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: const HomeOffersSection(),
+          ),
+
+          SizedBox(height: 16.h),
+
+          // Section 7: Dynamic Advertisement Banner Slot
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: const HomeAdBannerSlot(placement: 'home_banner'),
           ),
 
           SizedBox(height: 6.h),
