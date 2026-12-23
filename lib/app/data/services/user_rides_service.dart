@@ -133,6 +133,8 @@ class UserRidesService {
             eta: '${v['eta_minutes'] ?? 3} min',
             price: double.tryParse('${v['estimated_fare'] ?? 0}') ?? 0,
             capacity: int.tryParse('${v['capacity'] ?? 4}') ?? 4,
+            tripDurationMinutes:
+                int.tryParse('${v['trip_duration_minutes'] ?? 0}') ?? 0,
             themeColor: color,
             badgeColor: color,
             badgeText: (v['time_slot_label'] ?? '').toString(),

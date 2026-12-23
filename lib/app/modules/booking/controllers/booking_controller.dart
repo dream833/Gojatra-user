@@ -608,8 +608,8 @@ class BookingController extends GetxController {
       }
       _lastNotifiedStatus = 'searching';
       Get.snackbar(
-        'Ride Booking Confirmed!',
-        'Ride #${activeRideCode.value} booked. Searching for nearby captains (OTP: ${otp.value}).',
+        'Finding Nearest Captain',
+        'Ride #${activeRideCode.value} requested. Connecting with nearby captains...',
         snackPosition: SnackPosition.TOP,
         backgroundColor: AppColors.deepForestGreen,
         colorText: Colors.white,

@@ -12,6 +12,7 @@ class RideServiceModel {
   final Color badgeColor;
   final Color themeColor;
   final int capacity;
+  final int tripDurationMinutes;
   final bool isRecommended;
   final String? iconImage;
 
@@ -27,6 +28,7 @@ class RideServiceModel {
     this.badgeColor = const Color(0xFF10B981),
     this.themeColor = const Color(0xFF143F24),
     this.capacity = 1,
+    this.tripDurationMinutes = 0,
     this.isRecommended = false,
     this.iconImage,
   });

@@ -54,7 +54,10 @@ class BookingOptionsSheet extends GetView<BookingController> {
                 // Vehicle Selection Row Header + Route Distance/Duration Pill
                 Obx(() {
                   final dist = controller.routeDistanceKm.value;
-                  final mins = controller.routeDurationMin.value;
+                  final selected = controller.selectedService.value;
+                  final mins = selected.tripDurationMinutes > 0
+                      ? selected.tripDurationMinutes
+                      : controller.routeDurationMin.value;
                   return Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -244,6 +247,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
       }
 
       final vehicles = controller.availableVehicles;
+      final selectedId = controller.selectedService.value.id;
       return SizedBox(
         height: 126.h,
         child: ListView.separated(
@@ -252,8 +256,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
           separatorBuilder: (_, _) => SizedBox(width: 8.w),
           itemBuilder: (context, index) {
             final service = vehicles[index];
-            final isSelected =
-                controller.selectedService.value.id == service.id;
+            final isSelected = selectedId == service.id;
             final cardWidth = vehicles.length <= 3
                 ? (MediaQuery.of(context).size.width - 52.w) / vehicles.length
                 : 116.w;
