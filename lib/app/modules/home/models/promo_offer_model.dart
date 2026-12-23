@@ -70,9 +70,20 @@ class PromoOfferModel {
     final selectedV = selectedVehicleSlug.trim().toLowerCase();
     if (selectedV.isEmpty) return false;
 
+    const cabFamily = {
+      'cab',
+      'go_cab',
+      'go_mini',
+      'go_mini_non_ac',
+      'go_ac',
+      'go_sedan',
+      'go_premier',
+      'intercity',
+      'corporate',
+      'corporate_ride',
+    };
     if (offerV == 'cab' || offerV == 'go_cab') {
-      return selectedV == 'cab' ||
-          selectedV == 'go_cab' ||
+      return cabFamily.contains(selectedV) ||
           selectedV.startsWith('cab_') ||
           selectedV.startsWith('go_cab_');
     }

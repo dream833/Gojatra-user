@@ -23,6 +23,7 @@ const String USER_OFFERS_LIST_URL = '/app/api/user/offers/list';
 const String USER_OFFERS_APPLY_URL = '/app/api/user/offers/apply';
 const String USER_ADS_LIST_URL = '/app/api/user/ads/list';
 const String USER_ADS_TRACK_URL = '/app/api/user/ads/track';
+const String USER_TERMS_URL = '/app/api/user/terms/get_terms';
 const String MAPS_ZONES_URL = '/app/api/user/maps/zones';
 const String MAPS_CHECK_ZONE_URL = '/app/api/user/maps/check_zone';
 const String MAPS_AUTOCOMPLETE_URL = '/app/api/user/maps/places_autocomplete';

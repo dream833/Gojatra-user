@@ -112,6 +112,27 @@ class HomeAdBannerSlot extends GetView<HomeController> {
                             ),
                           ),
                         ),
+                        Positioned(
+                          top: 8.h,
+                          right: 8.w,
+                          child: GestureDetector(
+                            onTap: () => controller.dismissAdBanner(ad.id),
+                            behavior: HitTestBehavior.opaque,
+                            child: Container(
+                              width: 24.w,
+                              height: 24.w,
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.65),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.close,
+                                size: 15.sp,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),

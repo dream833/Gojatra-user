@@ -8,6 +8,8 @@ import '../../../../routes/app_pages.dart';
 import '../../../../widgets/app_confirmation_dialog.dart';
 import '../../../../widgets/sos_safety_sheet.dart';
 import '../../controllers/home_controller.dart';
+import '../../controllers/user_terms_controller.dart';
+import '../user_terms_view.dart';
 
 /// Complete Profile & Account Tab matching GO JATRA visual specification:
 /// - User profile card with "SBS", phone number, avatar "S", and "Edit profile"
@@ -387,6 +389,15 @@ class HomeProfileTab extends GetView<HomeController> {
             icon: Iconsax.lock,
             title: 'privacy_permissions'.tr,
             onTap: () => _showPrivacyModal(context),
+          ),
+          _buildDivider(),
+          _buildActionRow(
+            icon: Iconsax.document_text,
+            title: 'Terms & Conditions'.tr,
+            onTap: () {
+              Get.lazyPut<UserTermsController>(() => UserTermsController());
+              Get.to(() => const UserTermsView());
+            },
           ),
         ],
       ),

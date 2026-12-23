@@ -195,6 +195,10 @@ class HomeController extends GetxController
     }
   }
 
+  void dismissAdBanner(int adId) {
+    homeAdBanners.removeWhere((a) => a.id == adId);
+  }
+
   void _loadCachedPickup() {
     if (pickupLocation.value.isNotEmpty) return;
     final cached = fn_cfg.getBox.read(_cachedPickupKey)?.toString() ?? '';
