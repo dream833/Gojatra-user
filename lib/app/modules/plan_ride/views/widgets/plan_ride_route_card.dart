@@ -33,7 +33,7 @@ class PlanRideDualRouteCard extends GetView<PlanRideController> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Left route markers (● dot, vertical dotted path, ■ square)
+            // Left route markers (â— dot, vertical dotted path, â–  square)
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -105,7 +105,7 @@ class PlanRideDualRouteCard extends GetView<PlanRideController> {
 
             SizedBox(width: 8.w),
 
-            // Swap Button (⇅)
+            // Swap Button (â‡…)
             GestureDetector(
               onTap: () {
                 HapticFeedback.lightImpact();
@@ -157,16 +157,14 @@ class PlanRideDualRouteCard extends GetView<PlanRideController> {
                 controller: controller,
                 focusNode: focusNode,
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 14.sp,
+                                    fontSize: 14.sp,
                   fontWeight: FontWeight.w700,
                   color: AppColors.nearBlack,
                 ),
                 decoration: InputDecoration(
                   hintText: hint,
                   hintStyle: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 14.sp,
+                                        fontSize: 14.sp,
                     fontWeight: FontWeight.w500,
                     color: AppColors.softSlate,
                   ),

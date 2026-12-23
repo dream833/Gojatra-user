@@ -176,8 +176,7 @@ class SlideToBookButton extends GetView<SlideToBookController> {
                               Text(
                                 'Slide to Book $serviceName',
                                 style: TextStyle(
-                                  fontFamily: 'Manrope',
-                                  fontSize: 14.sp,
+                                                                    fontSize: 14.sp,
                                   fontWeight: FontWeight.w800,
                                   color: Colors.white,
                                   letterSpacing: 0.3,
@@ -185,10 +184,9 @@ class SlideToBookButton extends GetView<SlideToBookController> {
                               ),
                               SizedBox(width: 6.w),
                               Text(
-                                '•  ₹${fare.toInt()}',
+                                'â€¢  â‚¹${fare.toInt()}',
                                 style: TextStyle(
-                                  fontFamily: 'Manrope',
-                                  fontSize: 14.sp,
+                                                                    fontSize: 14.sp,
                                   fontWeight: FontWeight.w900,
                                   color: AppColors.champagneGold,
                                 ),

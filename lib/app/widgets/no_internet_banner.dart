@@ -51,8 +51,7 @@ class NoInternetBanner extends GetView<ConnectivityService> {
                 child: Text(
                   'No internet connection. Tap to reconnect.',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12.sp,
+                                        fontSize: 12.sp,
                     fontWeight: FontWeight.w600,
                     color: Colors.white.withOpacity(0.92),
                   ),
@@ -61,8 +60,7 @@ class NoInternetBanner extends GetView<ConnectivityService> {
               Text(
                 'Retry',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 12.sp,
+                                    fontSize: 12.sp,
                   fontWeight: FontWeight.w800,
                   color: const Color(0xFF00D563),
                 ),

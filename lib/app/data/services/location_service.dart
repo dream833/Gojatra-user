@@ -260,8 +260,7 @@ class LocationService extends GetxService with WidgetsBindingObserver {
             Text(
               'Location Permission Required',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
+                                fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
               ),
@@ -271,8 +270,7 @@ class LocationService extends GetxService with WidgetsBindingObserver {
               'Go Jatra needs location permission to calculate fares and arrange your pickup point. Please grant permission in App Settings.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.sp,
+                                fontSize: 13.sp,
                 color: AppColors.softSlate,
                 height: 1.4,
               ),
@@ -291,8 +289,7 @@ class LocationService extends GetxService with WidgetsBindingObserver {
               child: Text(
                 'Open App Settings',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 15.sp,
+                                    fontSize: 15.sp,
                   fontWeight: FontWeight.w800,
                   color: Colors.white,
                 ),
@@ -304,8 +301,7 @@ class LocationService extends GetxService with WidgetsBindingObserver {
               child: Text(
                 'Not Now',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 13.5.sp,
+                                    fontSize: 13.5.sp,
                   fontWeight: FontWeight.w700,
                   color: AppColors.softSlate,
                 ),

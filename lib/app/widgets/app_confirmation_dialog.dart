@@ -131,8 +131,7 @@ class AppConfirmationDialog extends GetView {
               title,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
+                                fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
                 letterSpacing: -0.3,
@@ -146,8 +145,7 @@ class AppConfirmationDialog extends GetView {
               message,
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.5.sp,
+                                fontSize: 13.5.sp,
                 fontWeight: FontWeight.w500,
                 color: AppColors.softSlate,
                 height: 1.45,
@@ -180,8 +178,7 @@ class AppConfirmationDialog extends GetView {
                     child: Text(
                       cancelText,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 14.sp,
+                                                fontSize: 14.sp,
                         fontWeight: FontWeight.w700,
                         color: AppColors.nearBlack,
                       ),
@@ -210,8 +207,7 @@ class AppConfirmationDialog extends GetView {
                     child: Text(
                       confirmText,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 14.sp,
+                                                fontSize: 14.sp,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),

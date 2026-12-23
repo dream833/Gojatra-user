@@ -61,8 +61,7 @@ class LocationStatusBanner extends GetView<LocationService> {
                         Text(
                           'Device location is turned off',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12.5.sp,
+                                                        fontSize: 12.5.sp,
                             fontWeight: FontWeight.w800,
                             color: const Color(0xFF92400E),
                           ),
@@ -71,8 +70,7 @@ class LocationStatusBanner extends GetView<LocationService> {
                         Text(
                           'Tap to turn on GPS for accurate pickup',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 11.sp,
+                                                        fontSize: 11.sp,
                             fontWeight: FontWeight.w500,
                             color: const Color(0xFFB45309),
                           ),
@@ -90,8 +88,7 @@ class LocationStatusBanner extends GetView<LocationService> {
                     child: Text(
                       'Turn ON',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 11.sp,
+                                                fontSize: 11.sp,
                         fontWeight: FontWeight.w800,
                         color: Colors.white,
                       ),

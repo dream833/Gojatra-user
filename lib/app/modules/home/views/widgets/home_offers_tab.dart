@@ -64,8 +64,7 @@ class HomeOffersTab extends GetView<HomeController> {
             Text(
               'Offers for you',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 24.sp,
+                                fontSize: 24.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
                 letterSpacing: -0.4,
@@ -75,8 +74,7 @@ class HomeOffersTab extends GetView<HomeController> {
             Text(
               'Savings picked for your next ride',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.5.sp,
+                                fontSize: 13.5.sp,
                 fontWeight: FontWeight.w500,
                 color: AppColors.softSlate,
               ),
@@ -113,8 +111,7 @@ class HomeOffersTab extends GetView<HomeController> {
                           child: Text(
                             filterLabels[index],
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 13.sp,
+                                                            fontSize: 13.sp,
                               fontWeight: isSelected
                                   ? FontWeight.w700
                                   : FontWeight.w600,
@@ -157,8 +154,7 @@ class HomeOffersTab extends GetView<HomeController> {
                     Text(
                       'More ways to save',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 18.sp,
+                                                fontSize: 18.sp,
                         fontWeight: FontWeight.w800,
                         color: AppColors.nearBlack,
                         letterSpacing: -0.3,
@@ -219,8 +215,7 @@ class HomeOffersTab extends GetView<HomeController> {
             'No offers in this category right now',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 15.sp,
+                            fontSize: 15.sp,
               fontWeight: FontWeight.w800,
               color: AppColors.nearBlack,
             ),
@@ -230,8 +225,7 @@ class HomeOffersTab extends GetView<HomeController> {
             'Pull down to refresh or check All offers.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 12.5.sp,
+                            fontSize: 12.5.sp,
               fontWeight: FontWeight.w500,
               color: AppColors.softSlate,
             ),
@@ -273,8 +267,7 @@ class HomeOffersTab extends GetView<HomeController> {
                 child: Text(
                   offer.title,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 20.sp,
+                                        fontSize: 20.sp,
                     fontWeight: FontWeight.w800,
                     color: Colors.white,
                     height: 1.2,
@@ -286,12 +279,11 @@ class HomeOffersTab extends GetView<HomeController> {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: 0.60.sw),
                 child: Text(
-                  'Code: ${offer.code} • ${offer.eligibilityHint}',
+                  'Code: ${offer.code} â€¢ ${offer.eligibilityHint}',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12.5.sp,
+                                        fontSize: 12.5.sp,
                     fontWeight: FontWeight.w600,
                     color: Colors.white.withOpacity(0.9),
                   ),
@@ -325,8 +317,7 @@ class HomeOffersTab extends GetView<HomeController> {
                           Text(
                             'Copy ${offer.code}',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12.5.sp,
+                                                            fontSize: 12.5.sp,
                               fontWeight: FontWeight.w700,
                               color: AppColors.deepForestGreen,
                             ),
@@ -351,8 +342,7 @@ class HomeOffersTab extends GetView<HomeController> {
                       child: Text(
                         'Details',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 12.sp,
+                                                    fontSize: 12.sp,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
                         ),
@@ -411,8 +401,7 @@ class HomeOffersTab extends GetView<HomeController> {
                 child: Text(
                   offer.title,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 18.sp,
+                                        fontSize: 18.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.nearBlack,
                     letterSpacing: -0.3,
@@ -427,8 +416,7 @@ class HomeOffersTab extends GetView<HomeController> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12.5.sp,
+                                        fontSize: 12.5.sp,
                     fontWeight: FontWeight.w500,
                     color: AppColors.softSlate,
                   ),
@@ -461,8 +449,7 @@ class HomeOffersTab extends GetView<HomeController> {
                           Text(
                             offer.code,
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12.sp,
+                                                            fontSize: 12.sp,
                               fontWeight: FontWeight.w800,
                               color: AppColors.deepForestGreen,
                             ),
@@ -481,8 +468,7 @@ class HomeOffersTab extends GetView<HomeController> {
                         Text(
                           'View details',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 13.sp,
+                                                        fontSize: 13.sp,
                             fontWeight: FontWeight.w700,
                             color: AppColors.deepForestGreen,
                           ),
@@ -528,8 +514,7 @@ class HomeOffersTab extends GetView<HomeController> {
       child: Text(
         label,
         style: TextStyle(
-          fontFamily: 'Manrope',
-          fontSize: 9.5.sp,
+                    fontSize: 9.5.sp,
           fontWeight: FontWeight.w800,
           color: textColor,
           letterSpacing: 0.4,
@@ -567,8 +552,7 @@ class HomeOffersTab extends GetView<HomeController> {
             Text(
               offer.title,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
+                                fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
               ),
@@ -577,8 +561,7 @@ class HomeOffersTab extends GetView<HomeController> {
             Text(
               detailsText,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.5.sp,
+                                fontSize: 13.5.sp,
                 fontWeight: FontWeight.w500,
                 color: AppColors.softSlate,
                 height: 1.4,
@@ -593,9 +576,9 @@ class HomeOffersTab extends GetView<HomeController> {
                 _metaChip(offer.savingsSummary),
                 _metaChip('Valid on: $vehicleLabel'),
                 if (offer.minAmount > 0)
-                  _metaChip('Min fare: ₹${offer.minAmount.toInt()}'),
+                  _metaChip('Min fare: â‚¹${offer.minAmount.toInt()}'),
                 if (offer.maxDiscount != null && offer.maxDiscount! > 0)
-                  _metaChip('Up to: ₹${offer.maxDiscount!.toInt()}'),
+                  _metaChip('Up to: â‚¹${offer.maxDiscount!.toInt()}'),
               ],
             ),
             SizedBox(height: 20.h),
@@ -617,8 +600,7 @@ class HomeOffersTab extends GetView<HomeController> {
                     child: const Text(
                       'Copy Code',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontWeight: FontWeight.w700,
+                                                fontWeight: FontWeight.w700,
                         color: AppColors.deepForestGreen,
                       ),
                     ),
@@ -642,8 +624,7 @@ class HomeOffersTab extends GetView<HomeController> {
                     child: const Text(
                       'Book a Ride',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontWeight: FontWeight.w700,
+                                                fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),
                     ),
@@ -669,8 +650,7 @@ class HomeOffersTab extends GetView<HomeController> {
       child: Text(
         label,
         style: TextStyle(
-          fontFamily: 'Manrope',
-          fontSize: 11.5.sp,
+                    fontSize: 11.5.sp,
           fontWeight: FontWeight.w700,
           color: AppColors.nearBlack,
         ),

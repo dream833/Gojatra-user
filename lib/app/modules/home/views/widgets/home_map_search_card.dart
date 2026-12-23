@@ -123,8 +123,7 @@ class HomeMapSearchCard extends GetView<HomeController> {
                             () => Text(
                               controller.pickupLocation.value,
                               style: TextStyle(
-                                fontFamily: 'Manrope',
-                                fontSize: 13.sp,
+                                                                fontSize: 13.sp,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.nearBlack,
                               ),
@@ -199,8 +198,7 @@ class HomeMapSearchCard extends GetView<HomeController> {
                         Text(
                           'Fetch on map',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12.sp,
+                                                        fontSize: 12.sp,
                             fontWeight: FontWeight.w700,
                             color: AppColors.deepForestGreen,
                           ),
@@ -246,8 +244,7 @@ class HomeMapSearchCard extends GetView<HomeController> {
                         child: Text(
                           'Confirm your location or turn on your phone GPS for accurate pickup',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 11.5.sp,
+                                                        fontSize: 11.5.sp,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                             height: 1.25,
@@ -273,8 +270,7 @@ class HomeMapSearchCard extends GetView<HomeController> {
                         child: Text(
                           'Turn On',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 11.5.sp,
+                                                        fontSize: 11.5.sp,
                             fontWeight: FontWeight.w800,
                             color: AppColors.nearBlack,
                           ),
@@ -331,8 +327,7 @@ class HomeMapSearchCard extends GetView<HomeController> {
                 child: Text(
                   'Where to?',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 14.5.sp,
+                                        fontSize: 14.5.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.nearBlack,
                     letterSpacing: -0.2,
@@ -357,8 +352,7 @@ class HomeMapSearchCard extends GetView<HomeController> {
                     Text(
                       'Now',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 11.sp,
+                                                fontSize: 11.sp,
                         fontWeight: FontWeight.w700,
                         color: AppColors.nearBlack,
                       ),
@@ -459,8 +453,7 @@ class HomeMapSearchCard extends GetView<HomeController> {
                 child: Text(
                   title,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.5.sp,
+                                        fontSize: 13.5.sp,
                     fontWeight: FontWeight.w600,
                     color: AppColors.nearBlack,
                   ),

@@ -23,8 +23,7 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
         title: Text(
           'Payment & Wallets',
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 18.sp,
+                        fontSize: 18.sp,
             fontWeight: FontWeight.w800,
             color: AppColors.nearBlack,
           ),
@@ -62,8 +61,7 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
     return Text(
       title,
       style: TextStyle(
-        fontFamily: 'Manrope',
-        fontSize: 13.sp,
+                fontSize: 13.sp,
         fontWeight: FontWeight.w800,
         letterSpacing: 0.5,
         color: AppColors.softSlate,
@@ -112,8 +110,7 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
                       child: Text(
                         'Go Jatra Wallet',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 16.sp,
+                                                    fontSize: 16.sp,
                           fontWeight: FontWeight.w800,
                           color: Colors.white,
                         ),
@@ -136,8 +133,7 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
                         child: Text(
                           'PRIMARY',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 10.sp,
+                                                        fontSize: 10.sp,
                             fontWeight: FontWeight.w800,
                             color: AppColors.deepForestGreen,
                           ),
@@ -151,8 +147,7 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
           Text(
             'Total Available Balance',
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 12.sp,
+                            fontSize: 12.sp,
               fontWeight: FontWeight.w500,
               color: Colors.white.withOpacity(0.85),
             ),
@@ -164,10 +159,9 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
             children: [
               Expanded(
                 child: Obx(() => Text(
-                      '₹${controller.walletBalance.value.toStringAsFixed(2)}',
+                      'â‚¹${controller.walletBalance.value.toStringAsFixed(2)}',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 26.sp,
+                                                fontSize: 26.sp,
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
                       ),
@@ -181,8 +175,7 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
                 label: const Text(
                   'Top-up',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13,
+                                        fontSize: 13,
                     fontWeight: FontWeight.w800,
                     color: AppColors.deepForestGreen,
                   ),
@@ -233,8 +226,7 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
                     child: Text(
                       'Add New UPI ID / VPA',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 14.sp,
+                                                fontSize: 14.sp,
                         fontWeight: FontWeight.w700,
                         color: AppColors.deepForestGreen,
                       ),
@@ -281,8 +273,7 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
                     child: Text(
                       'Add Credit or Debit Card',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 14.sp,
+                                                fontSize: 14.sp,
                         fontWeight: FontWeight.w700,
                         color: AppColors.deepForestGreen,
                       ),
@@ -344,8 +335,7 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
                   Text(
                     item.title,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.5.sp,
+                                            fontSize: 14.5.sp,
                       fontWeight: FontWeight.w700,
                       color: AppColors.nearBlack,
                     ),
@@ -354,8 +344,7 @@ class PaymentMethodsView extends GetView<PaymentMethodsController> {
                   Text(
                     item.subtitle,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 12.sp,
+                                            fontSize: 12.sp,
                       color: AppColors.softSlate,
                     ),
                   ),

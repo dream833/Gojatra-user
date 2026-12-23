@@ -45,8 +45,7 @@ class PhotoPickerSheet extends GetView<EditProfileController> {
                 Text(
                   'Profile Photo',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 18.sp,
+                                        fontSize: 18.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.nearBlack,
                   ),
@@ -144,8 +143,7 @@ class PhotoPickerSheet extends GetView<EditProfileController> {
                   Text(
                     title,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.5.sp,
+                                            fontSize: 14.5.sp,
                       fontWeight: FontWeight.w700,
                       color: isDestructive ? Colors.red.shade700 : AppColors.nearBlack,
                     ),
@@ -154,8 +152,7 @@ class PhotoPickerSheet extends GetView<EditProfileController> {
                   Text(
                     subtitle,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 12.sp,
+                                            fontSize: 12.sp,
                       color: AppColors.softSlate,
                     ),
                   ),

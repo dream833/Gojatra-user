@@ -162,8 +162,7 @@ class BookingMapWidget extends GetView<BookingController> {
           child: Text(
             label,
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 10.sp,
+                            fontSize: 10.sp,
               fontWeight: FontWeight.w700,
               color: color,
             ),

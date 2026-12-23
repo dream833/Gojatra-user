@@ -68,8 +68,7 @@ class LocationDisabledSheet extends GetView<LocationService> {
             'Device location is turned off',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 19.sp,
+                            fontSize: 19.sp,
               fontWeight: FontWeight.w800,
               color: AppColors.nearBlack,
               letterSpacing: -0.3,
@@ -85,8 +84,7 @@ class LocationDisabledSheet extends GetView<LocationService> {
               'Go Jatra needs your device location to detect your pickup spot automatically and show nearby captains on the map.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.sp,
+                                fontSize: 13.sp,
                 fontWeight: FontWeight.w500,
                 color: AppColors.softSlate,
                 height: 1.42,
@@ -117,8 +115,7 @@ class LocationDisabledSheet extends GetView<LocationService> {
                   child: Text(
                     'Swipe down from top of phone to turn on Location (GPS), or tap button below.',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 11.5.sp,
+                                            fontSize: 11.5.sp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.nearBlack,
                       height: 1.35,
@@ -155,8 +152,7 @@ class LocationDisabledSheet extends GetView<LocationService> {
                   Text(
                     'Turn on Location',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 15.sp,
+                                            fontSize: 15.sp,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,
                     ),
@@ -177,8 +173,7 @@ class LocationDisabledSheet extends GetView<LocationService> {
               child: Text(
                 'Enter Pickup Manually',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 13.5.sp,
+                                    fontSize: 13.5.sp,
                   fontWeight: FontWeight.w700,
                   color: AppColors.softSlate,
                 ),

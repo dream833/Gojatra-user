@@ -33,6 +33,9 @@ class HomeController extends GetxController
   final userName = ''.obs;
   final userPhone = ''.obs;
   final userEmail = ''.obs;
+  final userPhotoUrl = ''.obs;
+  final walletBalance = 0.0.obs;
+  final pendingDue = 0.0.obs;
 
   String get formattedUserPhone {
     final raw = userPhone.value.trim();
@@ -138,6 +141,10 @@ class HomeController extends GetxController
         if (phone.isNotEmpty) userPhone.value = phone;
         final email = (storedUser['email'] ?? '').toString().trim();
         if (email.isNotEmpty) userEmail.value = email;
+        final photo = (storedUser['profile_photo'] ?? '').toString().trim();
+        if (photo.isNotEmpty) userPhotoUrl.value = photo;
+        final wBal = double.tryParse('${storedUser['wallet_balance'] ?? ''}');
+        if (wBal != null) walletBalance.value = wBal;
       }
     }
 
@@ -208,10 +215,44 @@ class HomeController extends GetxController
       Get.find<ShimmerAnimationController>().stop();
     }
     await Future.wait([
+      fetchUserProfile(),
       fetchLiveOffers(),
       fetchLiveAdBanners(),
       _precacheVehicleIcons(),
     ]);
+  }
+
+  Future<void> fetchUserProfile() async {
+    try {
+      final token = fn_cfg.getBox.read(fn_cfg.USER_TOKEN)?.toString() ?? '';
+      if (token.isEmpty) return;
+      final res = await http
+          .get(
+            Uri.parse('${fn_cfg.BASE_URL}/app/api/user/auth/profile'),
+            headers: {
+              'Accept': 'application/json',
+              'Authorization': 'Bearer $token',
+            },
+          )
+          .timeout(const Duration(seconds: 10));
+      if (!res.body.trimLeft().startsWith('{')) return;
+      final decoded = jsonDecode(res.body);
+      if (decoded is Map<String, dynamic> &&
+          decoded['success'] == true &&
+          decoded['data'] is Map<String, dynamic>) {
+        final d = decoded['data'] as Map<String, dynamic>;
+        final n = (d['name'] ?? '').toString().trim();
+        if (n.isNotEmpty) userName.value = n;
+        final ph = (d['phone'] ?? '').toString().trim();
+        if (ph.isNotEmpty) userPhone.value = ph;
+        final em = (d['email'] ?? '').toString().trim();
+        userEmail.value = em;
+        userPhotoUrl.value = (d['profile_photo'] ?? '').toString().trim();
+        walletBalance.value = double.tryParse('${d['wallet_balance'] ?? 0}') ?? 0.0;
+        pendingDue.value = double.tryParse('${d['pending_due'] ?? 0}') ?? 0.0;
+        fn_cfg.getBox.write(fn_cfg.USER_DATA, d);
+      }
+    } catch (_) {}
   }
 
   Future<void> _precacheVehicleIcons() async {

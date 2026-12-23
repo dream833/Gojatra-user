@@ -17,7 +17,7 @@ class HomeAdBannerSlot extends GetView<HomeController> {
       Clipboard.setData(ClipboardData(text: ad.targetUrl!.trim()));
       Get.snackbar(
         ad.sponsorName?.isNotEmpty == true ? ad.sponsorName! : 'Sponsored',
-        '${ad.title} — link copied to clipboard.',
+        '${ad.title} â€” link copied to clipboard.',
         snackPosition: SnackPosition.BOTTOM,
         duration: const Duration(seconds: 2),
       );
@@ -40,8 +40,7 @@ class HomeAdBannerSlot extends GetView<HomeController> {
                 Text(
                   'Sponsored',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12.sp,
+                                        fontSize: 12.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.softSlate,
                   ),
@@ -80,8 +79,7 @@ class HomeAdBannerSlot extends GetView<HomeController> {
                             child: Text(
                               ad.title,
                               style: TextStyle(
-                                fontFamily: 'Manrope',
-                                fontWeight: FontWeight.w700,
+                                                                fontWeight: FontWeight.w700,
                                 color: AppColors.nearBlack,
                               ),
                             ),
@@ -101,11 +99,10 @@ class HomeAdBannerSlot extends GetView<HomeController> {
                             ),
                             child: Text(
                               ad.sponsorName?.isNotEmpty == true
-                                  ? '${ad.sponsorName} · Ad'
+                                  ? '${ad.sponsorName} Â· Ad'
                                   : 'Ad',
                               style: TextStyle(
-                                fontFamily: 'Manrope',
-                                fontSize: 10.sp,
+                                                                fontSize: 10.sp,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
                               ),

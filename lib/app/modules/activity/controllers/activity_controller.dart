@@ -75,6 +75,11 @@ class ActivityController extends GetxController {
       driverName: (raw['driver_name'] ?? 'Assigning Captain').toString(),
       driverVehicleNumber: (raw['vehicle_number'] ?? '').toString(),
       driverRating: double.tryParse('${raw['driver_rating'] ?? 5.0}') ?? 5.0,
+      userRating: raw['user_rating'] != null
+          ? double.tryParse('${raw['user_rating']}')
+          : null,
+      userReview: raw['user_review']?.toString(),
+      userReviewTags: raw['user_review_tags']?.toString(),
       baseFare: '₹${baseVal.round()}',
       distanceFare: '₹${distFareVal.round()}',
       taxes: '₹${gstVal.round()}',

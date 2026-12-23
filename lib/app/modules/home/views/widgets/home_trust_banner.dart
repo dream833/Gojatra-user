@@ -62,8 +62,7 @@ class HomeTrustBanner extends GetView<HomeController> {
                     child: Text(
                       'Reliable rides, clear fares.',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 14.sp,
+                                                fontSize: 14.sp,
                         fontWeight: FontWeight.w700,
                         color: AppColors.nearBlack,
                         letterSpacing: -0.2,
@@ -76,10 +75,9 @@ class HomeTrustBanner extends GetView<HomeController> {
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'Verified captains · Upfront pricing',
+                      'Verified captains Â· Upfront pricing',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 11.5.sp,
+                                                fontSize: 11.5.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.softSlate,
                       ),

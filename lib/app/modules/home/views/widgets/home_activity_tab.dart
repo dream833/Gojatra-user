@@ -9,7 +9,7 @@ import '../../../activity/models/activity_ride_model.dart';
 
 /// Professional Activity Tab with Active Rides and Completed Rides:
 /// - Tab 0 (Active Rides): "Now Book a ride" with sleek illustration & quick action
-/// - Tab 1 (Completed Rides): Cards with Ride ID, vehicle, route, fare, and "Invoice ›"
+/// - Tab 1 (Completed Rides): Cards with Ride ID, vehicle, route, fare, and "Invoice â€º"
 class HomeActivityTab extends GetView<ActivityController> {
   const HomeActivityTab({super.key});
 
@@ -32,8 +32,7 @@ class HomeActivityTab extends GetView<ActivityController> {
               Text(
                 'Your Activity',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 22.sp,
+                                    fontSize: 22.sp,
                   fontWeight: FontWeight.w800,
                   color: AppColors.nearBlack,
                   letterSpacing: -0.3,
@@ -43,8 +42,7 @@ class HomeActivityTab extends GetView<ActivityController> {
               Text(
                 'Active rides and past trip receipts',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 12.5.sp,
+                                    fontSize: 12.5.sp,
                   fontWeight: FontWeight.w500,
                   color: AppColors.softSlate,
                 ),
@@ -168,8 +166,7 @@ class HomeActivityTab extends GetView<ActivityController> {
               Text(
                 'No active ride right now',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 16.5.sp,
+                                    fontSize: 16.5.sp,
                   fontWeight: FontWeight.w700,
                   color: AppColors.nearBlack,
                 ),
@@ -179,8 +176,7 @@ class HomeActivityTab extends GetView<ActivityController> {
                 'Need to travel? Book your ride with verified captains and upfront clear fares.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 12.5.sp,
+                                    fontSize: 12.5.sp,
                   fontWeight: FontWeight.w500,
                   color: AppColors.softSlate,
                   height: 1.4,
@@ -196,8 +192,7 @@ class HomeActivityTab extends GetView<ActivityController> {
                 label: Text(
                   'Now Book a ride',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 14.5.sp,
+                                        fontSize: 14.5.sp,
                     fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
@@ -284,17 +279,15 @@ class HomeActivityTab extends GetView<ActivityController> {
                       Text(
                         ride.serviceName,
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 14.5.sp,
+                                                    fontSize: 14.5.sp,
                           fontWeight: FontWeight.w700,
                           color: AppColors.nearBlack,
                         ),
                       ),
                       Text(
-                        'ID: ${ride.id} · ${ride.date}',
+                        'ID: ${ride.id} Â· ${ride.date}',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 11.5.sp,
+                                                    fontSize: 11.5.sp,
                           fontWeight: FontWeight.w500,
                           color: AppColors.softSlate,
                         ),
@@ -305,8 +298,7 @@ class HomeActivityTab extends GetView<ActivityController> {
                 Text(
                   ride.fare,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 17.sp,
+                                        fontSize: 17.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.deepForestGreen,
                   ),
@@ -327,7 +319,7 @@ class HomeActivityTab extends GetView<ActivityController> {
               children: [
                 Container(width: 7.w, height: 7.w, decoration: const BoxDecoration(color: AppColors.freshGreen, shape: BoxShape.circle)),
                 SizedBox(width: 8.w),
-                Expanded(child: Text(ride.pickup, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: 'Manrope', fontSize: 12.sp, fontWeight: FontWeight.w500, color: AppColors.nearBlack))),
+                Expanded(child: Text(ride.pickup, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle( fontSize: 12.sp, fontWeight: FontWeight.w500, color: AppColors.nearBlack))),
               ],
             ),
             SizedBox(height: 4.h),
@@ -335,13 +327,13 @@ class HomeActivityTab extends GetView<ActivityController> {
               children: [
                 Container(width: 7.w, height: 7.w, decoration: BoxDecoration(color: AppColors.deepForestGreen, borderRadius: BorderRadius.circular(2.r))),
                 SizedBox(width: 8.w),
-                Expanded(child: Text(ride.drop, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontFamily: 'Manrope', fontSize: 12.sp, fontWeight: FontWeight.w500, color: AppColors.nearBlack))),
+                Expanded(child: Text(ride.drop, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle( fontSize: 12.sp, fontWeight: FontWeight.w500, color: AppColors.nearBlack))),
               ],
             ),
 
             SizedBox(height: 12.h),
 
-            // Bottom Action Bar: Payment status & "Invoice ›"
+            // Bottom Action Bar: Payment status & "Invoice â€º"
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -353,12 +345,35 @@ class HomeActivityTab extends GetView<ActivityController> {
                     Text(
                       ride.paidVia,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 11.5.sp,
+                                                fontSize: 11.5.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.softSlate,
                       ),
                     ),
+                    if (ride.status == ActivityRideStatus.completed) ...[
+                      SizedBox(width: 8.w),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 2.h),
+                        decoration: BoxDecoration(
+                          color: ride.userRating != null
+                              ? const Color(0xFFFEF3C7)
+                              : const Color(0xFFEBF2ED),
+                          borderRadius: BorderRadius.circular(6.r),
+                        ),
+                        child: Text(
+                          ride.userRating != null
+                              ? 'â˜… ${ride.userRating!.toStringAsFixed(1)}'
+                              : 'â˜… Rate',
+                          style: TextStyle(
+                                                        fontSize: 10.5.sp,
+                            fontWeight: FontWeight.w800,
+                            color: ride.userRating != null
+                                ? const Color(0xFFB45309)
+                                : AppColors.deepForestGreen,
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
                 // Invoice button with right arrow
@@ -374,8 +389,7 @@ class HomeActivityTab extends GetView<ActivityController> {
                       Text(
                         'Invoice',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 11.5.sp,
+                                                    fontSize: 11.5.sp,
                           fontWeight: FontWeight.w700,
                           color: AppColors.deepForestGreen,
                         ),
@@ -432,8 +446,7 @@ class HomeActivityTab extends GetView<ActivityController> {
                   Text(
                     label,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 12.5.sp,
+                                            fontSize: 12.5.sp,
                       fontWeight: isActive ? FontWeight.w700 : FontWeight.w600,
                       color: isActive ? AppColors.deepForestGreen : AppColors.softSlate,
                     ),
@@ -449,8 +462,7 @@ class HomeActivityTab extends GetView<ActivityController> {
                       child: Text(
                         '$count',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 9.5.sp,
+                                                    fontSize: 9.5.sp,
                           fontWeight: FontWeight.w800,
                           color: isActive ? Colors.white : AppColors.nearBlack,
                         ),

@@ -95,8 +95,7 @@ class HomeMapPinPickerSheet extends GetView {
                 Text(
                   isPickup ? 'Pin Pickup Location' : 'Pin Drop Location',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 16.5.sp,
+                                        fontSize: 16.5.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.nearBlack,
                   ),
@@ -150,8 +149,7 @@ class HomeMapPinPickerSheet extends GetView {
                             child: Text(
                               isPickup ? 'Pickup here' : 'Drop here',
                               style: TextStyle(
-                                fontFamily: 'Manrope',
-                                fontSize: 10.5.sp,
+                                                                fontSize: 10.5.sp,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
                               ),
@@ -259,8 +257,7 @@ class HomeMapPinPickerSheet extends GetView {
                         child: Text(
                           'Tap any landmark or drag to reposition pin',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 11.sp,
+                                                        fontSize: 11.sp,
                             fontWeight: FontWeight.w500,
                             color: AppColors.softSlate,
                           ),
@@ -316,8 +313,7 @@ class HomeMapPinPickerSheet extends GetView {
                           Text(
                             isPickup ? 'PICKUP ADDRESS' : 'DROP ADDRESS',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 10.sp,
+                                                            fontSize: 10.sp,
                               fontWeight: FontWeight.w700,
                               color: AppColors.softSlate,
                               letterSpacing: 0.5,
@@ -329,8 +325,7 @@ class HomeMapPinPickerSheet extends GetView {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontFamily: 'Manrope',
-                                  fontSize: 14.sp,
+                                                                    fontSize: 14.sp,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.nearBlack,
                                 ),
@@ -354,8 +349,7 @@ class HomeMapPinPickerSheet extends GetView {
                   child: Text(
                     'Confirm Pin Location',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 15.sp,
+                                            fontSize: 15.sp,
                       fontWeight: FontWeight.w700,
                       color: Colors.white,
                     ),

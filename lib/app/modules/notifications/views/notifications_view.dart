@@ -23,8 +23,7 @@ class NotificationsView extends GetView<NotificationsController> {
         title: Text(
           'Notifications',
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 18.sp,
+                        fontSize: 18.sp,
             fontWeight: FontWeight.w800,
             color: AppColors.nearBlack,
           ),
@@ -38,8 +37,7 @@ class NotificationsView extends GetView<NotificationsController> {
                 child: Text(
                   'Mark all read',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12.5.sp,
+                                        fontSize: 12.5.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.deepForestGreen,
                   ),
@@ -130,8 +128,7 @@ class NotificationsView extends GetView<NotificationsController> {
                           child: Text(
                             item.title,
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 14.5.sp,
+                                                            fontSize: 14.5.sp,
                               fontWeight: item.isRead ? FontWeight.w700 : FontWeight.w800,
                               color: AppColors.nearBlack,
                             ),
@@ -154,8 +151,7 @@ class NotificationsView extends GetView<NotificationsController> {
                     Text(
                       item.message,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 12.5.sp,
+                                                fontSize: 12.5.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.softSlate,
                         height: 1.35,
@@ -169,8 +165,7 @@ class NotificationsView extends GetView<NotificationsController> {
                           child: Text(
                             item.time,
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 11.sp,
+                                                            fontSize: 11.sp,
                               fontWeight: FontWeight.w600,
                               color: AppColors.softSlate.withOpacity(0.7),
                             ),
@@ -181,8 +176,7 @@ class NotificationsView extends GetView<NotificationsController> {
                         Text(
                           'Swipe to dismiss',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 10.sp,
+                                                        fontSize: 10.sp,
                             fontWeight: FontWeight.w500,
                             color: AppColors.softSlate.withOpacity(0.5),
                           ),
@@ -218,8 +212,7 @@ class NotificationsView extends GetView<NotificationsController> {
             Text(
               'No Notifications',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
+                                fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
               ),
@@ -229,8 +222,7 @@ class NotificationsView extends GetView<NotificationsController> {
               'You are all caught up! Updates regarding your rides, offers and wallet will appear here.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.sp,
+                                fontSize: 13.sp,
                 color: AppColors.softSlate,
                 height: 1.4,
               ),

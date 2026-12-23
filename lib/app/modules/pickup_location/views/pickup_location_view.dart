@@ -30,8 +30,7 @@ class PickupLocationView extends GetView<PickupLocationController> {
         title: Text(
           'Pickup Location',
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 18.sp,
+                        fontSize: 18.sp,
             fontWeight: FontWeight.w800,
             color: AppColors.nearBlack,
           ),
@@ -122,16 +121,14 @@ class PickupLocationView extends GetView<PickupLocationController> {
                 controller: controller.pickupSearchController,
                 autofocus: false,
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 14.sp,
+                                    fontSize: 14.sp,
                   fontWeight: FontWeight.w700,
                   color: AppColors.nearBlack,
                 ),
                 decoration: InputDecoration(
                   hintText: 'Search pickup point or landmark',
                   hintStyle: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.5.sp,
+                                        fontSize: 13.5.sp,
                     fontWeight: FontWeight.w500,
                     color: AppColors.softSlate.withOpacity(0.8),
                   ),
@@ -177,8 +174,7 @@ class PickupLocationView extends GetView<PickupLocationController> {
       return Text(
         isSearching ? 'Search Results' : 'Nearby Pickup Spots',
         style: TextStyle(
-          fontFamily: 'Manrope',
-          fontSize: 13.sp,
+                    fontSize: 13.sp,
           fontWeight: FontWeight.w800,
           color: AppColors.softSlate,
           letterSpacing: 0.5,
@@ -225,8 +221,7 @@ class PickupLocationView extends GetView<PickupLocationController> {
               Text(
                 'No pickup points found',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 15.sp,
+                                    fontSize: 15.sp,
                   fontWeight: FontWeight.w800,
                   color: AppColors.nearBlack,
                 ),
@@ -236,8 +231,7 @@ class PickupLocationView extends GetView<PickupLocationController> {
                 'Try searching with a different landmark or area name.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 12.5.sp,
+                                    fontSize: 12.5.sp,
                   color: AppColors.softSlate,
                 ),
               ),
@@ -302,8 +296,7 @@ class PickupLocationView extends GetView<PickupLocationController> {
                     Text(
                       spot.title,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 13.5.sp,
+                                                fontSize: 13.5.sp,
                         fontWeight: FontWeight.w700,
                         color: AppColors.nearBlack,
                       ),
@@ -314,8 +307,7 @@ class PickupLocationView extends GetView<PickupLocationController> {
                     Text(
                       spot.subtitle,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 11.5.sp,
+                                                fontSize: 11.5.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.softSlate,
                       ),
@@ -329,8 +321,7 @@ class PickupLocationView extends GetView<PickupLocationController> {
               Text(
                 spot.distance,
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 11.5.sp,
+                                    fontSize: 11.5.sp,
                   fontWeight: FontWeight.w600,
                   color: AppColors.softSlate.withOpacity(0.8),
                 ),

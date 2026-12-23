@@ -23,8 +23,7 @@ class HomePickupSheet {
             Text(
               'Change Pickup Location',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
+                                fontSize: 18.sp,
                 fontWeight: FontWeight.w700,
                 color: AppColors.nearBlack,
               ),
@@ -34,8 +33,7 @@ class HomePickupSheet {
               controller: textController,
               autofocus: true,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 15.sp,
+                                fontSize: 15.sp,
                 color: AppColors.nearBlack,
               ),
               decoration: InputDecoration(
@@ -71,8 +69,7 @@ class HomePickupSheet {
               child: Text(
                 'Confirm Pickup',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 15.sp,
+                                    fontSize: 15.sp,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),

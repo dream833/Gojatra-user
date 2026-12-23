@@ -7,7 +7,7 @@ import 'vehicle_art_icon.dart';
 
 /// "Choose a way to go" Horizontal Category Discovery Rail
 /// Compact, sleek, high-end design:
-/// - Cards: 88 × 96 dp, Gap: 10 dp, Radius: 16 dp
+/// - Cards: 88 Ã— 96 dp, Gap: 10 dp, Radius: 16 dp
 /// - Unselected: Stone background (#F0EDE5), Deep green vector icon, Near black text
 /// - Selected: Deep forest green (#075B30), White icon & text, Gold pill at top: "Recommended"
 class HomeCategoryRail extends GetView<HomeController> {
@@ -22,8 +22,7 @@ class HomeCategoryRail extends GetView<HomeController> {
         Text(
           'Choose a way to go',
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 16.sp,
+                        fontSize: 16.sp,
             fontWeight: FontWeight.w700,
             color: AppColors.nearBlack,
             letterSpacing: -0.2,
@@ -100,8 +99,7 @@ class HomeCategoryRail extends GetView<HomeController> {
                                         child: Text(
                                           cat.badgeText!,
                                           style: TextStyle(
-                                            fontFamily: 'Manrope',
-                                            fontSize: 7.5.sp,
+                                                                                        fontSize: 7.5.sp,
                                             fontWeight: FontWeight.w800,
                                             color: AppColors.deepForestGreen,
                                             letterSpacing: -0.1,
@@ -134,8 +132,7 @@ class HomeCategoryRail extends GetView<HomeController> {
                                     textAlign: TextAlign.center,
                                     maxLines: 1,
                                     style: TextStyle(
-                                      fontFamily: 'Manrope',
-                                      fontSize: 11.5.sp,
+                                                                            fontSize: 11.5.sp,
                                       fontWeight: FontWeight.w700,
                                       color: isSelected ? Colors.white : AppColors.nearBlack,
                                     ),

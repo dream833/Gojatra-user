@@ -24,8 +24,8 @@ class NotificationsController extends GetxController {
     ),
     const NotificationModel(
       id: 'notif_3',
-      title: 'Go Jatra Wallet Credited',
-      message: '₹200.00 successfully added to your wallet. Current balance: ₹450.00.',
+      title: 'Go Jatra Wallet Info',
+      message: 'Top up your wallet or use promo credits seamlessly on rides.',
       time: 'Yesterday',
       type: NotificationType.wallet,
       isRead: true,

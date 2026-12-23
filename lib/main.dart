@@ -60,6 +60,7 @@ class GoJatraApp extends GetView {
           fallbackLocale: const Locale('en'),
           theme: ThemeData(
             useMaterial3: true,
+            fontFamily: GoogleFonts.manrope().fontFamily,
             textTheme: textTheme,
             colorScheme: ColorScheme.fromSeed(
               seedColor: AppColors.primary,

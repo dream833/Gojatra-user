@@ -24,6 +24,8 @@ class ActivityRideModel {
   final String driverVehicleNumber;
   final double driverRating;
   final double? userRating;
+  final String? userReview;
+  final String? userReviewTags;
   final String baseFare;
   final String distanceFare;
   final String taxes;
@@ -47,9 +49,44 @@ class ActivityRideModel {
     required this.driverVehicleNumber,
     required this.driverRating,
     this.userRating,
+    this.userReview,
+    this.userReviewTags,
     required this.baseFare,
     required this.distanceFare,
     required this.taxes,
     this.status = ActivityRideStatus.completed,
   });
+
+  ActivityRideModel copyWith({
+    double? driverRating,
+    double? userRating,
+    String? userReview,
+    String? userReviewTags,
+  }) {
+    return ActivityRideModel(
+      numericRideId: numericRideId,
+      id: id,
+      rawStatus: rawStatus,
+      serviceName: serviceName,
+      serviceId: serviceId,
+      date: date,
+      time: time,
+      fare: fare,
+      pickup: pickup,
+      drop: drop,
+      distance: distance,
+      duration: duration,
+      paidVia: paidVia,
+      driverName: driverName,
+      driverVehicleNumber: driverVehicleNumber,
+      driverRating: driverRating ?? this.driverRating,
+      userRating: userRating ?? this.userRating,
+      userReview: userReview ?? this.userReview,
+      userReviewTags: userReviewTags ?? this.userReviewTags,
+      baseFare: baseFare,
+      distanceFare: distanceFare,
+      taxes: taxes,
+      status: status,
+    );
+  }
 }

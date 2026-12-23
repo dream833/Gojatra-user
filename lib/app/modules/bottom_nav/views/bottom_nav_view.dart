@@ -138,8 +138,7 @@ class BottomNavView extends GetView<BottomNavController> {
                     Text(
                       label,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 12.5.sp,
+                                                fontSize: 12.5.sp,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),
@@ -181,8 +180,7 @@ class BottomNavView extends GetView<BottomNavController> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 11.sp,
+                                            fontSize: 11.sp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.softSlate,
                     ),
@@ -219,8 +217,7 @@ class BottomNavView extends GetView<BottomNavController> {
                       child: Text(
                         '$badgeCount',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 8.sp,
+                                                    fontSize: 8.sp,
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
                         ),

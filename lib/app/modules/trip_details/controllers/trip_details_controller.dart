@@ -8,12 +8,15 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/data/services/user_rides_service.dart';
+import '../../activity/controllers/activity_controller.dart';
 import '../../activity/models/activity_ride_model.dart';
 
 /// Controller for dedicated Trip Details & Invoice full-page view
 class TripDetailsController extends GetxController {
   late final Rx<ActivityRideModel> ride;
   final isDownloading = false.obs;
+  final isSubmittingRating = false.obs;
 
   static const ActivityRideModel defaultRide = ActivityRideModel(
     id: '#GJ-84920',
@@ -21,7 +24,7 @@ class TripDetailsController extends GetxController {
     serviceId: 'sedan',
     date: 'Today, 21 Nov',
     time: '02:45 PM',
-    fare: '₹249',
+    fare: 'â‚¹249',
     pickup: 'Salt Lake Sector V, Kolkata',
     drop: 'Park Street, Kolkata',
     distance: '12.4 km',
@@ -30,9 +33,9 @@ class TripDetailsController extends GetxController {
     driverName: 'Rajesh Kumar',
     driverVehicleNumber: 'WB 02 AK 4920',
     driverRating: 4.9,
-    baseFare: '₹50',
-    distanceFare: '₹175',
-    taxes: '₹24',
+    baseFare: 'â‚¹50',
+    distanceFare: 'â‚¹175',
+    taxes: 'â‚¹24',
     status: ActivityRideStatus.completed,
   );
 
@@ -49,7 +52,7 @@ class TripDetailsController extends GetxController {
     }
   }
 
-  String _pdfSafeMoney(String raw) => raw.replaceAll('₹', 'Rs. ').trim();
+  String _pdfSafeMoney(String raw) => raw.replaceAll('â‚¹', 'Rs. ').trim();
 
   Future<Uint8List> _buildInvoicePdf(ActivityRideModel r) async {
     final doc = pw.Document();
@@ -107,7 +110,7 @@ class TripDetailsController extends GetxController {
                       ),
                       pw.SizedBox(height: 3),
                       pw.Text(
-                        '${r.date} • ${r.time}',
+                        '${r.date} â€¢ ${r.time}',
                         style: const pw.TextStyle(
                           color: PdfColors.white,
                           fontSize: 10,
@@ -145,7 +148,7 @@ class TripDetailsController extends GetxController {
                     _pdfRow('Vehicle No.', r.driverVehicleNumber),
                   _pdfRow('Pickup', r.pickup),
                   _pdfRow('Dropoff', r.drop),
-                  _pdfRow('Distance / Time', '${r.distance} • ${r.duration}'),
+                  _pdfRow('Distance / Time', '${r.distance} â€¢ ${r.duration}'),
                   _pdfRow('Payment Mode', r.paidVia),
                 ],
               ),
@@ -292,8 +295,7 @@ class TripDetailsController extends GetxController {
               title: Text(
                 'Invoice ${current.id}',
                 style: const TextStyle(
-                  fontFamily: 'Manrope',
-                  fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w700,
                   fontSize: 16,
                 ),
               ),
@@ -316,8 +318,7 @@ class TripDetailsController extends GetxController {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 11.5,
+                                            fontSize: 11.5,
                       color: AppColors.deepForestGreen,
                       fontWeight: FontWeight.w600,
                     ),
@@ -380,6 +381,219 @@ class TripDetailsController extends GetxController {
       duration: const Duration(seconds: 2),
       margin: const EdgeInsets.all(16),
       borderRadius: 14,
+    );
+  }
+
+  /// Open bottom sheet to rate & review the captain
+  void openRateRideSheet() {
+    HapticFeedback.lightImpact();
+    final current = ride.value;
+    final selectedStars = (current.userRating?.round() ?? 5).clamp(1, 5).obs;
+    final existingTags = (current.userReviewTags ?? '')
+        .split(',')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+    final selectedTags = existingTags.obs;
+    final reviewCtrl = TextEditingController(text: current.userReview ?? '');
+
+    const tagOptions = [
+      'Polite Captain',
+      'Safe Driving',
+      'Clean Vehicle',
+      'On Time',
+      'Smooth Route',
+    ];
+
+    Get.bottomSheet(
+      Container(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+        decoration: const BoxDecoration(
+          color: AppColors.warmIvory,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        child: SingleChildScrollView(
+          child: Obx(() {
+            final stars = selectedStars.value;
+            final submitting = isSubmittingRating.value;
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 42,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.warmBeige,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  'Rate Captain ${current.driverName}',
+                  style: const TextStyle(
+                                        fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.nearBlack,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Share your feedback for Ride ${current.id}',
+                  style: const TextStyle(
+                                        fontSize: 12.5,
+                    color: AppColors.softSlate,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(5, (idx) {
+                    final value = idx + 1;
+                    final filled = value <= stars;
+                    return IconButton(
+                      onPressed: submitting ? null : () => selectedStars.value = value,
+                      icon: Icon(
+                        filled ? Icons.star_rounded : Icons.star_outline_rounded,
+                        size: 38,
+                        color: filled ? const Color(0xFFF59E0B) : AppColors.warmBeige,
+                      ),
+                    );
+                  }),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: tagOptions.map((tag) {
+                    final active = selectedTags.contains(tag);
+                    return FilterChip(
+                      label: Text(tag),
+                      selected: active,
+                      selectedColor: const Color(0xFFEBF2ED),
+                      checkmarkColor: AppColors.deepForestGreen,
+                      labelStyle: TextStyle(
+                                                fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: active ? AppColors.deepForestGreen : AppColors.nearBlack,
+                      ),
+                      onSelected: submitting
+                          ? null
+                          : (val) {
+                              if (val) {
+                                selectedTags.add(tag);
+                              } else {
+                                selectedTags.remove(tag);
+                              }
+                            },
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 14),
+                TextField(
+                  controller: reviewCtrl,
+                  maxLines: 3,
+                  enabled: !submitting,
+                  decoration: InputDecoration(
+                    hintText: 'Write a quick review about your ride experience...',
+                    filled: true,
+                    fillColor: AppColors.softWhite,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: AppColors.warmBeige),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: submitting
+                      ? null
+                      : () async {
+                          final rideId = current.numericRideId ??
+                              (int.tryParse(current.id.replaceAll(RegExp(r'\D'), '')) ?? 0);
+                          if (rideId <= 0) {
+                            Get.back();
+                            return;
+                          }
+                          isSubmittingRating.value = true;
+                          try {
+                            final tagsCopy = selectedTags.toList();
+                            final res = await UserRidesService.instance.submitRideRating(
+                              rideId: rideId,
+                              rating: selectedStars.value,
+                              review: reviewCtrl.text,
+                              tags: tagsCopy,
+                            );
+                            if (res['success'] == true) {
+                              final newCaptainAvg =
+                                  (res['captain_rating'] as double?) ?? current.driverRating;
+                              ride.value = current.copyWith(
+                                driverRating: newCaptainAvg,
+                                userRating: selectedStars.value.toDouble(),
+                                userReview: reviewCtrl.text.trim(),
+                                userReviewTags: tagsCopy.join(', '),
+                              );
+                              if (Get.isRegistered<ActivityController>()) {
+                                Get.find<ActivityController>().fetchMyRides();
+                              }
+                              Get.back();
+                              Get.snackbar(
+                                'Review Submitted',
+                                (res['message'] ?? 'Thank you for rating your ride!').toString(),
+                                snackPosition: SnackPosition.TOP,
+                                backgroundColor: AppColors.deepForestGreen,
+                                colorText: Colors.white,
+                                margin: const EdgeInsets.all(16),
+                                borderRadius: 14,
+                              );
+                            } else {
+                              Get.snackbar(
+                                'Unable to Submit',
+                                (res['message'] ?? 'Please try again.').toString(),
+                                snackPosition: SnackPosition.TOP,
+                                backgroundColor: Colors.red.shade700,
+                                colorText: Colors.white,
+                                margin: const EdgeInsets.all(16),
+                                borderRadius: 14,
+                              );
+                            }
+                          } finally {
+                            isSubmittingRating.value = false;
+                          }
+                        },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.deepForestGreen,
+                    minimumSize: const Size(double.infinity, 48),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: submitting
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Text(
+                          'Submit Rating & Review',
+                          style: TextStyle(
+                                                        fontSize: 14.5,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        ),
+                ),
+              ],
+            );
+          }),
+        ),
+      ),
+      isScrollControlled: true,
     );
   }
 }

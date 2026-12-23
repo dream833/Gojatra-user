@@ -16,7 +16,7 @@ class OtpLoadingModal extends GetView<LoginController> {
 
     return Stack(
       children: [
-        // 1. Dark overlay at about 55–60% opacity
+        // 1. Dark overlay at about 55â€“60% opacity
         Positioned.fill(
           child: Container(color: Colors.black.withOpacity(0.58)),
         ),
@@ -68,14 +68,13 @@ class OtpLoadingModal extends GetView<LoginController> {
                   // Spinner to title: 24 px
                   SizedBox(height: 24.h),
 
-                  // Title: "Sending your code" -> "Still working—thanks for waiting."
+                  // Title: "Sending your code" -> "Still workingâ€”thanks for waiting."
                   Obx(() {
                     return Text(
                       controller.loadingTitle.value,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 18.sp,
+                                                fontSize: 18.sp,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                         height: 24 / 18,
@@ -92,8 +91,7 @@ class OtpLoadingModal extends GetView<LoginController> {
                       controller.loadingSubtitle.value,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 14.sp,
+                                                fontSize: 14.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.textSecondary,
                         height: 20 / 14,

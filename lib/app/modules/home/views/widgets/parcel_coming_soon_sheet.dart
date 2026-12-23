@@ -80,10 +80,9 @@ class ParcelComingSoonSheet extends GetView<HomeController> {
                     ),
                     SizedBox(width: 6.w),
                     Text(
-                      'GO PARCEL • COMING SOON',
+                      'GO PARCEL â€¢ COMING SOON',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 11.5.sp,
+                                                fontSize: 11.5.sp,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.6,
                         color: const Color(0xFF7B5226),
@@ -115,8 +114,7 @@ class ParcelComingSoonSheet extends GetView<HomeController> {
               'Express Delivery in Kolkata',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 22.sp,
+                                fontSize: 22.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
                 letterSpacing: -0.4,
@@ -130,8 +128,7 @@ class ParcelComingSoonSheet extends GetView<HomeController> {
               'We are fine-tuning our city courier service! Send documents, packages, groceries, and gifts across town with live rider tracking.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.5.sp,
+                                fontSize: 13.5.sp,
                 fontWeight: FontWeight.w500,
                 height: 1.45,
                 color: AppColors.softSlate,
@@ -198,10 +195,9 @@ class ParcelComingSoonSheet extends GetView<HomeController> {
                         ),
                         SizedBox(width: 8.w),
                         Text(
-                          isNotified ? "You're on the Priority List! ✓" : 'Notify Me When Available',
+                          isNotified ? "You're on the Priority List! âœ“" : 'Notify Me When Available',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 14.sp,
+                                                        fontSize: 14.sp,
                             fontWeight: FontWeight.w700,
                             color: isNotified ? AppColors.deepForestGreen : Colors.white,
                           ),
@@ -221,8 +217,7 @@ class ParcelComingSoonSheet extends GetView<HomeController> {
               child: Text(
                 'Back to rides',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 14.sp,
+                                    fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
                   color: AppColors.softSlate,
                 ),
@@ -267,8 +262,7 @@ class ParcelComingSoonSheet extends GetView<HomeController> {
                 Text(
                   title,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.sp,
+                                        fontSize: 13.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.nearBlack,
                   ),
@@ -277,8 +271,7 @@ class ParcelComingSoonSheet extends GetView<HomeController> {
                 Text(
                   subtitle,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 11.5.sp,
+                                        fontSize: 11.5.sp,
                     fontWeight: FontWeight.w500,
                     color: AppColors.softSlate,
                   ),

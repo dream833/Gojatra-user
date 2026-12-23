@@ -63,6 +63,7 @@ class BookingController extends GetxController {
   final tripScope = 'local'.obs;
   final routeDistanceKm = 0.0.obs;
   final routeDurationMin = 0.obs;
+  final pendingDueAmount = 0.0.obs;
   final isLoadingEstimate = false.obs;
   final estimateError = ''.obs;
 
@@ -155,6 +156,7 @@ class BookingController extends GetxController {
         tripScope.value = res.tripScope;
         routeDistanceKm.value = res.distanceKm;
         routeDurationMin.value = res.durationMinutes;
+        pendingDueAmount.value = res.pendingDue;
         availableVehicles.assignAll(res.vehicles);
         final currentId = selectedService.value.id;
         final matched = res.vehicles.where((v) => v.id == currentId);
@@ -283,8 +285,7 @@ class BookingController extends GetxController {
                 Text(
                   'Apply Promo Code',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 18.sp,
+                                        fontSize: 18.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.nearBlack,
                   ),
@@ -299,8 +300,7 @@ class BookingController extends GetxController {
                           child: const Text(
                             'Remove',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontWeight: FontWeight.w700,
+                                                            fontWeight: FontWeight.w700,
                               color: Colors.red,
                             ),
                           ),
@@ -365,8 +365,7 @@ class BookingController extends GetxController {
                     child: Text(
                       isApplyingOffer.value ? '...' : 'Apply',
                       style: const TextStyle(
-                        fontFamily: 'Manrope',
-                        fontWeight: FontWeight.w700,
+                                                fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),
                     ),
@@ -378,8 +377,7 @@ class BookingController extends GetxController {
             Text(
               'Available Offers',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.sp,
+                                fontSize: 13.sp,
                 fontWeight: FontWeight.w700,
                 color: AppColors.softSlate,
               ),
@@ -393,8 +391,7 @@ class BookingController extends GetxController {
                     child: Text(
                       'No active promo offers found for this ride.',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 13.sp,
+                                                fontSize: 13.sp,
                         color: AppColors.softSlate,
                       ),
                     ),
@@ -453,8 +450,7 @@ class BookingController extends GetxController {
                                       child: Text(
                                         offer.code,
                                         style: TextStyle(
-                                          fontFamily: 'Manrope',
-                                          fontSize: 10.sp,
+                                                                                    fontSize: 10.sp,
                                           fontWeight: FontWeight.w800,
                                           color:
                                               offer.tagTextColor ??
@@ -466,10 +462,9 @@ class BookingController extends GetxController {
                                         offer.calculatedDiscount! > 0) ...[
                                       SizedBox(width: 6.w),
                                       Text(
-                                        'Save ₹${offer.calculatedDiscount!.toInt()}',
+                                        'Save â‚¹${offer.calculatedDiscount!.toInt()}',
                                         style: TextStyle(
-                                          fontFamily: 'Manrope',
-                                          fontSize: 11.sp,
+                                                                                    fontSize: 11.sp,
                                           fontWeight: FontWeight.w800,
                                           color: AppColors.deepForestGreen,
                                         ),
@@ -481,8 +476,7 @@ class BookingController extends GetxController {
                                 Text(
                                   offer.title,
                                   style: TextStyle(
-                                    fontFamily: 'Manrope',
-                                    fontSize: 13.5.sp,
+                                                                        fontSize: 13.5.sp,
                                     fontWeight: FontWeight.w700,
                                     color: AppColors.nearBlack,
                                   ),
@@ -495,8 +489,7 @@ class BookingController extends GetxController {
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontFamily: 'Manrope',
-                                    fontSize: 11.5.sp,
+                                                                        fontSize: 11.5.sp,
                                     color: canApply
                                         ? AppColors.softSlate
                                         : Colors.red.shade700,
@@ -526,8 +519,7 @@ class BookingController extends GetxController {
                             child: Text(
                               isApplied ? 'Applied' : 'Apply',
                               style: TextStyle(
-                                fontFamily: 'Manrope',
-                                fontWeight: FontWeight.w800,
+                                                                fontWeight: FontWeight.w800,
                                 color: !canApply
                                     ? AppColors.softSlate
                                     : AppColors.deepForestGreen,
@@ -781,10 +773,9 @@ class BookingController extends GetxController {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Pending Due: ₹${dueAmount.toStringAsFixed(0)}',
+              'Pending Due: â‚¹${dueAmount.toStringAsFixed(0)}',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
+                                fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
                 color: Colors.red.shade700,
               ),
@@ -793,8 +784,7 @@ class BookingController extends GetxController {
             Text(
               reasonMessage,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.5.sp,
+                                fontSize: 13.5.sp,
                 color: AppColors.softSlate,
                 height: 1.4,
               ),
@@ -842,8 +832,7 @@ class BookingController extends GetxController {
                     child: const Text(
                       'Pay & Clear Due',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontWeight: FontWeight.w700,
+                                                fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),
                     ),
@@ -893,9 +882,12 @@ class BookingController extends GetxController {
   }
 
   void showPaymentPickerSheet() {
+    final walletBal = Get.isRegistered<HomeController>()
+        ? Get.find<HomeController>().walletBalance.value
+        : 0.0;
     final options = [
       {
-        'title': 'GoPay Wallet (₹450)',
+        'title': 'GoPay Wallet (â‚¹${walletBal.toStringAsFixed(0)})',
         'sub': 'Fast 1-tap checkout',
         'icon': Iconsax.wallet_3,
       },
@@ -911,7 +903,7 @@ class BookingController extends GetxController {
       },
       {
         'title': 'HDFC Bank Visa Card',
-        'sub': '•••• 4829',
+        'sub': 'â€¢â€¢â€¢â€¢ 4829',
         'icon': Iconsax.card,
       },
     ];
@@ -941,8 +933,7 @@ class BookingController extends GetxController {
             Text(
               'Select Payment Option',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
+                                fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
               ),
@@ -984,8 +975,7 @@ class BookingController extends GetxController {
                             Text(
                               title,
                               style: TextStyle(
-                                fontFamily: 'Manrope',
-                                fontSize: 14.5.sp,
+                                                                fontSize: 14.5.sp,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.nearBlack,
                               ),
@@ -993,8 +983,7 @@ class BookingController extends GetxController {
                             Text(
                               opt['sub'] as String,
                               style: TextStyle(
-                                fontFamily: 'Manrope',
-                                fontSize: 12.sp,
+                                                                fontSize: 12.sp,
                                 color: AppColors.softSlate,
                               ),
                             ),
@@ -1039,8 +1028,7 @@ class BookingController extends GetxController {
               child: Text(
                 captainName.value[0],
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 28.sp,
+                                    fontSize: 28.sp,
                   fontWeight: FontWeight.w800,
                   color: Colors.white,
                 ),
@@ -1050,8 +1038,7 @@ class BookingController extends GetxController {
             Text(
               'Calling Captain ${captainName.value}',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
+                                fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
               ),
@@ -1060,8 +1047,7 @@ class BookingController extends GetxController {
             Text(
               captainPhone.value,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 16.sp,
+                                fontSize: 16.sp,
                 fontWeight: FontWeight.w700,
                 color: AppColors.deepForestGreen,
               ),
@@ -1073,8 +1059,7 @@ class BookingController extends GetxController {
               label: const Text(
                 'End Call',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),
               ),
@@ -1118,8 +1103,7 @@ class BookingController extends GetxController {
                   child: Text(
                     'Message ${captainName.value}',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 17.sp,
+                                            fontSize: 17.sp,
                       fontWeight: FontWeight.w800,
                       color: AppColors.nearBlack,
                     ),
@@ -1136,8 +1120,7 @@ class BookingController extends GetxController {
             Text(
               'Quick Replies:',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 12.sp,
+                                fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
                 color: AppColors.softSlate,
               ),
@@ -1170,8 +1153,7 @@ class BookingController extends GetxController {
                   child: Text(
                     msg,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 13.sp,
+                                            fontSize: 13.sp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.nearBlack,
                     ),

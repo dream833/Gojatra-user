@@ -207,8 +207,7 @@ class PickupLocationController extends GetxController {
             child: Text(
               'Pickup set to $location',
               style: const TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 12.5,
+                                fontSize: 12.5,
                 fontWeight: FontWeight.w700,
                 color: Colors.white,
               ),

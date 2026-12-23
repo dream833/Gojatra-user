@@ -34,8 +34,7 @@ class SosSafetySheet extends GetView {
             Text(
               title,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
+                                fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
               ),
@@ -44,8 +43,7 @@ class SosSafetySheet extends GetView {
             Text(
               description,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.5.sp,
+                                fontSize: 13.5.sp,
                 color: AppColors.softSlate,
                 height: 1.4,
               ),
@@ -63,8 +61,7 @@ class SosSafetySheet extends GetView {
               child: const Text(
                 'Close',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),
               ),
@@ -120,8 +117,7 @@ class SosSafetySheet extends GetView {
                       Text(
                         'Grievance Redressal',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 18.sp,
+                                                    fontSize: 18.sp,
                           fontWeight: FontWeight.w800,
                           color: AppColors.nearBlack,
                         ),
@@ -129,8 +125,7 @@ class SosSafetySheet extends GetView {
                       Text(
                         'Dedicated escalation & support desk',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 12.sp,
+                                                    fontSize: 12.sp,
                           fontWeight: FontWeight.w500,
                           color: AppColors.softSlate,
                         ),
@@ -144,8 +139,7 @@ class SosSafetySheet extends GetView {
             Text(
               'For unresolved ride complaints, safety escalations, or billing disputes, please call our Grievance Officer directly:',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.5.sp,
+                                fontSize: 13.5.sp,
                 color: AppColors.softSlate,
                 height: 1.45,
               ),
@@ -153,7 +147,7 @@ class SosSafetySheet extends GetView {
             SizedBox(height: 16.h),
             _buildEmergencyCallCard(
               title: 'Grievance Helpline',
-              subtitle: 'Mon–Sun • Priority escalation desk',
+              subtitle: 'Monâ€“Sun â€¢ Priority escalation desk',
               number: '9088188440',
               accentColor: AppColors.deepForestGreen,
               icon: Iconsax.call,
@@ -172,8 +166,7 @@ class SosSafetySheet extends GetView {
               child: Text(
                 'Close',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 14.5.sp,
+                                    fontSize: 14.5.sp,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),
@@ -243,8 +236,7 @@ class SosSafetySheet extends GetView {
                           Text(
                             'SOS & 100% Safety',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 18.sp,
+                                                            fontSize: 18.sp,
                               fontWeight: FontWeight.w800,
                               color: AppColors.nearBlack,
                             ),
@@ -253,8 +245,7 @@ class SosSafetySheet extends GetView {
                           Text(
                             '24/7 Emergency & Trip Protection',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12.sp,
+                                                            fontSize: 12.sp,
                               fontWeight: FontWeight.w500,
                               color: AppColors.softSlate,
                             ),
@@ -312,8 +303,7 @@ class SosSafetySheet extends GetView {
                       child: Text(
                         '100% Safety Guaranteed',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 14.sp,
+                                                    fontSize: 14.sp,
                           fontWeight: FontWeight.w800,
                           color: AppColors.deepForestGreen,
                         ),
@@ -323,12 +313,11 @@ class SosSafetySheet extends GetView {
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  '• 100% safety with verified captains & background checks\n'
-                  '• 100% live GPS route monitoring on every trip\n'
-                  '• Instant emergency SOS dispatch & 24/7 support',
+                  'â€¢ 100% safety with verified captains & background checks\n'
+                  'â€¢ 100% live GPS route monitoring on every trip\n'
+                  'â€¢ Instant emergency SOS dispatch & 24/7 support',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12.5.sp,
+                                        fontSize: 12.5.sp,
                     fontWeight: FontWeight.w600,
                     color: AppColors.nearBlack,
                     height: 1.45,
@@ -342,8 +331,7 @@ class SosSafetySheet extends GetView {
           Text(
             'EMERGENCY HELPLINES (TAP TO CALL)',
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 11.sp,
+                            fontSize: 11.sp,
               fontWeight: FontWeight.w800,
               color: AppColors.softSlate,
               letterSpacing: 0.8,
@@ -384,8 +372,7 @@ class SosSafetySheet extends GetView {
             child: Text(
               'Got it',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 14.5.sp,
+                                fontSize: 14.5.sp,
                 fontWeight: FontWeight.w700,
                 color: Colors.white,
               ),
@@ -449,8 +436,7 @@ class SosSafetySheet extends GetView {
                   Text(
                     title,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.sp,
+                                            fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
                       color: AppColors.nearBlack,
                     ),
@@ -459,8 +445,7 @@ class SosSafetySheet extends GetView {
                   Text(
                     subtitle,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 11.5.sp,
+                                            fontSize: 11.5.sp,
                       fontWeight: FontWeight.w500,
                       color: AppColors.softSlate,
                     ),
@@ -483,8 +468,7 @@ class SosSafetySheet extends GetView {
                   Text(
                     number,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 12.5.sp,
+                                            fontSize: 12.5.sp,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,
                     ),

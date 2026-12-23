@@ -102,8 +102,7 @@ class AddNewPlaceView extends GetView<AddNewPlaceController> {
             Text(
               controller.isEditing.value ? 'Edit Saved Place' : 'Add New Place',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
+                                fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
               ),
@@ -111,8 +110,7 @@ class AddNewPlaceView extends GetView<AddNewPlaceController> {
             Text(
               'Save frequent pickup & drop location',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 12.sp,
+                                fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
                 color: AppColors.softSlate,
               ),
@@ -164,8 +162,7 @@ class AddNewPlaceView extends GetView<AddNewPlaceController> {
                     Text(
                       'Use Current Location',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 14.5.sp,
+                                                fontSize: 14.5.sp,
                         fontWeight: FontWeight.w700,
                         color: AppColors.nearBlack,
                       ),
@@ -174,8 +171,7 @@ class AddNewPlaceView extends GetView<AddNewPlaceController> {
                     Text(
                       'Auto-detect address via phone GPS',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 12.sp,
+                                                fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.softSlate,
                       ),
@@ -209,8 +205,7 @@ class AddNewPlaceView extends GetView<AddNewPlaceController> {
                         : Text(
                             'Detect',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12.5.sp,
+                                                            fontSize: 12.5.sp,
                               fontWeight: FontWeight.w700,
                               color: Colors.white,
                             ),
@@ -237,8 +232,7 @@ class AddNewPlaceView extends GetView<AddNewPlaceController> {
                   child: Text(
                     'Or pin precise location on live map',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 13.sp,
+                                            fontSize: 13.sp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.deepForestGreen,
                     ),
@@ -340,8 +334,7 @@ class AddNewPlaceView extends GetView<AddNewPlaceController> {
                   child: Text(
                     name,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 12.5.sp,
+                                            fontSize: 12.5.sp,
                       fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
                       color: isSelected ? AppColors.deepForestGreen : AppColors.nearBlack,
                     ),
@@ -412,16 +405,14 @@ class AddNewPlaceView extends GetView<AddNewPlaceController> {
         controller: controller,
         maxLines: maxLines,
         style: TextStyle(
-          fontFamily: 'Manrope',
-          fontSize: 14.5.sp,
+                    fontSize: 14.5.sp,
           fontWeight: FontWeight.w600,
           color: AppColors.nearBlack,
         ),
         decoration: InputDecoration(
           hintText: label,
           hintStyle: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 13.5.sp,
+                        fontSize: 13.5.sp,
             fontWeight: FontWeight.w500,
             color: AppColors.softSlate,
           ),
@@ -462,8 +453,7 @@ class AddNewPlaceView extends GetView<AddNewPlaceController> {
         child: Text(
           controller.isEditing.value ? 'Save Changes' : 'Add Place',
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 15.sp,
+                        fontSize: 15.sp,
             fontWeight: FontWeight.w700,
             color: Colors.white,
           ),
@@ -476,8 +466,7 @@ class AddNewPlaceView extends GetView<AddNewPlaceController> {
     return Text(
       title,
       style: TextStyle(
-        fontFamily: 'Manrope',
-        fontSize: 13.sp,
+                fontSize: 13.sp,
         fontWeight: FontWeight.w800,
         letterSpacing: 0.5,
         color: AppColors.softSlate,

@@ -72,8 +72,7 @@ class NoInternetSheet extends GetView<ConnectivityService> {
                     Text(
                       'NETWORK OFFLINE',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 11.5.sp,
+                                                fontSize: 11.5.sp,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.6,
                         color: const Color(0xFFC0392B),
@@ -105,8 +104,7 @@ class NoInternetSheet extends GetView<ConnectivityService> {
               'No Internet Connection',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 22.sp,
+                                fontSize: 22.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
                 letterSpacing: -0.4,
@@ -120,8 +118,7 @@ class NoInternetSheet extends GetView<ConnectivityService> {
               'We cannot reach Go Jatra servers right now. Please verify your Wi-Fi or mobile data settings and try again.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.5.sp,
+                                fontSize: 13.5.sp,
                 fontWeight: FontWeight.w500,
                 height: 1.45,
                 color: AppColors.softSlate,
@@ -174,8 +171,7 @@ class NoInternetSheet extends GetView<ConnectivityService> {
                               Text(
                                 'Retry Connection',
                                 style: TextStyle(
-                                  fontFamily: 'Manrope',
-                                  fontSize: 15.sp,
+                                                                    fontSize: 15.sp,
                                   fontWeight: FontWeight.w700,
                                   color: Colors.white,
                                 ),
@@ -197,8 +193,7 @@ class NoInternetSheet extends GetView<ConnectivityService> {
               child: Text(
                 'Dismiss for now',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 14.sp,
+                                    fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
                   color: AppColors.softSlate,
                 ),

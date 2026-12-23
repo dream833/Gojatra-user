@@ -24,8 +24,7 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
         title: Text(
           'Saved Places',
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 18.sp,
+                        fontSize: 18.sp,
             fontWeight: FontWeight.w800,
             color: AppColors.nearBlack,
           ),
@@ -69,8 +68,7 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
     return Text(
       title,
       style: TextStyle(
-        fontFamily: 'Manrope',
-        fontSize: 13.sp,
+                fontSize: 13.sp,
         fontWeight: FontWeight.w800,
         letterSpacing: 0.5,
         color: AppColors.softSlate,
@@ -147,19 +145,17 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
             Text(
               'No additional saved places yet',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 14.5.sp,
+                                fontSize: 14.5.sp,
                 fontWeight: FontWeight.w700,
                 color: AppColors.nearBlack,
               ),
             ),
             SizedBox(height: 4.h),
             Text(
-              'Add your gym, parents’ house or favorite destinations for 1-tap booking.',
+              'Add your gym, parentsâ€™ house or favorite destinations for 1-tap booking.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 12.5.sp,
+                                fontSize: 12.5.sp,
                 color: AppColors.softSlate,
                 height: 1.4,
               ),
@@ -235,8 +231,7 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
                       Text(
                         place.title,
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 15.sp,
+                                                    fontSize: 15.sp,
                           fontWeight: FontWeight.w700,
                           color: AppColors.nearBlack,
                         ),
@@ -252,8 +247,7 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
                           child: Text(
                             'Quick Pin',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 10.sp,
+                                                            fontSize: 10.sp,
                               fontWeight: FontWeight.w700,
                               color: AppColors.deepForestGreen,
                             ),
@@ -268,8 +262,7 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 12.5.sp,
+                                            fontSize: 12.5.sp,
                       color: isEmpty ? AppColors.softSlate.withOpacity(0.7) : AppColors.softSlate,
                       height: 1.3,
                     ),
@@ -277,10 +270,9 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
                   if (place.landmark != null && place.landmark!.isNotEmpty) ...[
                     SizedBox(height: 2.h),
                     Text(
-                      '• ${place.landmark}',
+                      'â€¢ ${place.landmark}',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 11.5.sp,
+                                                fontSize: 11.5.sp,
                         fontWeight: FontWeight.w600,
                         color: AppColors.deepForestGreen,
                       ),
@@ -294,17 +286,125 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
               SizedBox(width: 10.w),
               GestureDetector(
                 onTap: () {
-                  Get.defaultDialog(
-                    title: 'Delete Saved Place',
-                    middleText: 'Are you sure you want to remove "${place.title}"?',
-                    textCancel: 'Cancel',
-                    textConfirm: 'Delete',
-                    confirmTextColor: Colors.white,
-                    buttonColor: Colors.red.shade600,
-                    onConfirm: () {
-                      Get.back();
-                      controller.deletePlace(place.id);
-                    },
+                  Get.dialog(
+                    Center(
+                      child: Material(
+                        color: Colors.transparent,
+                        child: Container(
+                          width: 316.w,
+                          padding: EdgeInsets.all(20.r),
+                          decoration: BoxDecoration(
+                            color: AppColors.warmIvory,
+                            borderRadius: BorderRadius.circular(24.r),
+                            border: Border.all(
+                              color: AppColors.warmBeige,
+                              width: 1.2,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.18),
+                                blurRadius: 24.r,
+                                offset: const Offset(0, 10),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 52.r,
+                                height: 52.r,
+                                decoration: BoxDecoration(
+                                  color: Colors.red.shade600.withOpacity(0.12),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Iconsax.trash,
+                                  color: Colors.red.shade600,
+                                  size: 24.sp,
+                                ),
+                              ),
+                              SizedBox(height: 14.h),
+                              Text(
+                                'Delete Saved Place?',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.nearBlack,
+                                ),
+                              ),
+                              SizedBox(height: 6.h),
+                              Text(
+                                'Remove "${place.title}" from your saved places?',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 13.sp,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.softSlate,
+                                ),
+                              ),
+                              SizedBox(height: 18.h),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: OutlinedButton(
+                                      onPressed: () => Get.back(),
+                                      style: OutlinedButton.styleFrom(
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 12.h,
+                                        ),
+                                        side: const BorderSide(
+                                          color: AppColors.warmBeige,
+                                        ),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(14.r),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        'Keep',
+                                        style: TextStyle(
+                                          fontSize: 13.5.sp,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.nearBlack,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(width: 10.w),
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: () {
+                                        Get.back();
+                                        controller.deletePlace(place.id);
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.red.shade600,
+                                        foregroundColor: Colors.white,
+                                        elevation: 0,
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 12.h,
+                                        ),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(14.r),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        'Delete',
+                                        style: TextStyle(
+                                          fontSize: 13.5.sp,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                   );
                 },
                 behavior: HitTestBehavior.opaque,
@@ -337,8 +437,7 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
         label: const Text(
           'Add New Saved Place',
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 15,
+                        fontSize: 15,
             fontWeight: FontWeight.w700,
             color: Colors.white,
           ),

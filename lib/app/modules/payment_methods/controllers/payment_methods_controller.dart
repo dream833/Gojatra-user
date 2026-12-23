@@ -9,11 +9,59 @@ import '../models/payment_method_model.dart';
 import '../views/widgets/add_card_sheet.dart';
 import '../views/widgets/add_payment_sheets.dart';
 
+import '../../home/controllers/home_controller.dart';
+
 class PaymentMethodsController extends GetxController {
-  final RxDouble walletBalance = 450.00.obs;
+  final RxDouble walletBalance = 0.00.obs;
+  final RxDouble withdrawableBalance = 0.00.obs;
+  final RxDouble promoBalance = 0.00.obs;
   final RxString selectedPaymentId = 'wallet'.obs;
 
   final RxBool isVerifyingUpi = false.obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    if (Get.isRegistered<HomeController>()) {
+      walletBalance.value = Get.find<HomeController>().walletBalance.value;
+    }
+    fetchWalletBalance();
+  }
+
+  Future<void> fetchWalletBalance() async {
+    try {
+      final token = fn_cfg.getBox.read(fn_cfg.USER_TOKEN)?.toString() ?? '';
+      if (token.isEmpty) return;
+      final res = await http
+          .get(
+            Uri.parse('${fn_cfg.BASE_URL}/app/api/user/wallet/transactions'),
+            headers: {
+              'Accept': 'application/json',
+              'Authorization': 'Bearer $token',
+            },
+          )
+          .timeout(const Duration(seconds: 10));
+      final decoded = jsonDecode(res.body);
+      if (decoded is Map<String, dynamic> &&
+          decoded['success'] == true &&
+          decoded['data'] is Map<String, dynamic>) {
+        final d = decoded['data'] as Map<String, dynamic>;
+        final bal = double.tryParse('${d['wallet_balance'] ?? 0}') ?? 0.0;
+        walletBalance.value = bal;
+        withdrawableBalance.value =
+            double.tryParse('${d['withdrawable_balance'] ?? 0}') ?? 0.0;
+        promoBalance.value =
+            double.tryParse('${d['promo_balance'] ?? 0}') ?? 0.0;
+        final idx = paymentMethods.indexWhere((m) => m.id == 'wallet');
+        if (idx != -1) {
+          paymentMethods[idx] = paymentMethods[idx].copyWith(balance: bal);
+        }
+        if (Get.isRegistered<HomeController>()) {
+          Get.find<HomeController>().walletBalance.value = bal;
+        }
+      }
+    } catch (_) {}
+  }
 
   final RxList<PaymentMethodModel> paymentMethods = <PaymentMethodModel>[
     const PaymentMethodModel(
@@ -66,20 +114,61 @@ class PaymentMethodsController extends GetxController {
     }
   }
 
-  void topUpWallet(double amount) {
+  Future<void> topUpWallet(double amount) async {
     if (amount <= 0) return;
-    walletBalance.value += amount;
-    final idx = paymentMethods.indexWhere((m) => m.id == 'wallet');
-    if (idx != -1) {
-      paymentMethods[idx] = paymentMethods[idx].copyWith(
-        balance: walletBalance.value,
-      );
+    final token = fn_cfg.getBox.read(fn_cfg.USER_TOKEN)?.toString() ?? '';
+    if (token.isNotEmpty) {
+      try {
+        final res = await http
+            .post(
+              Uri.parse('${fn_cfg.BASE_URL}/app/api/user/wallet/transactions'),
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'Authorization': 'Bearer $token',
+              },
+              body: jsonEncode({
+                'action': 'recharge',
+                'amount': amount,
+                'note': 'Wallet Recharge',
+              }),
+            )
+            .timeout(const Duration(seconds: 12));
+        final decoded = jsonDecode(res.body);
+        if (decoded is Map<String, dynamic> &&
+            decoded['success'] == true &&
+            decoded['data'] is Map<String, dynamic>) {
+          final bal = double.tryParse(
+                '${decoded['data']['wallet_balance'] ?? walletBalance.value}',
+              ) ??
+              walletBalance.value;
+          walletBalance.value = bal;
+          final idx = paymentMethods.indexWhere((m) => m.id == 'wallet');
+          if (idx != -1) {
+            paymentMethods[idx] = paymentMethods[idx].copyWith(balance: bal);
+          }
+          if (Get.isRegistered<HomeController>()) {
+            Get.find<HomeController>().walletBalance.value = bal;
+          }
+          Get.snackbar(
+            'Wallet Loaded',
+            '₹${amount.toStringAsFixed(0)} successfully added to your Go Jatra Wallet.',
+            snackPosition: SnackPosition.TOP,
+            backgroundColor: const Color(0xFF075B30),
+            colorText: Colors.white,
+            margin: const EdgeInsets.all(16),
+            borderRadius: 14,
+            duration: const Duration(seconds: 2),
+          );
+          return;
+        }
+      } catch (_) {}
     }
     Get.snackbar(
-      'Wallet Loaded',
-      '₹${amount.toStringAsFixed(0)} successfully added to your Go Jatra Wallet.',
+      'Recharge Failed',
+      'Unable to add money to wallet right now.',
       snackPosition: SnackPosition.TOP,
-      backgroundColor: const Color(0xFF075B30),
+      backgroundColor: Colors.red.shade700,
       colorText: Colors.white,
       margin: const EdgeInsets.all(16),
       borderRadius: 14,

@@ -51,8 +51,7 @@ class PickupQuickActionTiles extends GetView<PickupLocationController> {
                         Text(
                           'Use current location',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 14.sp,
+                                                        fontSize: 14.sp,
                             fontWeight: FontWeight.w800,
                             color: AppColors.nearBlack,
                           ),
@@ -61,8 +60,7 @@ class PickupQuickActionTiles extends GetView<PickupLocationController> {
                         Text(
                           'Enable GPS for instant pinpoint pickup',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12.sp,
+                                                        fontSize: 12.sp,
                             fontWeight: FontWeight.w500,
                             color: AppColors.softSlate,
                           ),
@@ -119,8 +117,7 @@ class PickupQuickActionTiles extends GetView<PickupLocationController> {
                         Text(
                           'Choose location on map',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 14.sp,
+                                                        fontSize: 14.sp,
                             fontWeight: FontWeight.w800,
                             color: AppColors.nearBlack,
                           ),
@@ -129,8 +126,7 @@ class PickupQuickActionTiles extends GetView<PickupLocationController> {
                         Text(
                           'Drag the map pin to select exact spot',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12.sp,
+                                                        fontSize: 12.sp,
                             fontWeight: FontWeight.w500,
                             color: AppColors.softSlate,
                           ),
@@ -155,8 +151,7 @@ class PickupQuickActionTiles extends GetView<PickupLocationController> {
         Text(
           'Saved Places',
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 13.sp,
+                        fontSize: 13.sp,
             fontWeight: FontWeight.w800,
             color: AppColors.softSlate,
             letterSpacing: 0.5,
@@ -191,8 +186,7 @@ class PickupQuickActionTiles extends GetView<PickupLocationController> {
                                 Text(
                                   place.title,
                                   style: TextStyle(
-                                    fontFamily: 'Manrope',
-                                    fontSize: 13.5.sp,
+                                                                        fontSize: 13.5.sp,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.nearBlack,
                                   ),
@@ -202,8 +196,7 @@ class PickupQuickActionTiles extends GetView<PickupLocationController> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontFamily: 'Manrope',
-                                    fontSize: 11.sp,
+                                                                        fontSize: 11.sp,
                                     color: AppColors.softSlate,
                                   ),
                                 ),

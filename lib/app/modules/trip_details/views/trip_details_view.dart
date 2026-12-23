@@ -87,17 +87,15 @@ class TripDetailsView extends GetView<TripDetailsController> {
             Text(
               'Trip Details & Invoice',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 18.sp,
+                                fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
               ),
             ),
             Text(
-              'Ride ID: ${ride.id} · ${ride.date}',
+              'Ride ID: ${ride.id} Â· ${ride.date}',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 12.sp,
+                                fontSize: 12.sp,
                 fontWeight: FontWeight.w500,
                 color: AppColors.softSlate,
               ),
@@ -169,8 +167,7 @@ class TripDetailsView extends GetView<TripDetailsController> {
                 label: Text(
                   isDownloading ? 'Generating PDF...' : 'Download Invoice (PDF)',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 14.5.sp,
+                                        fontSize: 14.5.sp,
                     fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
@@ -197,8 +194,7 @@ class TripDetailsView extends GetView<TripDetailsController> {
                 label: Text(
                   'Raise a Complaint',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.5.sp,
+                                        fontSize: 13.5.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.deepForestGreen,
                   ),

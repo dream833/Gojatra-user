@@ -32,8 +32,7 @@ class HomeProfileTab extends GetView<HomeController> {
           Text(
             'profile_account'.tr,
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 20.sp,
+                            fontSize: 20.sp,
               fontWeight: FontWeight.w800,
               color: AppColors.nearBlack,
               letterSpacing: -0.4,
@@ -51,8 +50,7 @@ class HomeProfileTab extends GetView<HomeController> {
           Text(
             'your_account'.tr,
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 15.sp,
+                            fontSize: 15.sp,
               fontWeight: FontWeight.w800,
               color: AppColors.nearBlack,
               letterSpacing: -0.2,
@@ -67,8 +65,7 @@ class HomeProfileTab extends GetView<HomeController> {
           Text(
             'help_safety'.tr,
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 15.sp,
+                            fontSize: 15.sp,
               fontWeight: FontWeight.w800,
               color: AppColors.nearBlack,
               letterSpacing: -0.2,
@@ -96,8 +93,7 @@ class HomeProfileTab extends GetView<HomeController> {
                   Text(
                     'log_out'.tr,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.sp,
+                                            fontSize: 14.sp,
                       fontWeight: FontWeight.w700,
                       color: const Color(0xFFB3261E),
                     ),
@@ -133,25 +129,57 @@ class HomeProfileTab extends GetView<HomeController> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // Green Avatar Circle with initial "S"
-          CircleAvatar(
-            radius: 22.r,
-            backgroundColor: AppColors.deepForestGreen,
-            child: Obx(() {
-              final initial = controller.userName.value.isNotEmpty
-                  ? controller.userName.value[0].toUpperCase()
-                  : 'S';
-              return Text(
+          // Green Avatar Circle with user photo or initial
+          Obx(() {
+            final photo = controller.userPhotoUrl.value.trim();
+            final initial = controller.userName.value.isNotEmpty
+                ? controller.userName.value[0].toUpperCase()
+                : 'S';
+            if (photo.isNotEmpty && photo.startsWith('http')) {
+              return Container(
+                width: 44.r,
+                height: 44.r,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.deepForestGreen,
+                  border: Border.all(
+                    color: AppColors.deepForestGreen.withOpacity(0.25),
+                    width: 1.5,
+                  ),
+                ),
+                child: ClipOval(
+                  child: Image.network(
+                    photo,
+                    width: 44.r,
+                    height: 44.r,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => Center(
+                      child: Text(
+                        initial,
+                        style: TextStyle(
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            }
+            return CircleAvatar(
+              radius: 22.r,
+              backgroundColor: AppColors.deepForestGreen,
+              child: Text(
                 initial,
                 style: TextStyle(
-                  fontFamily: 'Manrope',
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w800,
                   color: Colors.white,
                 ),
-              );
-            }),
-          ),
+              ),
+            );
+          }),
 
           SizedBox(width: 12.w),
 
@@ -163,8 +191,7 @@ class HomeProfileTab extends GetView<HomeController> {
                 Obx(() => Text(
                       controller.userName.value,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 19.sp,
+                                                fontSize: 19.sp,
                         fontWeight: FontWeight.w800,
                         color: AppColors.nearBlack,
                       ),
@@ -176,8 +203,7 @@ class HomeProfileTab extends GetView<HomeController> {
                   return Text(
                     phoneText,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 13.5.sp,
+                                            fontSize: 13.5.sp,
                       fontWeight: FontWeight.w500,
                       color: AppColors.softSlate,
                     ),
@@ -204,8 +230,7 @@ class HomeProfileTab extends GetView<HomeController> {
                 Text(
                   'edit_profile'.tr,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12.sp,
+                                        fontSize: 12.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.deepForestGreen,
                   ),
@@ -276,8 +301,7 @@ class HomeProfileTab extends GetView<HomeController> {
                   Text(
                     'select_language'.tr,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 13.5.sp,
+                                            fontSize: 13.5.sp,
                       fontWeight: FontWeight.w700,
                       color: AppColors.nearBlack,
                     ),
@@ -290,8 +314,7 @@ class HomeProfileTab extends GetView<HomeController> {
                     return Text(
                       isDefault ? '$lang (${'default_badge'.tr})' : lang,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 11.sp,
+                                                fontSize: 11.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.softSlate,
                       ),
@@ -325,8 +348,7 @@ class HomeProfileTab extends GetView<HomeController> {
                 Text(
                   'notifications'.tr,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.5.sp,
+                                        fontSize: 13.5.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.nearBlack,
                   ),
@@ -335,8 +357,7 @@ class HomeProfileTab extends GetView<HomeController> {
                 Text(
                   'notifications_sub'.tr,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 11.sp,
+                                        fontSize: 11.sp,
                     fontWeight: FontWeight.w500,
                     color: AppColors.softSlate,
                   ),
@@ -431,8 +452,7 @@ class HomeProfileTab extends GetView<HomeController> {
                   Text(
                     title,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 13.5.sp,
+                                            fontSize: 13.5.sp,
                       fontWeight: FontWeight.w700,
                       color: AppColors.nearBlack,
                     ),
@@ -442,8 +462,7 @@ class HomeProfileTab extends GetView<HomeController> {
                     Text(
                       subtitle,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 11.sp,
+                                                fontSize: 11.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.softSlate,
                       ),
@@ -526,8 +545,7 @@ class HomeProfileTab extends GetView<HomeController> {
                           Text(
                             'Help & 24x7 Support',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 18.sp,
+                                                            fontSize: 18.sp,
                               fontWeight: FontWeight.w800,
                               color: AppColors.nearBlack,
                             ),
@@ -536,8 +554,7 @@ class HomeProfileTab extends GetView<HomeController> {
                           Text(
                             'Grievance & Ride Assistance Desk',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12.sp,
+                                                            fontSize: 12.sp,
                               color: AppColors.softSlate,
                             ),
                           ),
@@ -580,8 +597,7 @@ class HomeProfileTab extends GetView<HomeController> {
                 Text(
                   'Quick Help Topics',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.sp,
+                                        fontSize: 13.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.nearBlack,
                   ),
@@ -610,8 +626,7 @@ class HomeProfileTab extends GetView<HomeController> {
                   child: Text(
                     'Close',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.5.sp,
+                                            fontSize: 14.5.sp,
                       fontWeight: FontWeight.w700,
                       color: Colors.white,
                     ),
@@ -653,8 +668,7 @@ class HomeProfileTab extends GetView<HomeController> {
                   Text(
                     title,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 12.sp,
+                                            fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.softSlate,
                     ),
@@ -663,8 +677,7 @@ class HomeProfileTab extends GetView<HomeController> {
                   Text(
                     value,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.5.sp,
+                                            fontSize: 14.5.sp,
                       fontWeight: FontWeight.w800,
                       color: AppColors.nearBlack,
                     ),
@@ -681,8 +694,7 @@ class HomeProfileTab extends GetView<HomeController> {
               child: Text(
                 badge,
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 10.5.sp,
+                                    fontSize: 10.5.sp,
                   fontWeight: FontWeight.w700,
                   color: AppColors.deepForestGreen,
                 ),
@@ -709,8 +721,7 @@ class HomeProfileTab extends GetView<HomeController> {
           Text(
             question,
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 12.5.sp,
+                            fontSize: 12.5.sp,
               fontWeight: FontWeight.w700,
               color: AppColors.nearBlack,
             ),
@@ -719,8 +730,7 @@ class HomeProfileTab extends GetView<HomeController> {
           Text(
             answer,
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 11.5.sp,
+                            fontSize: 11.5.sp,
               height: 1.4,
               color: AppColors.softSlate,
             ),

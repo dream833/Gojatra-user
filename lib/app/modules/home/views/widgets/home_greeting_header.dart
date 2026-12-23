@@ -19,8 +19,7 @@ class HomeGreetingHeader extends GetView<HomeController> {
           return Text(
             controller.greetingText,
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 21.sp,
+                            fontSize: 21.sp,
               fontWeight: FontWeight.w700,
               color: AppColors.nearBlack,
               letterSpacing: -0.3,
@@ -31,7 +30,7 @@ class HomeGreetingHeader extends GetView<HomeController> {
 
         SizedBox(height: 4.h),
 
-        // Pickup Location Pill: "● Salt Lake, Kolkata >" - navigates to dedicated Pickup Location view
+        // Pickup Location Pill: "â— Salt Lake, Kolkata >" - navigates to dedicated Pickup Location view
         GestureDetector(
           onTap: () => Get.toNamed(Routes.PICKUP_LOCATION),
           behavior: HitTestBehavior.opaque,
@@ -59,8 +58,7 @@ class HomeGreetingHeader extends GetView<HomeController> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 13.5.sp,
+                                                fontSize: 13.5.sp,
                         fontWeight: FontWeight.w500,
                         color: AppColors.softSlate,
                       ),

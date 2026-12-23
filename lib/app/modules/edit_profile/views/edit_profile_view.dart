@@ -23,8 +23,7 @@ class EditProfileView extends GetView<EditProfileController> {
         title: Text(
           'Edit Profile',
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 18.sp,
+                        fontSize: 18.sp,
             fontWeight: FontWeight.w800,
             color: AppColors.nearBlack,
           ),
@@ -42,8 +41,6 @@ class EditProfileView extends GetView<EditProfileController> {
                     _buildAvatarSection(),
                     SizedBox(height: 24.h),
                     _buildFormCard(),
-                    SizedBox(height: 18.h),
-                    _buildAccountStatusCard(),
                     SizedBox(height: 24.h),
                   ],
                 ),
@@ -64,6 +61,7 @@ class EditProfileView extends GetView<EditProfileController> {
             children: [
               Obx(() {
                 final path = controller.profileImagePath.value;
+                final photoUrl = controller.profilePhotoUrl.value.trim();
                 final initial = controller.name.value.isNotEmpty
                     ? controller.name.value[0].toUpperCase()
                     : 'S';
@@ -90,6 +88,43 @@ class EditProfileView extends GetView<EditProfileController> {
                   );
                 }
 
+                if (photoUrl.isNotEmpty && photoUrl.startsWith('http')) {
+                  return Container(
+                    width: 104.r,
+                    height: 104.r,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.deepForestGreen,
+                      border: Border.all(color: AppColors.deepForestGreen, width: 2.5),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.08),
+                          blurRadius: 16.r,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: ClipOval(
+                      child: Image.network(
+                        photoUrl,
+                        width: 104.r,
+                        height: 104.r,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => Center(
+                          child: Text(
+                            initial,
+                            style: TextStyle(
+                              fontSize: 42.sp,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }
+
                 return Container(
                   width: 104.r,
                   height: 104.r,
@@ -109,8 +144,7 @@ class EditProfileView extends GetView<EditProfileController> {
                   child: Text(
                     initial,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 42.sp,
+                                            fontSize: 42.sp,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,
                     ),
@@ -149,8 +183,7 @@ class EditProfileView extends GetView<EditProfileController> {
             label: Text(
               'Change Profile Picture',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.5.sp,
+                                fontSize: 13.5.sp,
                 fontWeight: FontWeight.w700,
                 color: AppColors.deepForestGreen,
               ),
@@ -182,8 +215,7 @@ class EditProfileView extends GetView<EditProfileController> {
           Text(
             'Personal Details',
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 14.sp,
+                            fontSize: 14.sp,
               fontWeight: FontWeight.w800,
               color: AppColors.nearBlack,
             ),
@@ -229,8 +261,7 @@ class EditProfileView extends GetView<EditProfileController> {
         Text(
           label,
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 12.5.sp,
+                        fontSize: 12.5.sp,
             fontWeight: FontWeight.w700,
             color: AppColors.softSlate,
           ),
@@ -240,16 +271,14 @@ class EditProfileView extends GetView<EditProfileController> {
           controller: controller,
           keyboardType: keyboardType,
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 14.5.sp,
+                        fontSize: 14.5.sp,
             fontWeight: FontWeight.w600,
             color: AppColors.nearBlack,
           ),
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 13.5.sp,
+                            fontSize: 13.5.sp,
               color: AppColors.softSlate.withOpacity(0.6),
             ),
             prefixIcon: Icon(icon, color: AppColors.deepForestGreen, size: 20.sp),
@@ -274,71 +303,6 @@ class EditProfileView extends GetView<EditProfileController> {
     );
   }
 
-  Widget _buildAccountStatusCard() {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 14.h),
-      decoration: BoxDecoration(
-        color: AppColors.softWhite,
-        borderRadius: BorderRadius.circular(18.r),
-        border: Border.all(color: AppColors.warmBeige.withOpacity(0.85)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: EdgeInsets.all(8.r),
-            decoration: BoxDecoration(
-              color: AppColors.freshGreen.withOpacity(0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(Iconsax.shield_tick, color: AppColors.freshGreen, size: 20.sp),
-          ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Verified Go Jatra Passenger',
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.5.sp,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.nearBlack,
-                  ),
-                ),
-                SizedBox(height: 2.h),
-                Text(
-                  'Member since November 2026',
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 11.5.sp,
-                    color: AppColors.softSlate,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
-            decoration: BoxDecoration(
-              color: AppColors.freshGreen.withOpacity(0.12),
-              borderRadius: BorderRadius.circular(6.r),
-            ),
-            child: Text(
-              'ACTIVE',
-              style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 10.sp,
-                fontWeight: FontWeight.w800,
-                color: AppColors.freshGreen,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildBottomSaveBar() {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
@@ -346,22 +310,32 @@ class EditProfileView extends GetView<EditProfileController> {
         color: AppColors.softWhite,
         border: Border(top: BorderSide(color: AppColors.warmBeige.withOpacity(0.8))),
       ),
-      child: ElevatedButton(
-        onPressed: () => controller.saveProfile(),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.deepForestGreen,
-          minimumSize: Size(double.infinity, 52.h),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-          elevation: 0,
-        ),
-        child: const Text(
-          'Save Changes',
-          style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
-            color: Colors.white,
+      child: Obx(
+        () => ElevatedButton(
+          onPressed: controller.isSaving.value ? null : () => controller.saveProfile(),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.deepForestGreen,
+            minimumSize: Size(double.infinity, 52.h),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+            elevation: 0,
           ),
+          child: controller.isSaving.value
+              ? const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.2,
+                    color: Colors.white,
+                  ),
+                )
+              : const Text(
+                  'Save Changes',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ),
         ),
       ),
     );

@@ -20,8 +20,7 @@ class HomeOffersSection extends GetView<HomeController> {
         Text(
           'Offers for you',
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 17.sp,
+                        fontSize: 17.sp,
             fontWeight: FontWeight.w700,
             color: AppColors.nearBlack,
             letterSpacing: -0.2,
@@ -57,8 +56,7 @@ class HomeOffersSection extends GetView<HomeController> {
                     child: Text(
                       'No active promo offers right now. Check back soon!',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 12.5.sp,
+                                                fontSize: 12.5.sp,
                         fontWeight: FontWeight.w600,
                         color: AppColors.softSlate,
                       ),
@@ -158,8 +156,7 @@ class HomeOfferCard extends GetView {
                   child: Text(
                     label,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 8.5.sp,
+                                            fontSize: 8.5.sp,
                       fontWeight: FontWeight.w800,
                       color: tagTextColor,
                       letterSpacing: 0.3,
@@ -179,8 +176,7 @@ class HomeOfferCard extends GetView {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.sp,
+                                fontSize: 13.sp,
                 fontWeight: FontWeight.w700,
                 color: AppColors.nearBlack,
                 height: 1.2,

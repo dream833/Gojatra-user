@@ -87,8 +87,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                             return Text(
                               title,
                               style: TextStyle(
-                                fontFamily: 'Manrope',
-                                fontSize: 15.5.sp,
+                                                                fontSize: 15.5.sp,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.nearBlack,
                                 letterSpacing: -0.3,
@@ -111,8 +110,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                         return Text(
                           sub,
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12.sp,
+                                                        fontSize: 12.sp,
                             fontWeight: FontWeight.w500,
                             color: AppColors.softSlate,
                           ),
@@ -158,8 +156,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                     Text(
                       'START OTP',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 9.5.sp,
+                                                fontSize: 9.5.sp,
                         fontWeight: FontWeight.w800,
                         color: AppColors.deepForestGreen,
                         letterSpacing: 1.2,
@@ -170,8 +167,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                       () => Text(
                         controller.otp.value,
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 20.sp,
+                                                    fontSize: 20.sp,
                           fontWeight: FontWeight.w900,
                           color: AppColors.deepForestGreen,
                           letterSpacing: 2.5,
@@ -237,8 +233,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                                 ? controller.captainName.value[0]
                                 : 'C',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 20.sp,
+                                                            fontSize: 20.sp,
                               fontWeight: FontWeight.w900,
                               color: Colors.white,
                             ),
@@ -280,8 +275,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                               () => Text(
                                 controller.captainName.value,
                                 style: TextStyle(
-                                  fontFamily: 'Manrope',
-                                  fontSize: 15.sp,
+                                                                    fontSize: 15.sp,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.nearBlack,
                                 ),
@@ -316,8 +310,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                                   () => Text(
                                     '${controller.captainRating.value}',
                                     style: TextStyle(
-                                      fontFamily: 'Manrope',
-                                      fontSize: 10.5.sp,
+                                                                            fontSize: 10.5.sp,
                                       fontWeight: FontWeight.w800,
                                       color: const Color(0xFFB45309),
                                     ),
@@ -334,10 +327,9 @@ class BookingAssignedSheet extends GetView<BookingController> {
                       // Vehicle Name & Plate
                       Obx(
                         () => Text(
-                          '${controller.selectedService.value.name} • ${controller.vehicleNumber.value}',
+                          '${controller.selectedService.value.name} â€¢ ${controller.vehicleNumber.value}',
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12.sp,
+                                                        fontSize: 12.sp,
                             fontWeight: FontWeight.w700,
                             color: AppColors.softSlate,
                           ),
@@ -363,8 +355,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                                 () => Text(
                                   controller.captainPhone.value,
                                   style: TextStyle(
-                                    fontFamily: 'Manrope',
-                                    fontSize: 11.5.sp,
+                                                                        fontSize: 11.5.sp,
                                     fontWeight: FontWeight.w700,
                                     color: AppColors.deepForestGreen,
                                   ),
@@ -427,10 +418,9 @@ class BookingAssignedSheet extends GetView<BookingController> {
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Text(
-                    'Trip protected by GoJatra Safety Shield • SOS 24/7',
+                    'Trip protected by GoJatra Safety Shield â€¢ SOS 24/7',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 11.5.sp,
+                                            fontSize: 11.5.sp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.nearBlack,
                     ),
@@ -473,8 +463,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                             SelectableText(
                               'UPI ID: $upiId',
                               style: TextStyle(
-                                fontFamily: 'Manrope',
-                                fontWeight: FontWeight.w700,
+                                                                fontWeight: FontWeight.w700,
                                 fontSize: 13.sp,
                               ),
                             ),
@@ -553,10 +542,9 @@ class BookingAssignedSheet extends GetView<BookingController> {
                 },
                 icon: const Icon(Iconsax.scan_barcode, color: Colors.white),
                 label: Text(
-                  'Pay Captain UPI QR · ₹${controller.finalFare.round()}',
+                  'Pay Captain UPI QR Â· â‚¹${controller.finalFare.round()}',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.5.sp,
+                                        fontSize: 13.5.sp,
                     fontWeight: FontWeight.w700,
                     color: Colors.white,
                   ),
@@ -597,8 +585,7 @@ class BookingAssignedSheet extends GetView<BookingController> {
                   child: Text(
                     'Cancel Ride',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.sp,
+                                            fontSize: 14.sp,
                       fontWeight: FontWeight.w700,
                       color: const Color(0xFFDC2626),
                     ),

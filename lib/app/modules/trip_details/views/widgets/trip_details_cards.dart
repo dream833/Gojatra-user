@@ -53,20 +53,18 @@ class TripVehicleCard extends GetView<TripDetailsController> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 16.sp,
+                                            fontSize: 16.sp,
                       fontWeight: FontWeight.w800,
                       color: AppColors.nearBlack,
                     ),
                   ),
                   SizedBox(height: 2.h),
                   Text(
-                    '${ride.distance} · ${ride.duration}',
+                    '${ride.distance} Â· ${ride.duration}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 13.sp,
+                                            fontSize: 13.sp,
                       fontWeight: FontWeight.w500,
                       color: AppColors.softSlate,
                     ),
@@ -81,8 +79,7 @@ class TripVehicleCard extends GetView<TripDetailsController> {
                 Text(
                   ride.fare,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 20.sp,
+                                        fontSize: 20.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.nearBlack,
                   ),
@@ -97,8 +94,7 @@ class TripVehicleCard extends GetView<TripDetailsController> {
                   child: Text(
                     'Completed',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 11.sp,
+                                            fontSize: 11.sp,
                       fontWeight: FontWeight.w700,
                       color: const Color(0xFF075B30),
                     ),
@@ -135,8 +131,7 @@ class TripRouteCard extends GetView<TripDetailsController> {
             Text(
               'Route Taken',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 14.5.sp,
+                                fontSize: 14.5.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
               ),
@@ -178,8 +173,7 @@ class TripRouteCard extends GetView<TripDetailsController> {
                       Text(
                         'Pickup Location',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 11.5.sp,
+                                                    fontSize: 11.5.sp,
                           fontWeight: FontWeight.w500,
                           color: AppColors.softSlate,
                         ),
@@ -189,8 +183,7 @@ class TripRouteCard extends GetView<TripDetailsController> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 14.sp,
+                                                    fontSize: 14.sp,
                           fontWeight: FontWeight.w700,
                           color: AppColors.nearBlack,
                         ),
@@ -199,8 +192,7 @@ class TripRouteCard extends GetView<TripDetailsController> {
                       Text(
                         'Drop Location',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 11.5.sp,
+                                                    fontSize: 11.5.sp,
                           fontWeight: FontWeight.w500,
                           color: AppColors.softSlate,
                         ),
@@ -210,8 +202,7 @@ class TripRouteCard extends GetView<TripDetailsController> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 14.sp,
+                                                    fontSize: 14.sp,
                           fontWeight: FontWeight.w700,
                           color: AppColors.nearBlack,
                         ),
@@ -250,8 +241,7 @@ class TripDriverCard extends GetView<TripDetailsController> {
             Text(
               'Driver & Captain',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 14.5.sp,
+                                fontSize: 14.5.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
               ),
@@ -265,8 +255,7 @@ class TripDriverCard extends GetView<TripDetailsController> {
                   child: Text(
                     ride.driverName.isNotEmpty ? ride.driverName[0] : 'R',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 17.sp,
+                                            fontSize: 17.sp,
                       fontWeight: FontWeight.w800,
                       color: AppColors.deepForestGreen,
                     ),
@@ -282,8 +271,7 @@ class TripDriverCard extends GetView<TripDetailsController> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 15.sp,
+                                                    fontSize: 15.sp,
                           fontWeight: FontWeight.w700,
                           color: AppColors.nearBlack,
                         ),
@@ -294,8 +282,7 @@ class TripDriverCard extends GetView<TripDetailsController> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 12.5.sp,
+                                                    fontSize: 12.5.sp,
                           fontWeight: FontWeight.w500,
                           color: AppColors.softSlate,
                         ),
@@ -319,8 +306,7 @@ class TripDriverCard extends GetView<TripDetailsController> {
                       Text(
                         ride.driverRating.toString(),
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 13.sp,
+                                                    fontSize: 13.sp,
                           fontWeight: FontWeight.w800,
                           color: AppColors.nearBlack,
                         ),
@@ -347,6 +333,111 @@ class TripDriverCard extends GetView<TripDetailsController> {
                 ],
               ],
             ),
+            if (ride.status.name.toLowerCase() == 'completed') ...[
+              SizedBox(height: 14.h),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(12.r),
+                decoration: BoxDecoration(
+                  color: AppColors.warmIvory,
+                  borderRadius: BorderRadius.circular(14.r),
+                  border: Border.all(color: AppColors.warmBeige),
+                ),
+                child: ride.userRating != null
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  const Icon(Icons.star_rounded, size: 18, color: Color(0xFFF59E0B)),
+                                  SizedBox(width: 4.w),
+                                  Text(
+                                    'Your Rating: ${ride.userRating!.toStringAsFixed(1)} â˜…',
+                                    style: TextStyle(
+                                                                            fontSize: 13.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.deepForestGreen,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              GestureDetector(
+                                onTap: () => controller.openRateRideSheet(),
+                                child: Text(
+                                  'Edit',
+                                  style: TextStyle(
+                                                                        fontSize: 12.sp,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.deepForestGreen,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          if ((ride.userReviewTags ?? '').isNotEmpty) ...[
+                            SizedBox(height: 4.h),
+                            Text(
+                              ride.userReviewTags!,
+                              style: TextStyle(
+                                                                fontSize: 11.5.sp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.softSlate,
+                              ),
+                            ),
+                          ],
+                          if ((ride.userReview ?? '').isNotEmpty) ...[
+                            SizedBox(height: 4.h),
+                            Text(
+                              'â€œ${ride.userReview!}â€',
+                              style: TextStyle(
+                                                                fontSize: 12.5.sp,
+                                color: AppColors.nearBlack,
+                              ),
+                            ),
+                          ],
+                        ],
+                      )
+                    : Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'How was your ride with ${ride.driverName}?',
+                              style: TextStyle(
+                                                                fontSize: 12.5.sp,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.nearBlack,
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 8.w),
+                          ElevatedButton.icon(
+                            onPressed: () => controller.openRateRideSheet(),
+                            icon: const Icon(Icons.star_rounded, size: 16, color: Colors.white),
+                            label: Text(
+                              'Rate & Review',
+                              style: TextStyle(
+                                                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                              ),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.deepForestGreen,
+                              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10.r),
+                              ),
+                              elevation: 0,
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
+            ],
           ],
         ),
       );
@@ -378,8 +469,7 @@ class TripPaymentCard extends GetView<TripDetailsController> {
                 Text(
                   'Paid via',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 14.5.sp,
+                                        fontSize: 14.5.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.nearBlack,
                   ),
@@ -389,8 +479,7 @@ class TripPaymentCard extends GetView<TripDetailsController> {
                     ride.paidVia,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.sp,
+                                            fontSize: 14.sp,
                       fontWeight: FontWeight.w700,
                       color: AppColors.deepForestGreen,
                     ),
@@ -413,8 +502,7 @@ class TripPaymentCard extends GetView<TripDetailsController> {
                 Text(
                   'Total Amount',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 16.sp,
+                                        fontSize: 16.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.nearBlack,
                   ),
@@ -422,8 +510,7 @@ class TripPaymentCard extends GetView<TripDetailsController> {
                 Text(
                   ride.fare,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 20.sp,
+                                        fontSize: 20.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.deepForestGreen,
                   ),
@@ -444,8 +531,7 @@ class TripPaymentCard extends GetView<TripDetailsController> {
           child: Text(
             label,
             style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 13.sp,
+                            fontSize: 13.sp,
               fontWeight: FontWeight.w500,
               color: AppColors.softSlate,
             ),
@@ -454,8 +540,7 @@ class TripPaymentCard extends GetView<TripDetailsController> {
         Text(
           amount,
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 13.5.sp,
+                        fontSize: 13.5.sp,
             fontWeight: FontWeight.w700,
             color: AppColors.nearBlack,
           ),

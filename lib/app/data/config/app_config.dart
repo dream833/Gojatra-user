@@ -185,8 +185,7 @@ class AppConfig {
       titleText: Text(
         title,
         style: TextStyle(
-          fontFamily: 'Manrope',
-          fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w700,
           fontSize: 15.sp,
           color: AppColors.textPrimary,
           height: 1.25,
@@ -195,8 +194,7 @@ class AppConfig {
       messageText: Text(
         message,
         style: TextStyle(
-          fontFamily: 'Manrope',
-          fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w500,
           fontSize: 13.sp,
           color: AppColors.textSecondary,
           height: 1.3,

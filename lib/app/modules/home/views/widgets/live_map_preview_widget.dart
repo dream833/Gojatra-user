@@ -164,8 +164,7 @@ class LiveMapPreviewWidget extends GetView<HomeController> {
                           child: Text(
                             'Original Location: ${controller.pickupLocation.value}',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12.sp,
+                                                            fontSize: 12.sp,
                               fontWeight: FontWeight.w700,
                               color: Colors.white,
                             ),

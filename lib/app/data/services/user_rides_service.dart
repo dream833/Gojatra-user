@@ -13,6 +13,7 @@ class RideEstimateResponse {
   final String tripScope;
   final double distanceKm;
   final int durationMinutes;
+  final double pendingDue;
   final List<RideServiceModel> vehicles;
 
   const RideEstimateResponse({
@@ -21,6 +22,7 @@ class RideEstimateResponse {
     this.tripScope = 'local',
     this.distanceKm = 0,
     this.durationMinutes = 0,
+    this.pendingDue = 0,
     this.vehicles = const [],
   });
 }
@@ -133,7 +135,7 @@ class UserRidesService {
             eta: (v['eta_is_realtime'] == true && v['eta_minutes'] != null)
                 ? '${v['eta_minutes']} min'
                 : '',
-            price: double.tryParse('${v['estimated_fare'] ?? 0}') ?? 0,
+            price: double.tryParse('${v['final_fare'] ?? v['estimated_fare'] ?? 0}') ?? 0,
             capacity: int.tryParse('${v['capacity'] ?? 4}') ?? 4,
             tripDurationMinutes:
                 int.tryParse('${v['trip_duration_minutes'] ?? 0}') ?? 0,
@@ -151,6 +153,7 @@ class UserRidesService {
           distanceKm: double.tryParse('${route['distance_km'] ?? 0}') ?? 0,
           durationMinutes:
               int.tryParse('${route['duration_minutes'] ?? 0}') ?? 0,
+          pendingDue: double.tryParse('${d['pending_due'] ?? 0}') ?? 0,
           vehicles: vehicles,
         );
       }
@@ -323,5 +326,40 @@ class UserRidesService {
       }
     } catch (_) {}
     return const RideCancelResponse(success: false, message: 'Network error while clearing pending due.');
+  }
+
+  Future<Map<String, dynamic>> submitRideRating({
+    required int rideId,
+    required int rating,
+    String review = '',
+    List<String> tags = const [],
+  }) async {
+    if (!hasAuthToken || rideId <= 0) {
+      return {'success': false, 'message': 'Unable to submit rating right now.'};
+    }
+    try {
+      final res = await http
+          .post(
+            Uri.parse('$BASE_URL/app/api/user/rides/rate'),
+            headers: _headers(),
+            body: jsonEncode({
+              'ride_id': rideId,
+              'rating': rating,
+              'review': review.trim(),
+              'tags': tags,
+            }),
+          )
+          .timeout(const Duration(seconds: 12));
+      final decoded = jsonDecode(res.body);
+      if (decoded is Map<String, dynamic>) {
+        final d = decoded['data'] as Map<String, dynamic>?;
+        return {
+          'success': decoded['success'] == true,
+          'message': (decoded['message'] ?? 'Rating saved.').toString(),
+          'captain_rating': double.tryParse('${d?['captain_rating'] ?? ''}'),
+        };
+      }
+    } catch (_) {}
+    return {'success': false, 'message': 'Network error while submitting rating.'};
   }
 }

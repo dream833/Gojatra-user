@@ -47,8 +47,7 @@ class AddCardSheet extends GetView<PaymentMethodsController> {
                 Text(
                   'Add Credit / Debit Card',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 19.sp,
+                                        fontSize: 19.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.nearBlack,
                   ),
@@ -70,10 +69,10 @@ class AddCardSheet extends GetView<PaymentMethodsController> {
             TextField(
               controller: numberCtrl,
               keyboardType: TextInputType.number,
-              style: TextStyle(fontFamily: 'Manrope', fontSize: 15.sp, fontWeight: FontWeight.w600),
+              style: TextStyle( fontSize: 15.sp, fontWeight: FontWeight.w600),
               decoration: InputDecoration(
                 labelText: 'Card Number',
-                hintText: '4532 •••• •••• 8920',
+                hintText: '4532 â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 8920',
                 prefixIcon: const Icon(Iconsax.card, color: AppColors.deepForestGreen),
                 filled: true,
                 fillColor: AppColors.warmIvory,
@@ -87,7 +86,7 @@ class AddCardSheet extends GetView<PaymentMethodsController> {
             SizedBox(height: 14.h),
             TextField(
               controller: nameCtrl,
-              style: TextStyle(fontFamily: 'Manrope', fontSize: 15.sp, fontWeight: FontWeight.w600),
+              style: TextStyle( fontSize: 15.sp, fontWeight: FontWeight.w600),
               decoration: InputDecoration(
                 labelText: 'Name on Card / Bank Name',
                 hintText: 'HDFC Bank Visa',
@@ -107,7 +106,7 @@ class AddCardSheet extends GetView<PaymentMethodsController> {
                 Expanded(
                   child: TextField(
                     controller: expiryCtrl,
-                    style: TextStyle(fontFamily: 'Manrope', fontSize: 15.sp, fontWeight: FontWeight.w600),
+                    style: TextStyle( fontSize: 15.sp, fontWeight: FontWeight.w600),
                     decoration: InputDecoration(
                       labelText: 'Expiry (MM/YY)',
                       hintText: '12/28',
@@ -126,10 +125,10 @@ class AddCardSheet extends GetView<PaymentMethodsController> {
                   child: TextField(
                     obscureText: true,
                     keyboardType: TextInputType.number,
-                    style: TextStyle(fontFamily: 'Manrope', fontSize: 15.sp, fontWeight: FontWeight.w600),
+                    style: TextStyle( fontSize: 15.sp, fontWeight: FontWeight.w600),
                     decoration: InputDecoration(
                       labelText: 'CVV',
-                      hintText: '•••',
+                      hintText: 'â€¢â€¢â€¢',
                       filled: true,
                       fillColor: AppColors.warmIvory,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16.r)),
@@ -174,8 +173,7 @@ class AddCardSheet extends GetView<PaymentMethodsController> {
               child: const Text(
                 'Save Card',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 15,
+                                    fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),

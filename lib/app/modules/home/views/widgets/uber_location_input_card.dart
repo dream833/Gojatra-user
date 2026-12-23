@@ -6,8 +6,8 @@ import 'package:gojtrauser/app/data/config/appcolor.dart';
 
 /// Uber / Ola / Rapido style Dual Location Input Card:
 /// - Green circle (Pickup) connected via vertical dotted line to Deep Green square (Drop)
-/// - Two text fields with clean typography, clear buttons (✕), and hints
-/// - Swap button (⇅) on right side to invert pickup and destination
+/// - Two text fields with clean typography, clear buttons (âœ•), and hints
+/// - Swap button (â‡…) on right side to invert pickup and destination
 class UberLocationInputCard extends GetView {
   final TextEditingController pickupController;
   final TextEditingController dropController;
@@ -87,16 +87,14 @@ class UberLocationInputCard extends GetView {
                 TextField(
                   controller: pickupController,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.5.sp,
+                                        fontSize: 13.5.sp,
                     fontWeight: FontWeight.w600,
                     color: AppColors.nearBlack,
                   ),
                   decoration: InputDecoration(
                     hintText: 'Enter pickup location',
                     hintStyle: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 13.5.sp,
+                                            fontSize: 13.5.sp,
                       color: AppColors.softSlate,
                     ),
                     border: InputBorder.none,
@@ -123,16 +121,14 @@ class UberLocationInputCard extends GetView {
                         controller: dropController,
                         autofocus: autofocusDrop,
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 14.sp,
+                                                    fontSize: 14.sp,
                           fontWeight: FontWeight.w700,
                           color: AppColors.nearBlack,
                         ),
                         decoration: InputDecoration(
                           hintText: 'Where are you going?',
                           hintStyle: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 13.5.sp,
+                                                        fontSize: 13.5.sp,
                             fontWeight: FontWeight.w500,
                             color: AppColors.softSlate,
                           ),
@@ -165,7 +161,7 @@ class UberLocationInputCard extends GetView {
 
           SizedBox(width: 8.w),
 
-          // Swap Button (⇅)
+          // Swap Button (â‡…)
           GestureDetector(
             onTap: () {
               HapticFeedback.lightImpact();

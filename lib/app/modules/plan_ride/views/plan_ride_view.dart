@@ -96,8 +96,7 @@ class PlanRideView extends GetView<PlanRideController> {
       title: Text(
         'Plan your ride',
         style: TextStyle(
-          fontFamily: 'Manrope',
-          fontSize: 18.sp,
+                    fontSize: 18.sp,
           fontWeight: FontWeight.w800,
           color: AppColors.nearBlack,
           letterSpacing: -0.3,
@@ -134,8 +133,7 @@ class PlanRideView extends GetView<PlanRideController> {
               Text(
                 controller.selectedPersona.value,
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 12.5.sp,
+                                    fontSize: 12.5.sp,
                   fontWeight: FontWeight.w700,
                   color: AppColors.nearBlack,
                 ),
@@ -228,8 +226,7 @@ class PlanRideView extends GetView<PlanRideController> {
             Text(
               label,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 12.5.sp,
+                                fontSize: 12.5.sp,
                 fontWeight: isHighlighted ? FontWeight.w800 : FontWeight.w700,
                 color: isHighlighted ? AppColors.deepForestGreen : AppColors.nearBlack,
               ),
@@ -250,8 +247,7 @@ class PlanRideView extends GetView<PlanRideController> {
             child: Text(
               isPickup ? 'Choose Pickup Location' : 'Suggested Destinations',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.5.sp,
+                                fontSize: 13.5.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.nearBlack,
               ),
@@ -271,8 +267,7 @@ class PlanRideView extends GetView<PlanRideController> {
                     child: Text(
                       'Use GPS',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 12.sp,
+                                                fontSize: 12.sp,
                         fontWeight: FontWeight.w800,
                         color: AppColors.deepForestGreen,
                       ),
@@ -329,8 +324,7 @@ class PlanRideView extends GetView<PlanRideController> {
                   title: Text(
                     pred.mainText.isNotEmpty ? pred.mainText : pred.description,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.sp,
+                                            fontSize: 14.sp,
                       fontWeight: FontWeight.w700,
                       color: AppColors.nearBlack,
                     ),
@@ -341,8 +335,7 @@ class PlanRideView extends GetView<PlanRideController> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12.sp,
+                                                        fontSize: 12.sp,
                             fontWeight: FontWeight.w500,
                             color: AppColors.softSlate,
                           ),
@@ -408,8 +401,7 @@ class PlanRideView extends GetView<PlanRideController> {
                 title: Text(
                   title,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 14.sp,
+                                        fontSize: 14.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.nearBlack,
                   ),
@@ -417,8 +409,7 @@ class PlanRideView extends GetView<PlanRideController> {
                 subtitle: Text(
                   subtitle,
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 12.sp,
+                                        fontSize: 12.sp,
                     fontWeight: FontWeight.w500,
                     color: AppColors.softSlate,
                   ),
@@ -483,8 +474,7 @@ class PlanRideView extends GetView<PlanRideController> {
                   Text(
                     'Proceed to Ride Options',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 15.sp,
+                                            fontSize: 15.sp,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,
                       letterSpacing: 0.2,

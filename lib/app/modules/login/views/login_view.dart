@@ -34,7 +34,7 @@ class LoginView extends GetView<LoginController> {
                   : _buildWelcomeScreen(context),
             ),
 
-            // Step 3: Loading Modal Overlay (55–60% opacity backdrop + 24px radius modal)
+            // Step 3: Loading Modal Overlay (55â€“60% opacity backdrop + 24px radius modal)
             if (controller.isSendingCode.value) const OtpLoadingModal(),
           ],
         );
@@ -65,7 +65,7 @@ class LoginView extends GetView<LoginController> {
                   // Top safe-area after status bar: 16 dp
                   SizedBox(height: 16.h),
 
-                  // Header height: 40 dp (Logo mark 32×32 dp, gap 10 dp, wordmark 20 sp/700)
+                  // Header height: 40 dp (Logo mark 32Ã—32 dp, gap 10 dp, wordmark 20 sp/700)
                   SizedBox(
                     height: 40.h,
                     child: Center(child: _buildWelcomeBrandHeader()),
@@ -117,7 +117,7 @@ class LoginView extends GetView<LoginController> {
                     ),
                   ),
 
-                  // Headline → supporting copy: 12 dp
+                  // Headline â†’ supporting copy: 12 dp
                   SizedBox(height: 12.h),
 
                   // Supporting copy: Manrope 500 / 17 sp / Line height 25 sp / Max width: 288 dp / Max 2 lines
@@ -134,7 +134,7 @@ class LoginView extends GetView<LoginController> {
                     ),
                   ),
 
-                  // Supporting copy → primary button: 28 dp
+                  // Supporting copy â†’ primary button: 28 dp
                   SizedBox(height: 28.h),
 
                   // Primary CTA: Pill shape, #075B30, soft green glow, arrow icon
@@ -175,7 +175,7 @@ class LoginView extends GetView<LoginController> {
                     ),
                   ),
 
-                  // Primary button → legal copy: 28 dp
+                  // Primary button â†’ legal copy: 28 dp
                   SizedBox(height: 28.h),
 
                   // Legal copy: Manrope 500 / 12 sp / Line height 18 sp / Links in green underlined
@@ -466,8 +466,7 @@ class LoginView extends GetView<LoginController> {
                                 Text(
                                   'number_private'.tr,
                                   style: TextStyle(
-                                    fontFamily: 'Manrope',
-                                    fontSize: 14.sp,
+                                                                        fontSize: 14.sp,
                                     fontWeight: FontWeight.w500,
                                     color: AppColors.textSecondary,
                                   ),
@@ -490,7 +489,7 @@ class LoginView extends GetView<LoginController> {
     );
   }
 
-  // Header Brand Row (Logo mark 32×32 dp, Gap 10 dp, Wordmark 20 sp / 700 / 24 sp)
+  // Header Brand Row (Logo mark 32Ã—32 dp, Gap 10 dp, Wordmark 20 sp / 700 / 24 sp)
   Widget _buildWelcomeBrandHeader() {
     return Row(
       mainAxisSize: MainAxisSize.min,

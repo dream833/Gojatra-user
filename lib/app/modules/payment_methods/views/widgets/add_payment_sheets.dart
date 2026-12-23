@@ -53,8 +53,7 @@ class TopUpWalletSheet extends GetView<PaymentMethodsController> {
                 Text(
                   'Top-up Wallet',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 19.sp,
+                                        fontSize: 19.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.nearBlack,
                   ),
@@ -76,8 +75,7 @@ class TopUpWalletSheet extends GetView<PaymentMethodsController> {
             Text(
               'Enter Amount',
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 13.sp,
+                                fontSize: 13.sp,
                 fontWeight: FontWeight.w700,
                 color: AppColors.softSlate,
               ),
@@ -87,16 +85,14 @@ class TopUpWalletSheet extends GetView<PaymentMethodsController> {
               controller: amountCtrl,
               keyboardType: TextInputType.number,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 24.sp,
+                                fontSize: 24.sp,
                 fontWeight: FontWeight.w800,
                 color: AppColors.deepForestGreen,
               ),
               decoration: InputDecoration(
-                prefixText: '₹ ',
+                prefixText: 'â‚¹ ',
                 prefixStyle: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 24.sp,
+                                    fontSize: 24.sp,
                   fontWeight: FontWeight.w800,
                   color: AppColors.deepForestGreen,
                 ),
@@ -137,10 +133,9 @@ class TopUpWalletSheet extends GetView<PaymentMethodsController> {
                         ),
                       ),
                       child: Text(
-                        '+₹${amt.toInt()}',
+                        '+â‚¹${amt.toInt()}',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 13.sp,
+                                                    fontSize: 13.sp,
                           fontWeight: FontWeight.w700,
                           color: isSel ? Colors.white : AppColors.nearBlack,
                         ),
@@ -157,7 +152,7 @@ class TopUpWalletSheet extends GetView<PaymentMethodsController> {
                 if (val <= 0) {
                   Get.snackbar(
                     'Invalid Amount',
-                    'Please enter a valid amount greater than ₹0.',
+                    'Please enter a valid amount greater than â‚¹0.',
                     snackPosition: SnackPosition.TOP,
                   );
                   return;
@@ -174,8 +169,7 @@ class TopUpWalletSheet extends GetView<PaymentMethodsController> {
               child: const Text(
                 'Proceed to Pay',
                 style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 15,
+                                    fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),
@@ -194,7 +188,6 @@ class AddUpiSheet extends GetView<PaymentMethodsController> {
   @override
   Widget build(BuildContext context) {
     final upiCtrl = TextEditingController();
-    final providerCtrl = TextEditingController(text: 'Google Pay / BHIM');
 
     return Container(
       padding: EdgeInsets.only(
@@ -229,8 +222,7 @@ class AddUpiSheet extends GetView<PaymentMethodsController> {
                 Text(
                   'Add New UPI ID',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 19.sp,
+                                        fontSize: 19.sp,
                     fontWeight: FontWeight.w800,
                     color: AppColors.nearBlack,
                   ),
@@ -253,14 +245,12 @@ class AddUpiSheet extends GetView<PaymentMethodsController> {
               controller: upiCtrl,
               autofocus: true,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 15.sp,
+                                fontSize: 15.sp,
                 fontWeight: FontWeight.w600,
                 color: AppColors.nearBlack,
               ),
               decoration: InputDecoration(
                 labelText: 'UPI ID / VPA',
-                hintText: 'username@bank or 9876543210@upi',
                 prefixIcon: const Icon(Iconsax.scan_barcode, color: AppColors.deepForestGreen),
                 filled: true,
                 fillColor: AppColors.warmIvory,
@@ -271,28 +261,7 @@ class AddUpiSheet extends GetView<PaymentMethodsController> {
                 ),
               ),
             ),
-            SizedBox(height: 14.h),
-            TextField(
-              controller: providerCtrl,
-              style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w600,
-                color: AppColors.nearBlack,
-              ),
-              decoration: InputDecoration(
-                labelText: 'Label Name (Optional)',
-                prefixIcon: const Icon(Iconsax.tag, color: AppColors.deepForestGreen),
-                filled: true,
-                fillColor: AppColors.warmIvory,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16.r)),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16.r),
-                  borderSide: const BorderSide(color: AppColors.deepForestGreen, width: 1.6),
-                ),
-              ),
-            ),
-            SizedBox(height: 24.h),
+            SizedBox(height: 22.h),
             Obx(() {
               final verifying = controller.isVerifyingUpi.value;
               return ElevatedButton(
@@ -315,11 +284,9 @@ class AddUpiSheet extends GetView<PaymentMethodsController> {
                         final detectedProvider =
                             (res['provider'] ?? 'UPI').toString();
                         final holder = res['account_holder']?.toString();
-                        final label = providerCtrl.text.trim().isNotEmpty
-                            ? providerCtrl.text.trim()
-                            : (holder != null && holder.isNotEmpty
-                                  ? '$detectedProvider ($holder)'
-                                  : '$detectedProvider (Verified)');
+                        final label = (holder != null && holder.isNotEmpty)
+                            ? '$detectedProvider ($holder)'
+                            : '$detectedProvider (Verified)';
                         controller.addUpi(
                           (res['upi_id'] ?? upi).toString(),
                           label,
@@ -355,8 +322,7 @@ class AddUpiSheet extends GetView<PaymentMethodsController> {
                     : const Text(
                         'Verify & Save UPI',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 15,
+                                                    fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
                         ),

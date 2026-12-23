@@ -18,8 +18,7 @@ class UserTermsView extends GetView<UserTermsController> {
         title: Text(
           'Terms & Conditions'.tr,
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 18.sp,
+                        fontSize: 18.sp,
             fontWeight: FontWeight.w800,
             color: AppColors.nearBlack,
           ),
@@ -48,8 +47,7 @@ class UserTermsView extends GetView<UserTermsController> {
                     controller.errorMessage.value,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.sp,
+                                            fontSize: 14.sp,
                       color: AppColors.softSlate,
                     ),
                   ),
@@ -75,8 +73,7 @@ class UserTermsView extends GetView<UserTermsController> {
             child: Text(
               'No terms published yet.'.tr,
               style: TextStyle(
-                fontFamily: 'Manrope',
-                fontSize: 14.sp,
+                                fontSize: 14.sp,
                 color: AppColors.softSlate,
               ),
             ),
@@ -117,8 +114,7 @@ class UserTermsView extends GetView<UserTermsController> {
                           child: Text(
                             '${index + 1}',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12.sp,
+                                                            fontSize: 12.sp,
                               fontWeight: FontWeight.w800,
                               color: AppColors.deepForestGreen,
                             ),
@@ -129,8 +125,7 @@ class UserTermsView extends GetView<UserTermsController> {
                           child: Text(
                             title,
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 14.5.sp,
+                                                            fontSize: 14.5.sp,
                               fontWeight: FontWeight.w800,
                               color: AppColors.nearBlack,
                             ),
@@ -142,8 +137,7 @@ class UserTermsView extends GetView<UserTermsController> {
                     Text(
                       content,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 13.sp,
+                                                fontSize: 13.sp,
                         height: 1.5,
                         color: AppColors.softSlate,
                       ),

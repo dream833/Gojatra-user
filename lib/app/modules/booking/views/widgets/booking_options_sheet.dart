@@ -80,10 +80,9 @@ class BookingOptionsSheet extends GetView<BookingController> {
                             borderRadius: BorderRadius.circular(8.r),
                           ),
                           child: Text(
-                            '${dist.toStringAsFixed(1)} km · $mins min',
+                            '${dist.toStringAsFixed(1)} km Â· $mins min',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 11.sp,
+                                                            fontSize: 11.sp,
                               fontWeight: FontWeight.w700,
                               color: AppColors.deepForestGreen,
                             ),
@@ -93,6 +92,29 @@ class BookingOptionsSheet extends GetView<BookingController> {
                   );
                 }),
                 SizedBox(height: 10.h),
+
+                Obx(() {
+                  final due = controller.pendingDueAmount.value;
+                  if (due <= 0) return const SizedBox.shrink();
+                  return Container(
+                    width: double.infinity,
+                    margin: EdgeInsets.only(bottom: 10.h),
+                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFEF3C7),
+                      borderRadius: BorderRadius.circular(10.r),
+                      border: Border.all(color: const Color(0xFFF59E0B)),
+                    ),
+                    child: Text(
+                      'Includes â‚¹${due.toStringAsFixed(0)} pending cancellation due in this ride fare.',
+                      style: TextStyle(
+                                                fontSize: 11.5.sp,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF92400E),
+                      ),
+                    ),
+                  );
+                }),
 
                 _buildVehicleOptions(),
 
@@ -234,8 +256,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
                       ? controller.estimateError.value
                       : 'Sorry, we will be available soon in your area.',
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.sp,
+                                        fontSize: 13.sp,
                     fontWeight: FontWeight.w700,
                     color: AppColors.nearBlack,
                   ),
@@ -311,8 +332,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 8.sp,
+                                                        fontSize: 8.sp,
                             fontWeight: FontWeight.w800,
                             color: AppColors.nearBlack,
                             letterSpacing: 0.2,
@@ -357,8 +377,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 12.sp,
+                                                fontSize: 12.sp,
                         fontWeight: FontWeight.w800,
                         color: isSelected ? Colors.white : AppColors.nearBlack,
                       ),
@@ -368,11 +387,10 @@ class BookingOptionsSheet extends GetView<BookingController> {
 
                     Text(
                       service.eta.isNotEmpty
-                          ? '${service.eta} · ${service.capacity}s'
+                          ? '${service.eta} Â· ${service.capacity}s'
                           : '${service.capacity} ${service.capacity == 1 ? 'seat' : 'seats'}',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 9.5.sp,
+                                                fontSize: 9.5.sp,
                         fontWeight: FontWeight.w600,
                         color: isSelected
                             ? Colors.white.withOpacity(0.8)
@@ -383,10 +401,9 @@ class BookingOptionsSheet extends GetView<BookingController> {
                     SizedBox(height: 2.h),
 
                     Text(
-                      '₹${service.price.toInt()}',
+                      'â‚¹${service.price.toInt()}',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 14.sp,
+                                                fontSize: 14.sp,
                         fontWeight: FontWeight.w800,
                         color: isSelected
                             ? AppColors.champagneGold
@@ -436,8 +453,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
                         () => Text(
                           controller.paymentMethod.value,
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 13.5.sp,
+                                                        fontSize: 13.5.sp,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary,
                           ),
@@ -473,11 +489,10 @@ class BookingOptionsSheet extends GetView<BookingController> {
                   child: Obx(
                     () => Text(
                       controller.discountAmount.value > 0
-                          ? '${controller.couponCode.value} (-₹${controller.discountAmount.value.toInt()})'
+                          ? '${controller.couponCode.value} (-â‚¹${controller.discountAmount.value.toInt()})'
                           : 'Apply Promo',
                       style: TextStyle(
-                        fontFamily: 'Manrope',
-                        fontSize: 10.5.sp,
+                                                fontSize: 10.5.sp,
                         fontWeight: FontWeight.w800,
                         color: AppColors.accent,
                       ),

@@ -62,8 +62,7 @@ class CancelRideReasonSheet extends GetView<BookingController> {
                       Text(
                         'Cancel Ride',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 18.sp,
+                                                    fontSize: 18.sp,
                           fontWeight: FontWeight.w800,
                           color: AppColors.nearBlack,
                         ),
@@ -72,8 +71,7 @@ class CancelRideReasonSheet extends GetView<BookingController> {
                       Text(
                         'Please select a reason for cancelling',
                         style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 12.sp,
+                                                    fontSize: 12.sp,
                           fontWeight: FontWeight.w500,
                           color: AppColors.softSlate,
                         ),
@@ -127,8 +125,7 @@ class CancelRideReasonSheet extends GetView<BookingController> {
                           child: Text(
                             'Free Cancellation: No fee charged since captain was recently assigned.',
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 12.sp,
+                                                            fontSize: 12.sp,
                               fontWeight: FontWeight.w600,
                               color: AppColors.deepForestGreen,
                             ),
@@ -168,8 +165,7 @@ class CancelRideReasonSheet extends GetView<BookingController> {
                               title: Text(
                                 reason,
                                 style: TextStyle(
-                                  fontFamily: 'Manrope',
-                                  fontSize: 13.5.sp,
+                                                                    fontSize: 13.5.sp,
                                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                                   color: isSelected ? AppColors.nearBlack : AppColors.softSlate,
                                 ),
@@ -203,12 +199,11 @@ class CancelRideReasonSheet extends GetView<BookingController> {
                       child: TextField(
                         controller: controller.otherCancelReasonController,
                         maxLines: 2,
-                        style: TextStyle(fontFamily: 'Manrope', fontSize: 13.sp),
+                        style: TextStyle( fontSize: 13.sp),
                         decoration: InputDecoration(
                           hintText: 'Tell us more (optional)...',
                           hintStyle: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 12.5.sp,
+                                                        fontSize: 12.5.sp,
                             color: AppColors.softSlate,
                           ),
                           border: InputBorder.none,
@@ -249,10 +244,9 @@ class CancelRideReasonSheet extends GetView<BookingController> {
                     ),
                   ),
                   child: Text(
-                    "Don't Cancel · Keep Ride",
+                    "Don't Cancel Â· Keep Ride",
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.5.sp,
+                                            fontSize: 14.5.sp,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,
                     ),
@@ -277,8 +271,7 @@ class CancelRideReasonSheet extends GetView<BookingController> {
                   child: Text(
                     'Cancel Ride',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 14.sp,
+                                            fontSize: 14.sp,
                       fontWeight: FontWeight.w700,
                       color: const Color(0xFFDC2626),
                     ),

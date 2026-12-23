@@ -94,7 +94,7 @@ class OtpView extends GetView<OtpController> {
                       ),
                       child: Column(
                         children: [
-                          // ── VERIFICATION ──
+                          // â”€â”€ VERIFICATION â”€â”€
                           Row(
                             children: [
                               Expanded(
@@ -217,8 +217,7 @@ class OtpView extends GetView<OtpController> {
                                   Text(
                                     'resend_code_in'.trParams({'sec': formattedSec}),
                                     style: TextStyle(
-                                      fontFamily: 'Manrope',
-                                      fontSize: 12.sp,
+                                                                            fontSize: 12.sp,
                                       fontWeight: FontWeight.w500,
                                       color: AppColors.textSecondary,
                                     ),
@@ -332,8 +331,7 @@ class OtpView extends GetView<OtpController> {
           maxLength: 1,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 19.sp,
+                        fontSize: 19.sp,
             fontWeight: FontWeight.w700,
             color: AppColors.textPrimary,
           ),
@@ -381,8 +379,7 @@ class OtpView extends GetView<OtpController> {
         Text(
           'GO JATRA',
           style: TextStyle(
-            fontFamily: 'Manrope',
-            fontSize: 18.sp,
+                        fontSize: 18.sp,
             fontWeight: FontWeight.w800,
             color: const Color(0xFF0B3019),
             letterSpacing: 0.6,

@@ -172,8 +172,7 @@ class LanguageSelectionView extends GetView<LanguageSelectionController> {
                 child: Text(
                   option.nativeName.characters.first.toUpperCase(),
                   style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 17.sp,
+                                        fontSize: 17.sp,
                     fontWeight: FontWeight.w800,
                     color: isSelected ? Colors.white : AppColors.nearBlack,
                   ),
@@ -191,8 +190,7 @@ class LanguageSelectionView extends GetView<LanguageSelectionController> {
                         child: Text(
                           option.name,
                           style: TextStyle(
-                            fontFamily: 'Manrope',
-                            fontSize: 15.sp,
+                                                        fontSize: 15.sp,
                             fontWeight: FontWeight.w800,
                             color: AppColors.nearBlack,
                           ),
@@ -213,8 +211,7 @@ class LanguageSelectionView extends GetView<LanguageSelectionController> {
                           child: Text(
                             'default_badge'.tr,
                             style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 10.sp,
+                                                            fontSize: 10.sp,
                               fontWeight: FontWeight.w700,
                               color: const Color(0xFF8C6D23),
                             ),
@@ -225,10 +222,9 @@ class LanguageSelectionView extends GetView<LanguageSelectionController> {
                   ),
                   SizedBox(height: 2.h),
                   Text(
-                    '${option.nativeName} • ${option.regionHint}',
+                    '${option.nativeName} â€¢ ${option.regionHint}',
                     style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 12.5.sp,
+                                            fontSize: 12.5.sp,
                       fontWeight: FontWeight.w500,
                       color: AppColors.softSlate,
                     ),
