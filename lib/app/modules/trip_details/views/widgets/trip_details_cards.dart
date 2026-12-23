@@ -328,21 +328,23 @@ class TripDriverCard extends GetView<TripDetailsController> {
                     ],
                   ),
                 ),
-                SizedBox(width: 8.w),
-                GestureDetector(
-                  onTap: () => controller.callDriver(),
-                  child: Container(
-                    width: 36.w,
-                    height: 36.w,
-                    decoration: BoxDecoration(
-                      color: AppColors.deepForestGreen.withOpacity(0.10),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Center(
-                      child: Icon(Icons.phone_rounded, color: AppColors.deepForestGreen, size: 18),
+                if (ride.status.name.toLowerCase() != 'completed') ...[
+                  SizedBox(width: 8.w),
+                  GestureDetector(
+                    onTap: () => controller.callDriver(),
+                    child: Container(
+                      width: 36.w,
+                      height: 36.w,
+                      decoration: BoxDecoration(
+                        color: AppColors.deepForestGreen.withOpacity(0.10),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Center(
+                        child: Icon(Icons.phone_rounded, color: AppColors.deepForestGreen, size: 18),
+                      ),
                     ),
                   ),
-                ),
+                ],
               ],
             ),
           ],

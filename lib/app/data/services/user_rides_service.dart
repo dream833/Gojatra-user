@@ -136,6 +136,7 @@ class UserRidesService {
             themeColor: color,
             badgeColor: color,
             badgeText: (v['time_slot_label'] ?? '').toString(),
+            iconImage: v['icon_image']?.toString(),
           );
         }).toList();
 
@@ -218,6 +219,32 @@ class UserRidesService {
       success: false,
       message: 'Network error while booking ride.',
     );
+  }
+
+  Future<Map<String, List<Map<String, dynamic>>>?> fetchMyRides() async {
+    if (!hasAuthToken) return null;
+    try {
+      final res = await http
+          .get(Uri.parse('$BASE_URL$RIDES_LIST_URL'), headers: _headers())
+          .timeout(const Duration(seconds: 12));
+      if (!res.body.trimLeft().startsWith('{')) return null;
+      final decoded = jsonDecode(res.body);
+      if (decoded is Map<String, dynamic> &&
+          decoded['success'] == true &&
+          decoded['data'] is Map<String, dynamic>) {
+        final d = decoded['data'] as Map<String, dynamic>;
+        final active = (d['active_rides'] as List? ?? [])
+            .whereType<Map>()
+            .map((e) => Map<String, dynamic>.from(e))
+            .toList();
+        final completed = (d['completed_rides'] as List? ?? [])
+            .whereType<Map>()
+            .map((e) => Map<String, dynamic>.from(e))
+            .toList();
+        return {'active': active, 'completed': completed};
+      }
+    } catch (_) {}
+    return null;
   }
 
   Future<Map<String, dynamic>?> getRideStatus(int rideId) async {

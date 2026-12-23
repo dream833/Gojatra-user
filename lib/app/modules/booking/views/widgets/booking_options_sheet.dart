@@ -51,34 +51,73 @@ class BookingOptionsSheet extends GetView<BookingController> {
 
                 SizedBox(height: 14.h),
 
-                // Vehicle Selection Row
-                Text(
-                  'Available Options',
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
+                // Vehicle Selection Row Header + Route Distance/Duration Pill
+                Obx(() {
+                  final dist = controller.routeDistanceKm.value;
+                  final mins = controller.routeDurationMin.value;
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Available Options',
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      if (dist > 0)
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 9.w,
+                            vertical: 3.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEBF2ED),
+                            borderRadius: BorderRadius.circular(8.r),
+                          ),
+                          child: Text(
+                            '${dist.toStringAsFixed(1)} km · $mins min',
+                            style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.deepForestGreen,
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                }),
                 SizedBox(height: 10.h),
 
                 _buildVehicleOptions(),
 
-                SizedBox(height: 14.h),
+                Obx(() {
+                  if (controller.availableVehicles.isEmpty &&
+                      !controller.isLoadingEstimate.value) {
+                    return SizedBox(height: 16.h);
+                  }
+                  return Column(
+                    children: [
+                      SizedBox(height: 14.h),
 
-                // Payment & Coupon Bar
-                _buildPaymentAndCouponRow(),
+                      // Payment & Coupon Bar
+                      _buildPaymentAndCouponRow(),
 
-                SizedBox(height: 16.h),
+                      SizedBox(height: 16.h),
 
-                // Slide to Accept / Book Action Button
-                Obx(() => SlideToBookButton(
-                  onConfirm: () => controller.startBooking(),
-                  serviceName: controller.selectedService.value.name,
-                  fare: controller.finalFare,
-                )),
+                      // Slide to Accept / Book Action Button
+                      SlideToBookButton(
+                        onConfirm: () => controller.startBooking(),
+                        serviceName: controller.selectedService.value.name,
+                        fare: controller.finalFare,
+                      ),
 
-                SizedBox(height: 18.h),
+                      SizedBox(height: 18.h),
+                    ],
+                  );
+                }),
               ],
             ),
           ),
@@ -99,11 +138,7 @@ class BookingOptionsSheet extends GetView<BookingController> {
         children: [
           Row(
             children: [
-              Icon(
-                Iconsax.location,
-                size: 14.sp,
-                color: AppColors.primary,
-              ),
+              Icon(Iconsax.location, size: 14.sp, color: AppColors.primary),
               SizedBox(width: 10.w),
               Expanded(
                 child: Text(
@@ -123,21 +158,13 @@ class BookingOptionsSheet extends GetView<BookingController> {
             padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
             child: Row(
               children: [
-                Container(
-                  width: 2.w,
-                  height: 14.h,
-                  color: AppColors.border,
-                ),
+                Container(width: 2.w, height: 14.h, color: AppColors.border),
               ],
             ),
           ),
           Row(
             children: [
-              Icon(
-                Iconsax.routing,
-                size: 14.sp,
-                color: AppColors.accent,
-              ),
+              Icon(Iconsax.routing, size: 14.sp, color: AppColors.accent),
               SizedBox(width: 10.w),
               Expanded(
                 child: Text(
@@ -159,126 +186,216 @@ class BookingOptionsSheet extends GetView<BookingController> {
   }
 
   Widget _buildVehicleOptions() {
-    return Row(
-      children: controller.availableVehicles.map((service) {
-        final isSelected = controller.selectedService.value.id == service.id;
-
-        return Expanded(
-          child: GestureDetector(
-            onTap: () => controller.selectVehicle(service),
-            behavior: HitTestBehavior.opaque,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOutCubic,
-              margin: EdgeInsets.symmetric(horizontal: 3.w),
-              padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 4.w),
-              decoration: BoxDecoration(
-                color: isSelected
-                    ? AppColors.deepForestGreen
-                    : AppColors.stone, // Stone #F0EDE5
-                borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(
-                  color: isSelected
-                      ? AppColors.deepForestGreen
-                      : AppColors.warmBeige, // Warm Beige #DED7C9
-                  width: isSelected ? 1.5.w : 1.0.w,
+    return Obx(() {
+      if (controller.isLoadingEstimate.value) {
+        return SizedBox(
+          height: 106.h,
+          child: Row(
+            children: List.generate(
+              3,
+              (_) => Expanded(
+                child: Container(
+                  margin: EdgeInsets.symmetric(horizontal: 4.w),
+                  decoration: BoxDecoration(
+                    color: AppColors.stone,
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(color: AppColors.warmBeige),
+                  ),
                 ),
-                boxShadow: isSelected
-                    ? [
-                        BoxShadow(
-                          color: AppColors.deepForestGreen.withOpacity(0.24),
-                          blurRadius: 10.r,
-                          offset: const Offset(0, 4),
-                        ),
-                      ]
-                    : null,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Compact Badge (e.g. FASTEST, POPULAR, AC COMFORT)
-                  if (service.badgeText != null)
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 1.5.h),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppColors.champagneGold // Champagne Gold #C9A55A
-                            : const Color(0xFFE4DEC8),
-                        borderRadius: BorderRadius.circular(6.r),
-                      ),
-                      child: Text(
-                        service.badgeText!,
-                        style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 8.sp,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.nearBlack,
-                          letterSpacing: 0.2,
-                        ),
-                      ),
-                    )
-                  else
-                    SizedBox(height: 11.h),
-
-                  SizedBox(height: 4.h),
-
-                  // Sleek Vector Vehicle Icon (scaled down to shrink card height)
-                  VehicleArtIcon(
-                    id: service.id,
-                    color: isSelected ? Colors.white : AppColors.deepForestGreen,
-                    size: 24.sp,
-                  ),
-
-                  SizedBox(height: 4.h),
-
-                  // Service Name
-                  Text(
-                    service.name,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 11.5.sp,
-                      fontWeight: FontWeight.w700,
-                      color: isSelected ? Colors.white : AppColors.nearBlack,
-                    ),
-                  ),
-
-                  SizedBox(height: 1.h),
-
-                  // ETA
-                  Text(
-                    service.eta,
-                    style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 9.sp,
-                      fontWeight: FontWeight.w600,
-                      color: isSelected
-                          ? AppColors.champagneGold
-                          : AppColors.softSlate,
-                    ),
-                  ),
-
-                  SizedBox(height: 2.h),
-
-                  // Price
-                  Text(
-                    '₹${service.price.toInt()}',
-                    style: TextStyle(
-                      fontFamily: 'Manrope',
-                      fontSize: 13.5.sp,
-                      fontWeight: FontWeight.w800,
-                      color: isSelected ? Colors.white : AppColors.nearBlack,
-                    ),
-                  ),
-                ],
               ),
             ),
           ),
         );
-      }).toList(),
-    );
+      }
+
+      if (controller.availableVehicles.isEmpty) {
+        return Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(16.r),
+          decoration: BoxDecoration(
+            color: AppColors.stone,
+            borderRadius: BorderRadius.circular(14.r),
+            border: Border.all(color: AppColors.warmBeige),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                Iconsax.info_circle,
+                color: AppColors.deepForestGreen,
+                size: 20.sp,
+              ),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: Text(
+                  controller.estimateError.value.isNotEmpty
+                      ? controller.estimateError.value
+                      : 'Sorry, we will be available soon in your area.',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.nearBlack,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+
+      final vehicles = controller.availableVehicles;
+      return SizedBox(
+        height: 126.h,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          itemCount: vehicles.length,
+          separatorBuilder: (_, _) => SizedBox(width: 8.w),
+          itemBuilder: (context, index) {
+            final service = vehicles[index];
+            final isSelected =
+                controller.selectedService.value.id == service.id;
+            final cardWidth = vehicles.length <= 3
+                ? (MediaQuery.of(context).size.width - 52.w) / vehicles.length
+                : 116.w;
+
+            return GestureDetector(
+              onTap: () => controller.selectVehicle(service),
+              behavior: HitTestBehavior.opaque,
+              child: AnimatedContainer(
+                width: cardWidth,
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOutCubic,
+                padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 6.w),
+                decoration: BoxDecoration(
+                  color: isSelected
+                      ? AppColors.deepForestGreen
+                      : AppColors.stone,
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: isSelected
+                        ? AppColors.deepForestGreen
+                        : AppColors.warmBeige,
+                    width: isSelected ? 1.5.w : 1.0.w,
+                  ),
+                  boxShadow: isSelected
+                      ? [
+                          BoxShadow(
+                            color: AppColors.deepForestGreen.withOpacity(0.24),
+                            blurRadius: 10.r,
+                            offset: const Offset(0, 4),
+                          ),
+                        ]
+                      : null,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (service.badgeText != null)
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 6.w,
+                          vertical: 1.5.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppColors.champagneGold
+                              : const Color(0xFFE4DEC8),
+                          borderRadius: BorderRadius.circular(6.r),
+                        ),
+                        child: Text(
+                          service.badgeText!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: 'Manrope',
+                            fontSize: 8.sp,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.nearBlack,
+                            letterSpacing: 0.2,
+                          ),
+                        ),
+                      )
+                    else
+                      SizedBox(height: 11.h),
+
+                    SizedBox(height: 4.h),
+
+                    if (service.iconImage != null &&
+                        service.iconImage!.trim().isNotEmpty)
+                      Image.network(
+                        service.iconImage!.trim(),
+                        width: 24.sp,
+                        height: 24.sp,
+                        cacheWidth: 96,
+                        cacheHeight: 96,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, _, _) => VehicleArtIcon(
+                          id: service.id,
+                          color: isSelected
+                              ? Colors.white
+                              : AppColors.deepForestGreen,
+                          size: 22.sp,
+                        ),
+                      )
+                    else
+                      VehicleArtIcon(
+                        id: service.id,
+                        color: isSelected
+                            ? Colors.white
+                            : AppColors.deepForestGreen,
+                        size: 22.sp,
+                      ),
+
+                    SizedBox(height: 4.h),
+
+                    Text(
+                      service.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w800,
+                        color: isSelected ? Colors.white : AppColors.nearBlack,
+                      ),
+                    ),
+
+                    SizedBox(height: 2.h),
+
+                    Text(
+                      '${service.eta} · ${service.capacity}s',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 9.5.sp,
+                        fontWeight: FontWeight.w600,
+                        color: isSelected
+                            ? Colors.white.withOpacity(0.8)
+                            : AppColors.softSlate,
+                      ),
+                    ),
+
+                    SizedBox(height: 2.h),
+
+                    Text(
+                      '₹${service.price.toInt()}',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w800,
+                        color: isSelected
+                            ? AppColors.champagneGold
+                            : AppColors.nearBlack,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      );
+    });
   }
 
   Widget _buildPaymentAndCouponRow() {

@@ -13,6 +13,7 @@ class RideServiceModel {
   final Color themeColor;
   final int capacity;
   final bool isRecommended;
+  final String? iconImage;
 
   const RideServiceModel({
     required this.id,
@@ -27,5 +28,6 @@ class RideServiceModel {
     this.themeColor = const Color(0xFF143F24),
     this.capacity = 1,
     this.isRecommended = false,
+    this.iconImage,
   });
 }

@@ -21,17 +21,6 @@ class BookingMapWidget extends GetView<BookingController> {
         : Get.put(LocationService());
 
     final pickupCoords = locService.liveCoordinates.value;
-    final dropCoords = LatLng(
-      pickupCoords.latitude + 0.018,
-      pickupCoords.longitude + 0.015,
-    );
-
-    final routePoints = <LatLng>[
-      pickupCoords,
-      LatLng(pickupCoords.latitude + 0.008, pickupCoords.longitude + 0.004),
-      LatLng(pickupCoords.latitude + 0.012, pickupCoords.longitude + 0.010),
-      dropCoords,
-    ];
 
     return Container(
       width: double.infinity,
@@ -39,53 +28,82 @@ class BookingMapWidget extends GetView<BookingController> {
       color: const Color(0xFFE5ECE7),
       child: isTest
           ? _buildTestCanvas()
-          : GoogleMap(
-              initialCameraPosition: CameraPosition(
-                target: LatLng(
-                  (pickupCoords.latitude + dropCoords.latitude) / 2,
-                  (pickupCoords.longitude + dropCoords.longitude) / 2,
+          : Obx(() {
+              final pLat = controller.pickupLat.value ?? pickupCoords.latitude;
+              final pLng = controller.pickupLng.value ?? pickupCoords.longitude;
+              final dLat = controller.dropLat.value ?? (pLat + 0.018);
+              final dLng = controller.dropLng.value ?? (pLng + 0.015);
+              final livePickup = LatLng(pLat, pLng);
+              final liveDrop = LatLng(dLat, dLng);
+
+              final cLat = controller.captainLat.value;
+              final cLng = controller.captainLng.value;
+              final hasCaptain = cLat != null && cLng != null;
+              final liveCaptain = hasCaptain ? LatLng(cLat, cLng) : null;
+
+              final routePts = <LatLng>[
+                ?liveCaptain,
+                livePickup,
+                liveDrop,
+              ];
+
+              return GoogleMap(
+                initialCameraPosition: CameraPosition(
+                  target: LatLng((pLat + dLat) / 2, (pLng + dLng) / 2),
+                  zoom: 13.5,
                 ),
-                zoom: 14.0,
-              ),
-              myLocationEnabled: true,
-              myLocationButtonEnabled: false,
-              zoomControlsEnabled: false,
-              mapToolbarEnabled: false,
-              compassEnabled: false,
-              rotateGesturesEnabled: false,
-              polylines: {
-                Polyline(
-                  polylineId: const PolylineId('ride_route'),
-                  points: routePoints,
-                  width: 5,
-                  color: AppColors.deepForestGreen,
-                ),
-              },
-              markers: {
-                Marker(
-                  markerId: const MarkerId('pickup'),
-                  position: pickupCoords,
-                  infoWindow: InfoWindow(
-                    title: 'Pickup',
-                    snippet: controller.pickupAddress.value,
+                myLocationEnabled: true,
+                myLocationButtonEnabled: false,
+                zoomControlsEnabled: false,
+                mapToolbarEnabled: false,
+                compassEnabled: false,
+                rotateGesturesEnabled: false,
+                polylines: {
+                  Polyline(
+                    polylineId: const PolylineId('ride_route'),
+                    points: routePts,
+                    width: 5,
+                    color: AppColors.deepForestGreen,
                   ),
-                  icon: BitmapDescriptor.defaultMarkerWithHue(
-                    BitmapDescriptor.hueGreen,
+                },
+                markers: {
+                  Marker(
+                    markerId: const MarkerId('pickup'),
+                    position: livePickup,
+                    infoWindow: InfoWindow(
+                      title: 'Pickup',
+                      snippet: controller.pickupAddress.value,
+                    ),
+                    icon: BitmapDescriptor.defaultMarkerWithHue(
+                      BitmapDescriptor.hueGreen,
+                    ),
                   ),
-                ),
-                Marker(
-                  markerId: const MarkerId('destination'),
-                  position: dropCoords,
-                  infoWindow: InfoWindow(
-                    title: 'Destination',
-                    snippet: controller.dropoffAddress.value,
+                  Marker(
+                    markerId: const MarkerId('destination'),
+                    position: liveDrop,
+                    infoWindow: InfoWindow(
+                      title: 'Destination',
+                      snippet: controller.dropoffAddress.value,
+                    ),
+                    icon: BitmapDescriptor.defaultMarkerWithHue(
+                      BitmapDescriptor.hueRed,
+                    ),
                   ),
-                  icon: BitmapDescriptor.defaultMarkerWithHue(
-                    BitmapDescriptor.hueRed,
-                  ),
-                ),
-              },
-            ),
+                  if (liveCaptain != null)
+                    Marker(
+                      markerId: const MarkerId('captain_live'),
+                      position: liveCaptain,
+                      infoWindow: InfoWindow(
+                        title: controller.captainName.value,
+                        snippet: controller.vehicleNumber.value,
+                      ),
+                      icon: BitmapDescriptor.defaultMarkerWithHue(
+                        BitmapDescriptor.hueAzure,
+                      ),
+                    ),
+                },
+              );
+            }),
     );
   }
 

@@ -7,6 +7,7 @@ import 'package:gojtrauser/app/data/config/appcolor.dart';
 import 'package:gojtrauser/app/data/services/location_service.dart';
 import 'package:gojtrauser/app/data/services/user_offers_service.dart';
 import 'package:gojtrauser/app/data/services/user_rides_service.dart';
+import 'package:gojtrauser/app/modules/activity/controllers/activity_controller.dart';
 import 'package:gojtrauser/app/modules/home/controllers/home_controller.dart';
 import '../../home/models/promo_offer_model.dart';
 import '../../home/models/ride_service_model.dart';
@@ -27,11 +28,17 @@ class BookingController extends GetxController {
 
   final bookingStatus = RideBookingStatus.idle.obs;
   final otp = '4829'.obs;
-  final captainName = 'Rajesh Sen'.obs;
-  final captainPhone = '+91 98301 24890'.obs;
-  final vehicleNumber = 'WB 08 BD 4912'.obs;
-  final captainRating = 4.92.obs;
-  final totalTrips = 8350.obs;
+  final captainName = 'Captain'.obs;
+  final captainPhone = ''.obs;
+  final vehicleNumber = ''.obs;
+  final captainVehicleModel = ''.obs;
+  final captainRating = 5.0.obs;
+  final totalTrips = 0.obs;
+  final captainLat = RxnDouble();
+  final captainLng = RxnDouble();
+  final captainUpiId = ''.obs;
+  final captainUpiQrUrl = ''.obs;
+  String _lastNotifiedStatus = '';
 
   // Cancellation state
   final selectedCancelReason = 'Driver is taking too long to arrive'.obs;
@@ -56,51 +63,23 @@ class BookingController extends GetxController {
   final routeDistanceKm = 0.0.obs;
   final routeDurationMin = 0.obs;
   final isLoadingEstimate = false.obs;
+  final estimateError = ''.obs;
 
   Timer? _searchTimer;
   Timer? _statusPollTimer;
 
-  final RxList<RideServiceModel> availableVehicles = <RideServiceModel>[
-    const RideServiceModel(
-      id: 'bike',
-      name: 'Go Bike',
-      description: 'Quickest & pocket-friendly',
-      icon: Iconsax.routing,
-      eta: '2 min',
-      price: 35.0,
-      originalPrice: 48.0,
-      badgeText: 'FASTEST',
-      badgeColor: AppColors.primary,
-      themeColor: AppColors.primary,
-      capacity: 1,
-    ),
-    const RideServiceModel(
-      id: 'auto',
-      name: 'Go Auto',
-      description: 'Zero-surge doorstep ride',
-      icon: Iconsax.car,
-      eta: '3 min',
-      price: 65.0,
-      originalPrice: 80.0,
-      badgeText: 'POPULAR',
-      badgeColor: AppColors.accentOrange,
-      themeColor: AppColors.accentOrange,
-      capacity: 3,
-    ),
-    const RideServiceModel(
-      id: 'cab_mini',
-      name: 'Go Cab Mini',
-      description: 'Comfy AC hatchback',
-      icon: Iconsax.car,
-      eta: '4 min',
-      price: 129.0,
-      originalPrice: 155.0,
-      badgeText: 'AC COMFORT',
-      badgeColor: Color(0xFF2563EB),
-      themeColor: Color(0xFF2563EB),
-      capacity: 4,
-    ),
-  ].obs;
+  final RxList<RideServiceModel> availableVehicles = <RideServiceModel>[].obs;
+
+  static const RideServiceModel _emptyService = RideServiceModel(
+    id: '',
+    name: 'Select Ride',
+    description: '',
+    icon: Iconsax.car,
+    eta: '',
+    price: 0,
+    originalPrice: 0,
+    themeColor: AppColors.primary,
+  );
 
   @override
   void onInit() {
@@ -109,11 +88,21 @@ class BookingController extends GetxController {
     final home = Get.isRegistered<HomeController>()
         ? Get.find<HomeController>()
         : null;
+    if (args != null && args['resume_ride_id'] != null) {
+      final resumeId = int.tryParse('${args['resume_ride_id']}') ?? 0;
+      selectedService = _emptyService.obs;
+      if (resumeId > 0) {
+        activeRideId.value = resumeId;
+        bookingStatus.value = RideBookingStatus.searchingDriver;
+        _startStatusPolling(resumeId);
+        return;
+      }
+    }
     if (args != null) {
       if (args['service'] != null) {
         selectedService = (args['service'] as RideServiceModel).obs;
       } else {
-        selectedService = availableVehicles.first.obs;
+        selectedService = _emptyService.obs;
       }
       if (args['pickup'] != null) {
         pickupAddress.value = args['pickup'] as String;
@@ -134,7 +123,7 @@ class BookingController extends GetxController {
           double.tryParse('${args['drop_lng'] ?? ''}') ??
           home?.destinationLng.value;
     } else {
-      selectedService = availableVehicles.first.obs;
+      selectedService = _emptyService.obs;
       pickupLat.value = home?.pickupLat.value;
       pickupLng.value = home?.pickupLng.value;
       dropLat.value = home?.destinationLat.value;
@@ -152,6 +141,7 @@ class BookingController extends GetxController {
       return;
     }
     isLoadingEstimate.value = true;
+    estimateError.value = '';
     try {
       final res = await UserRidesService.instance.estimateRides(
         pickupLat: pickupLat.value!,
@@ -170,6 +160,11 @@ class BookingController extends GetxController {
         selectedService.value = matched.isNotEmpty
             ? matched.first
             : res.vehicles.first;
+      } else {
+        estimateError.value = res.message.isNotEmpty
+            ? res.message
+            : 'No rides available for this route yet.';
+        availableVehicles.clear();
       }
     } finally {
       isLoadingEstimate.value = false;
@@ -179,22 +174,22 @@ class BookingController extends GetxController {
   void selectVehicle(RideServiceModel service) {
     selectedService.value = service;
     if (couponCode.value.isNotEmpty) {
-      applyPromoByPrice(couponCode.value, previewOnly: true, silent: true).then((
-        ok,
-      ) {
-        if (!ok && selectedService.value.id == service.id) {
-          final removed = couponCode.value;
-          clearPromo();
-          if (removed.isNotEmpty) {
-            Get.snackbar(
-              'Promo Removed',
-              '$removed is not valid for ${service.name}.',
-              snackPosition: SnackPosition.BOTTOM,
-              duration: const Duration(seconds: 2),
-            );
+      applyPromoByPrice(couponCode.value, previewOnly: true, silent: true).then(
+        (ok) {
+          if (!ok && selectedService.value.id == service.id) {
+            final removed = couponCode.value;
+            clearPromo();
+            if (removed.isNotEmpty) {
+              Get.snackbar(
+                'Promo Removed',
+                '$removed is not valid for ${service.name}.',
+                snackPosition: SnackPosition.BOTTOM,
+                duration: const Duration(seconds: 2),
+              );
+            }
           }
-        }
-      });
+        },
+      );
     }
   }
 
@@ -447,10 +442,12 @@ class BookingController extends GetxController {
                                         vertical: 2.h,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: offer.tagBgColor ??
+                                        color:
+                                            offer.tagBgColor ??
                                             const Color(0xFFDAE8DE),
-                                        borderRadius:
-                                            BorderRadius.circular(5.r),
+                                        borderRadius: BorderRadius.circular(
+                                          5.r,
+                                        ),
                                       ),
                                       child: Text(
                                         offer.code,
@@ -458,7 +455,8 @@ class BookingController extends GetxController {
                                           fontFamily: 'Manrope',
                                           fontSize: 10.sp,
                                           fontWeight: FontWeight.w800,
-                                          color: offer.tagTextColor ??
+                                          color:
+                                              offer.tagTextColor ??
                                               AppColors.deepForestGreen,
                                         ),
                                       ),
@@ -551,8 +549,9 @@ class BookingController extends GetxController {
 
   double get finalFare {
     final base = selectedService.value.price;
+    if (base <= 0) return 0.0;
     final discounted = base - discountAmount.value;
-    return discounted > 10 ? discounted : 10.0;
+    return discounted > 0 ? discounted : 0.0;
   }
 
   String _normalizedPaymentMode() {
@@ -607,6 +606,16 @@ class BookingController extends GetxController {
       if (res.startOtp != null && res.startOtp!.isNotEmpty) {
         otp.value = res.startOtp!;
       }
+      _lastNotifiedStatus = 'searching';
+      Get.snackbar(
+        'Ride Booking Confirmed!',
+        'Ride #${activeRideCode.value} booked. Searching for nearby captains (OTP: ${otp.value}).',
+        snackPosition: SnackPosition.TOP,
+        backgroundColor: AppColors.deepForestGreen,
+        colorText: Colors.white,
+        duration: const Duration(seconds: 4),
+      );
+      _refreshActivityTab();
       _startStatusPolling(res.rideId!);
       return;
     }
@@ -617,49 +626,124 @@ class BookingController extends GetxController {
     });
   }
 
+  void _refreshActivityTab() {
+    try {
+      if (Get.isRegistered<ActivityController>()) {
+        Get.find<ActivityController>().fetchMyRides();
+      }
+    } catch (_) {}
+  }
+
   void _startStatusPolling(int rideId) {
     _statusPollTimer?.cancel();
-    _statusPollTimer = Timer.periodic(const Duration(seconds: 4), (_) async {
-      final data = await UserRidesService.instance.getRideStatus(rideId);
-      if (data == null) return;
-
-      final status = (data['status'] ?? '').toString();
-      final captain = data['captain'] as Map<String, dynamic>?;
-      if (captain != null) {
-        captainName.value = (captain['name'] ?? captainName.value).toString();
-        captainPhone.value = (captain['phone'] ?? captainPhone.value)
-            .toString();
-        vehicleNumber.value = (captain['vehicle_number'] ?? vehicleNumber.value)
-            .toString();
-        captainRating.value =
-            double.tryParse('${captain['rating'] ?? captainRating.value}') ??
-            captainRating.value;
-        totalTrips.value =
-            int.tryParse('${captain['total_rides'] ?? totalTrips.value}') ??
-            totalTrips.value;
-      }
-
-      if (status == 'accepted') {
-        bookingStatus.value = RideBookingStatus.driverAssigned;
-      } else if (status == 'arrived') {
-        bookingStatus.value = RideBookingStatus.arrived;
-      } else if (status == 'in_progress') {
-        bookingStatus.value = RideBookingStatus.inTransit;
-      } else if (status == 'completed') {
-        bookingStatus.value = RideBookingStatus.completed;
-        _statusPollTimer?.cancel();
-        if (Get.isRegistered<HomeController>()) {
-          Get.find<HomeController>().recordCompletedDestination(
-            address: dropoffAddress.value,
-            lat: dropLat.value,
-            lng: dropLng.value,
-          );
-        }
-      } else if (status == 'cancelled') {
-        bookingStatus.value = RideBookingStatus.idle;
-        _statusPollTimer?.cancel();
-      }
+    _pollOnce(rideId);
+    _statusPollTimer = Timer.periodic(const Duration(seconds: 4), (_) {
+      _pollOnce(rideId);
     });
+  }
+
+  Future<void> _pollOnce(int rideId) async {
+    final data = await UserRidesService.instance.getRideStatus(rideId);
+    if (data == null) return;
+
+    if (data['pickup_address'] != null) {
+      pickupAddress.value = data['pickup_address'].toString();
+    }
+    if (data['drop_address'] != null) {
+      dropoffAddress.value = data['drop_address'].toString();
+    }
+    pickupLat.value = double.tryParse('${data['pickup_lat'] ?? ''}') ?? pickupLat.value;
+    pickupLng.value = double.tryParse('${data['pickup_lng'] ?? ''}') ?? pickupLng.value;
+    dropLat.value = double.tryParse('${data['drop_lat'] ?? ''}') ?? dropLat.value;
+    dropLng.value = double.tryParse('${data['drop_lng'] ?? ''}') ?? dropLng.value;
+    if (data['start_otp'] != null && data['start_otp'].toString().isNotEmpty) {
+      otp.value = data['start_otp'].toString();
+    }
+    if (data['ride_code'] != null) {
+      activeRideCode.value = data['ride_code'].toString();
+    }
+
+    final status = (data['status'] ?? '').toString();
+    final captain = data['captain'] as Map<String, dynamic>?;
+    if (captain != null) {
+      captainName.value = (captain['name'] ?? captainName.value).toString();
+      captainPhone.value = (captain['phone'] ?? captainPhone.value).toString();
+      vehicleNumber.value = (captain['vehicle_number'] ?? vehicleNumber.value).toString();
+      captainVehicleModel.value = (captain['vehicle_model'] ?? '').toString();
+      captainRating.value =
+          double.tryParse('${captain['rating'] ?? captainRating.value}') ??
+          captainRating.value;
+      totalTrips.value =
+          int.tryParse('${captain['total_rides'] ?? totalTrips.value}') ??
+          totalTrips.value;
+      captainLat.value = double.tryParse('${captain['current_lat'] ?? ''}');
+      captainLng.value = double.tryParse('${captain['current_lng'] ?? ''}');
+      captainUpiId.value = (captain['upi_id'] ?? '').toString();
+      captainUpiQrUrl.value = (captain['upi_qr_url'] ?? '').toString();
+    }
+
+    if (status == 'searching') {
+      bookingStatus.value = RideBookingStatus.searchingDriver;
+    } else if (status == 'accepted') {
+      bookingStatus.value = RideBookingStatus.driverAssigned;
+      if (_lastNotifiedStatus != 'accepted') {
+        _lastNotifiedStatus = 'accepted';
+        Get.snackbar(
+          'Captain Assigned!',
+          '${captainName.value} is on the way. Share OTP ${otp.value} at pickup.',
+          snackPosition: SnackPosition.TOP,
+          backgroundColor: AppColors.deepForestGreen,
+          colorText: Colors.white,
+        );
+      }
+    } else if (status == 'arrived') {
+      bookingStatus.value = RideBookingStatus.arrived;
+      if (_lastNotifiedStatus != 'arrived') {
+        _lastNotifiedStatus = 'arrived';
+        Get.snackbar(
+          'Captain Arrived at Pickup!',
+          'Share your Start OTP ${otp.value} to begin the trip.',
+          snackPosition: SnackPosition.TOP,
+          backgroundColor: AppColors.deepForestGreen,
+          colorText: Colors.white,
+        );
+      }
+    } else if (status == 'in_progress') {
+      bookingStatus.value = RideBookingStatus.inTransit;
+      if (_lastNotifiedStatus != 'in_progress') {
+        _lastNotifiedStatus = 'in_progress';
+        Get.snackbar(
+          'Ride Started!',
+          'Heading to ${dropoffAddress.value}. Have a safe journey!',
+          snackPosition: SnackPosition.TOP,
+          backgroundColor: AppColors.deepForestGreen,
+          colorText: Colors.white,
+        );
+      }
+    } else if (status == 'completed') {
+      bookingStatus.value = RideBookingStatus.completed;
+      _statusPollTimer?.cancel();
+      if (_lastNotifiedStatus != 'completed') {
+        _lastNotifiedStatus = 'completed';
+        Get.snackbar(
+          'Trip Completed!',
+          'Thanks for riding with Go Jatra.',
+          snackPosition: SnackPosition.TOP,
+          backgroundColor: AppColors.deepForestGreen,
+          colorText: Colors.white,
+        );
+      }
+      if (Get.isRegistered<HomeController>()) {
+        Get.find<HomeController>().recordCompletedDestination(
+          address: dropoffAddress.value,
+          lat: dropLat.value,
+          lng: dropLng.value,
+        );
+      }
+    } else if (status == 'cancelled') {
+      bookingStatus.value = RideBookingStatus.idle;
+      _statusPollTimer?.cancel();
+    }
   }
 
   void cancelBooking() {

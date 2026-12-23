@@ -32,6 +32,7 @@ const String MAPS_GEOCODE_URL = '/app/api/user/maps/geocode';
 const String MAPS_DIRECTIONS_URL = '/app/api/user/maps/directions';
 const String RIDES_ESTIMATE_URL = '/app/api/user/rides/estimate';
 const String RIDES_CREATE_URL = '/app/api/user/rides/create';
+const String RIDES_LIST_URL = '/app/api/user/rides/list';
 const String RIDES_STATUS_URL = '/app/api/user/rides/status';
 const String RIDES_CANCEL_URL = '/app/api/user/rides/cancel';
 const String RIDES_CLEAR_DUE_URL = '/app/api/user/rides/clear_due';

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
+import 'package:gojtrauser/app/widgets/sos_safety_sheet.dart';
 import '../controllers/trip_details_controller.dart';
 import 'widgets/trip_details_cards.dart';
 
@@ -134,51 +135,86 @@ class TripDetailsView extends GetView<TripDetailsController> {
 
   // Bottom Download Button Bar
   Widget _buildBottomDownloadBar() {
-    return Container(
-      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
-      decoration: BoxDecoration(
-        color: AppColors.softWhite,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 10,
-            offset: const Offset(0, -3),
-          ),
-        ],
-      ),
-      child: Obx(() {
-        final isDownloading = controller.isDownloading.value;
-        return ElevatedButton.icon(
-          onPressed: isDownloading ? null : () => controller.downloadInvoice(),
-          icon: isDownloading
-              ? SizedBox(
-                  width: 18.w,
-                  height: 18.w,
-                  child: const CircularProgressIndicator(
-                    strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+    return SafeArea(
+      top: false,
+      child: Container(
+        padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 28.h),
+        decoration: BoxDecoration(
+          color: AppColors.softWhite,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 10,
+              offset: const Offset(0, -3),
+            ),
+          ],
+        ),
+        child: Obx(() {
+          final isDownloading = controller.isDownloading.value;
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ElevatedButton.icon(
+                onPressed: isDownloading ? null : () => controller.downloadInvoice(),
+                icon: isDownloading
+                    ? SizedBox(
+                        width: 18.w,
+                        height: 18.w,
+                        child: const CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                        ),
+                      )
+                    : const Icon(Iconsax.document_download, color: Colors.white),
+                label: Text(
+                  isDownloading ? 'Generating PDF...' : 'Download Invoice (PDF)',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 14.5.sp,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
                   ),
-                )
-              : const Icon(Iconsax.document_download, color: Colors.white),
-          label: Text(
-            isDownloading ? 'Generating PDF...' : 'Download Invoice (PDF)',
-            style: TextStyle(
-              fontFamily: 'Manrope',
-              fontSize: 14.5.sp,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-            ),
-          ),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.deepForestGreen,
-            minimumSize: Size(double.infinity, 52.h),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-            elevation: 0,
-          ),
-        );
-      }),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.deepForestGreen,
+                  minimumSize: Size(double.infinity, 50.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  elevation: 0,
+                ),
+              ),
+              SizedBox(height: 10.h),
+              OutlinedButton.icon(
+                onPressed: () {
+                  final rideId = controller.ride.value.id;
+                  SosSafetySheet.showInfo(
+                    'Raise a Complaint',
+                    'Need help with Ride #$rideId? Call Grievance & Support at 9088188440 or email care@gojatra.in.',
+                  );
+                },
+                icon: const Icon(Iconsax.message_question, color: AppColors.deepForestGreen, size: 18),
+                label: Text(
+                  'Raise a Complaint',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 13.5.sp,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.deepForestGreen,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: Size(double.infinity, 44.h),
+                  side: const BorderSide(color: AppColors.deepForestGreen),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14.r),
+                  ),
+                ),
+              ),
+            ],
+          );
+        }),
+      ),
     );
   }
 }

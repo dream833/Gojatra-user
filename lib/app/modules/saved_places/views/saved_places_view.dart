@@ -290,6 +290,34 @@ class SavedPlacesView extends GetView<SavedPlacesController> {
               ),
             ),
             Icon(Iconsax.edit, color: AppColors.softSlate, size: 18.sp),
+            if (!isEmpty) ...[
+              SizedBox(width: 10.w),
+              GestureDetector(
+                onTap: () {
+                  Get.defaultDialog(
+                    title: 'Delete Saved Place',
+                    middleText: 'Are you sure you want to remove "${place.title}"?',
+                    textCancel: 'Cancel',
+                    textConfirm: 'Delete',
+                    confirmTextColor: Colors.white,
+                    buttonColor: Colors.red.shade600,
+                    onConfirm: () {
+                      Get.back();
+                      controller.deletePlace(place.id);
+                    },
+                  );
+                },
+                behavior: HitTestBehavior.opaque,
+                child: Padding(
+                  padding: EdgeInsets.all(4.r),
+                  child: Icon(
+                    Iconsax.trash,
+                    color: Colors.red.shade600,
+                    size: 18.sp,
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),

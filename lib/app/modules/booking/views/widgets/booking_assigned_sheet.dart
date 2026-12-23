@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../../controllers/booking_controller.dart';
+import '../../models/ride_booking_model.dart';
 
 /// Bottom Sheet: Driver Assigned, Start OTP & Live Status
 /// Designed with spacious, premium luxury layout (< 500 lines, 100% GetView)
@@ -73,33 +74,50 @@ class BookingAssignedSheet extends GetView<BookingController> {
                         ),
                         SizedBox(width: 8.w),
                         Flexible(
-                          child: Text(
-                            'Captain Arriving in 2 mins',
-                            style: TextStyle(
-                              fontFamily: 'Manrope',
-                              fontSize: 15.5.sp,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.nearBlack,
-                              letterSpacing: -0.3,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                          child: Obx(() {
+                            final st = controller.bookingStatus.value;
+                            final title = st == RideBookingStatus.arrived
+                                ? 'Captain Arrived at Pickup'
+                                : st == RideBookingStatus.inTransit
+                                    ? 'On Trip to Destination'
+                                    : st == RideBookingStatus.completed
+                                        ? 'Ride Completed!'
+                                        : 'Captain on the way';
+                            return Text(
+                              title,
+                              style: TextStyle(
+                                fontFamily: 'Manrope',
+                                fontSize: 15.5.sp,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.nearBlack,
+                                letterSpacing: -0.3,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            );
+                          }),
                         ),
                       ],
                     ),
                     SizedBox(height: 3.h),
                     Padding(
                       padding: EdgeInsets.only(left: 20.w),
-                      child: Text(
-                        'Arriving at pickup point • 450m away',
-                        style: TextStyle(
-                          fontFamily: 'Manrope',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.softSlate,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      child: Obx(() {
+                        final st = controller.bookingStatus.value;
+                        final sub = st == RideBookingStatus.inTransit ||
+                                st == RideBookingStatus.completed
+                            ? 'Heading to ${controller.dropoffAddress.value}'
+                            : 'Pickup: ${controller.pickupAddress.value}';
+                        return Text(
+                          sub,
+                          style: TextStyle(
+                            fontFamily: 'Manrope',
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.softSlate,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        );
+                      }),
                     ),
                   ],
                 ),
@@ -424,36 +442,117 @@ class BookingAssignedSheet extends GetView<BookingController> {
 
           SizedBox(height: 14.h),
 
-          // Cancel Action: opens CancelRideReasonSheet
-          GestureDetector(
-            onTap: () {
-              HapticFeedback.mediumImpact();
-              controller.openCancelReasonSheet();
-            },
-            child: Container(
-              width: double.infinity,
-              height: 48.h,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16.r),
-                border: Border.all(
-                  color: const Color(0xFFEF4444).withOpacity(0.4),
-                  width: 1.2.w,
-                ),
-              ),
-              child: Center(
-                child: Text(
-                  'Cancel Ride',
+          // Pay Directly via Captain's UPI QR (when uploaded by Captain)
+          Obx(() {
+            final qrUrl = controller.captainUpiQrUrl.value;
+            final upiId = controller.captainUpiId.value;
+            if (qrUrl.isEmpty && upiId.isEmpty) return const SizedBox.shrink();
+            return Padding(
+              padding: EdgeInsets.only(bottom: 12.h),
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Get.dialog(
+                    AlertDialog(
+                      title: const Text('Pay Captain via UPI QR'),
+                      content: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (qrUrl.isNotEmpty)
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12.r),
+                              child: Image.network(
+                                qrUrl,
+                                width: 200.w,
+                                height: 200.w,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          if (upiId.isNotEmpty) ...[
+                            SizedBox(height: 10.h),
+                            SelectableText(
+                              'UPI ID: $upiId',
+                              style: TextStyle(
+                                fontFamily: 'Manrope',
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13.sp,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      actions: [
+                        if (upiId.isNotEmpty)
+                          TextButton(
+                            onPressed: () {
+                              Clipboard.setData(ClipboardData(text: upiId));
+                              Get.snackbar('Copied', 'UPI ID copied to clipboard.');
+                            },
+                            child: const Text('Copy UPI ID'),
+                          ),
+                        TextButton(
+                          onPressed: () => Get.back(),
+                          child: const Text('Close'),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+                icon: const Icon(Iconsax.scan_barcode, color: Colors.white),
+                label: Text(
+                  'Pay Captain UPI QR · ₹${controller.finalFare.round()}',
                   style: TextStyle(
                     fontFamily: 'Manrope',
-                    fontSize: 14.sp,
+                    fontSize: 13.5.sp,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFFDC2626),
+                    color: Colors.white,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.deepForestGreen,
+                  minimumSize: Size(double.infinity, 46.h),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
+                ),
+              ),
+            );
+          }),
+
+          // Cancel Action (hidden once ride is in transit or completed)
+          Obx(() {
+            final st = controller.bookingStatus.value;
+            if (st == RideBookingStatus.inTransit ||
+                st == RideBookingStatus.completed) {
+              return const SizedBox.shrink();
+            }
+            return GestureDetector(
+              onTap: () {
+                HapticFeedback.mediumImpact();
+                controller.openCancelReasonSheet();
+              },
+              child: Container(
+                width: double.infinity,
+                height: 48.h,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: const Color(0xFFEF4444).withOpacity(0.4),
+                    width: 1.2.w,
+                  ),
+                ),
+                child: Center(
+                  child: Text(
+                    'Cancel Ride',
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFFDC2626),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
+            );
+          }),
         ],
       ),
     );

@@ -7,7 +7,9 @@ enum ActivityRideStatus {
 
 /// Comprehensive Activity Ride Model
 class ActivityRideModel {
+  final int? numericRideId;
   final String id;
+  final String rawStatus;
   final String serviceName;
   final String serviceId;
   final String date;
@@ -28,7 +30,9 @@ class ActivityRideModel {
   final ActivityRideStatus status;
 
   const ActivityRideModel({
+    this.numericRideId,
     required this.id,
+    this.rawStatus = 'completed',
     required this.serviceName,
     required this.serviceId,
     required this.date,

@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 
 import 'package:gojtrauser/app/data/config/app_config.dart';
@@ -182,7 +184,30 @@ class HomeController extends GetxController
     await Future.wait([
       fetchLiveOffers(),
       fetchLiveAdBanners(),
+      _precacheVehicleIcons(),
     ]);
+  }
+
+  Future<void> _precacheVehicleIcons() async {
+    try {
+      final res = await http
+          .get(Uri.parse('${fn_cfg.BASE_URL}/app/api/vehicles/list'))
+          .timeout(const Duration(seconds: 8));
+      if (!res.body.trimLeft().startsWith('{')) return;
+      final decoded = jsonDecode(res.body);
+      final list = decoded is Map ? (decoded['data']?['vehicles'] ?? decoded['data']) : null;
+      if (list is! List) return;
+      final ctx = Get.context;
+      if (ctx == null) return;
+      for (final item in list) {
+        if (item is Map) {
+          final url = (item['icon_image'] ?? '').toString().trim();
+          if (url.startsWith('http') && ctx.mounted) {
+            precacheImage(NetworkImage(url), ctx);
+          }
+        }
+      }
+    } catch (_) {}
   }
 
   Future<void> fetchLiveAdBanners({String placement = 'home_banner'}) async {

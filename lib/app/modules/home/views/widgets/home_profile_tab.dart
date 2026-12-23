@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -473,9 +474,255 @@ class HomeProfileTab extends GetView<HomeController> {
 
 
   void _showSupportModal(BuildContext context) {
-    SosSafetySheet.showInfo(
-      'Help & Support',
-      'Reach out to 24x7 customer assistance or browse ride FAQs.',
+    Get.bottomSheet(
+      SafeArea(
+        top: false,
+        child: Container(
+          padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 22.h),
+          decoration: BoxDecoration(
+            color: AppColors.softWhite,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(26.r)),
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 42.w,
+                    height: 4.h,
+                    decoration: BoxDecoration(
+                      color: AppColors.warmBeige,
+                      borderRadius: BorderRadius.circular(10.r),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 16.h),
+                Row(
+                  children: [
+                    Container(
+                      width: 46.r,
+                      height: 46.r,
+                      decoration: BoxDecoration(
+                        color: AppColors.deepForestGreen.withOpacity(0.12),
+                        borderRadius: BorderRadius.circular(14.r),
+                      ),
+                      child: Icon(
+                        Iconsax.headphone,
+                        color: AppColors.deepForestGreen,
+                        size: 22.sp,
+                      ),
+                    ),
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Help & 24x7 Support',
+                            style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.nearBlack,
+                            ),
+                          ),
+                          SizedBox(height: 2.h),
+                          Text(
+                            'Grievance & Ride Assistance Desk',
+                            style: TextStyle(
+                              fontFamily: 'Manrope',
+                              fontSize: 12.sp,
+                              color: AppColors.softSlate,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 16.h),
+                _supportContactTile(
+                  icon: Iconsax.call,
+                  title: 'Call Grievance & Support',
+                  value: '9088188440',
+                  badge: '24x7',
+                  onTap: () {
+                    Clipboard.setData(const ClipboardData(text: '9088188440'));
+                    Get.snackbar(
+                      'Support Number Copied',
+                      '9088188440 is ready to dial.',
+                      snackPosition: SnackPosition.BOTTOM,
+                    );
+                  },
+                ),
+                SizedBox(height: 10.h),
+                _supportContactTile(
+                  icon: Iconsax.sms,
+                  title: 'Email Customer Care',
+                  value: 'care@gojatra.in',
+                  badge: 'Fast Reply',
+                  onTap: () {
+                    Clipboard.setData(const ClipboardData(text: 'care@gojatra.in'));
+                    Get.snackbar(
+                      'Email Copied',
+                      'care@gojatra.in copied to clipboard.',
+                      snackPosition: SnackPosition.BOTTOM,
+                    );
+                  },
+                ),
+                SizedBox(height: 16.h),
+                Text(
+                  'Quick Help Topics',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 13.sp,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.nearBlack,
+                  ),
+                ),
+                SizedBox(height: 8.h),
+                _faqItem(
+                  'Lost an item during a ride?',
+                  'Check your trip in Activity -> Raise a Complaint or call 9088188440 with your Ride ID.',
+                ),
+                SizedBox(height: 8.h),
+                _faqItem(
+                  'Cancellation fee or pending due?',
+                  'Charges apply only if cancelled after captain waits 3+ mins at pickup. Clear dues in-app anytime.',
+                ),
+                SizedBox(height: 18.h),
+                ElevatedButton(
+                  onPressed: () => Get.back(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.deepForestGreen,
+                    minimumSize: Size(double.infinity, 48.h),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14.r),
+                    ),
+                    elevation: 0,
+                  ),
+                  child: Text(
+                    'Close',
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 14.5.sp,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      isScrollControlled: true,
+    );
+  }
+
+  Widget _supportContactTile({
+    required IconData icon,
+    required String title,
+    required String value,
+    required String badge,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(14.r),
+        decoration: BoxDecoration(
+          color: AppColors.stone,
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(color: AppColors.warmBeige),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: AppColors.deepForestGreen, size: 20.sp),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.softSlate,
+                    ),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    value,
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 14.5.sp,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.nearBlack,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+              decoration: BoxDecoration(
+                color: const Color(0xFFEBF2ED),
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+              child: Text(
+                badge,
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 10.5.sp,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.deepForestGreen,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _faqItem(String question, String answer) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(12.r),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: AppColors.warmBeige),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            question,
+            style: TextStyle(
+              fontFamily: 'Manrope',
+              fontSize: 12.5.sp,
+              fontWeight: FontWeight.w700,
+              color: AppColors.nearBlack,
+            ),
+          ),
+          SizedBox(height: 3.h),
+          Text(
+            answer,
+            style: TextStyle(
+              fontFamily: 'Manrope',
+              fontSize: 11.5.sp,
+              height: 1.4,
+              color: AppColors.softSlate,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
