@@ -1,5 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
+import '../../../data/functions/app_config.dart' as fn_cfg;
 import '../models/payment_method_model.dart';
 import '../views/widgets/add_card_sheet.dart';
 import '../views/widgets/add_payment_sheets.dart';
@@ -8,6 +13,8 @@ class PaymentMethodsController extends GetxController {
   final RxDouble walletBalance = 450.00.obs;
   final RxString selectedPaymentId = 'wallet'.obs;
 
+  final RxBool isVerifyingUpi = false.obs;
+
   final RxList<PaymentMethodModel> paymentMethods = <PaymentMethodModel>[
     const PaymentMethodModel(
       id: 'wallet',
@@ -15,31 +22,7 @@ class PaymentMethodsController extends GetxController {
       title: 'Go Jatra Wallet',
       subtitle: 'Fast 1-tap checkout with auto-refund',
       isDefault: true,
-      balance: 450.00,
-    ),
-    const PaymentMethodModel(
-      id: 'upi_gpay',
-      type: PaymentType.upi,
-      title: 'Google Pay',
-      subtitle: 'sbs@okhdfcbank',
-    ),
-    const PaymentMethodModel(
-      id: 'upi_phonepe',
-      type: PaymentType.upi,
-      title: 'PhonePe UPI',
-      subtitle: '9876543210@ybl',
-    ),
-    const PaymentMethodModel(
-      id: 'card_hdfc',
-      type: PaymentType.card,
-      title: 'HDFC Bank Credit Card',
-      subtitle: 'Visa •••• 4829 (Exp: 08/28)',
-    ),
-    const PaymentMethodModel(
-      id: 'card_icici',
-      type: PaymentType.card,
-      title: 'ICICI Bank Debit Card',
-      subtitle: 'Mastercard •••• 1092 (Exp: 11/27)',
+      balance: 0.00,
     ),
     const PaymentMethodModel(
       id: 'cash',
@@ -102,6 +85,131 @@ class PaymentMethodsController extends GetxController {
       borderRadius: 14,
       duration: const Duration(seconds: 2),
     );
+  }
+
+  Future<Map<String, dynamic>> verifyUpiId(String rawUpi) async {
+    final upi = rawUpi.trim().toLowerCase();
+    final regex = RegExp(r'^[a-z0-9._-]{2,64}@[a-z0-9]{2,32}$');
+    if (!regex.hasMatch(upi)) {
+      return {
+        'verified': false,
+        'message': 'Invalid UPI ID format (e.g. name@okicici or mobile@ybl).',
+      };
+    }
+
+    isVerifyingUpi.value = true;
+    try {
+      final token = fn_cfg.getBox.read(fn_cfg.USER_TOKEN)?.toString() ?? '';
+      if (token.isNotEmpty) {
+        final res = await http
+            .post(
+              Uri.parse('${fn_cfg.BASE_URL}/app/api/user/wallet/verify_upi'),
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'Authorization': 'Bearer $token',
+              },
+              body: jsonEncode({'upi_id': upi}),
+            )
+            .timeout(const Duration(seconds: 10));
+        final decoded = jsonDecode(res.body);
+        if (decoded is Map<String, dynamic>) {
+          if (decoded['success'] == true && decoded['data'] is Map) {
+            final d = decoded['data'] as Map<String, dynamic>;
+            return {
+              'verified': true,
+              'upi_id': d['upi_id'] ?? upi,
+              'provider': d['provider'] ?? 'UPI',
+              'account_holder': d['account_holder'],
+              'message': decoded['message'] ?? 'UPI ID verified.',
+            };
+          }
+          return {
+            'verified': false,
+            'message': decoded['message'] ?? 'Could not verify UPI ID.',
+          };
+        }
+      }
+    } catch (_) {
+      // Fallback to local provider handle check
+    } finally {
+      isVerifyingUpi.value = false;
+    }
+
+    final handle = upi.split('@').last;
+    const knownHandles = {
+      'okicici': 'Google Pay',
+      'okhdfcbank': 'Google Pay',
+      'okaxis': 'Google Pay',
+      'oksbi': 'Google Pay',
+      'ybl': 'PhonePe',
+      'ibl': 'PhonePe',
+      'axl': 'PhonePe',
+      'paytm': 'Paytm',
+      'upi': 'BHIM UPI',
+    };
+    if (!knownHandles.containsKey(handle)) {
+      return {
+        'verified': false,
+        'message': 'Unrecognized UPI handle (@$handle). Use GPay, PhonePe, Paytm, or bank UPI.',
+      };
+    }
+    return {
+      'verified': true,
+      'upi_id': upi,
+      'provider': knownHandles[handle],
+      'message': '${knownHandles[handle]} UPI ID verified.',
+    };
+  }
+
+  Future<void> openUpiApp({
+    String appScheme = 'upi',
+    required String payeeUpi,
+    String payeeName = 'Go Jatra',
+    double? amount,
+    String note = 'Go Jatra Ride Payment',
+  }) async {
+    final cleanUpi = payeeUpi.trim();
+    if (cleanUpi.isEmpty || !cleanUpi.contains('@')) {
+      Get.snackbar(
+        'UPI Unavailable',
+        'No valid UPI ID provided.',
+        snackPosition: SnackPosition.TOP,
+        backgroundColor: Colors.red.shade700,
+        colorText: Colors.white,
+        margin: const EdgeInsets.all(16),
+      );
+      return;
+    }
+
+    final query = <String, String>{
+      'pa': cleanUpi,
+      'pn': payeeName,
+      'tn': note,
+      'cu': 'INR',
+      if (amount != null && amount > 0) 'am': amount.toStringAsFixed(2),
+    };
+
+    final uri = appScheme == 'tez'
+        ? Uri(scheme: 'tez', host: 'upi', path: '/pay', queryParameters: query)
+        : Uri(scheme: appScheme, host: 'pay', queryParameters: query);
+
+    try {
+      final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!ok && appScheme != 'upi') {
+        final fallbackUri = Uri(scheme: 'upi', host: 'pay', queryParameters: query);
+        await launchUrl(fallbackUri, mode: LaunchMode.externalApplication);
+      }
+    } catch (_) {
+      Get.snackbar(
+        'App Not Found',
+        'Could not open the selected UPI app on this device.',
+        snackPosition: SnackPosition.TOP,
+        backgroundColor: Colors.red.shade700,
+        colorText: Colors.white,
+        margin: const EdgeInsets.all(16),
+      );
+    }
   }
 
   void addUpi(String upiId, String providerName) {

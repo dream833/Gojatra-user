@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:gojtrauser/app/data/config/appcolor.dart';
 import '../../controllers/booking_controller.dart';
 import '../../models/ride_booking_model.dart';
@@ -476,6 +477,59 @@ class BookingAssignedSheet extends GetView<BookingController> {
                                 fontWeight: FontWeight.w700,
                                 fontSize: 13.sp,
                               ),
+                            ),
+                            SizedBox(height: 12.h),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: OutlinedButton(
+                                    onPressed: () {
+                                      final uri = Uri(
+                                        scheme: 'tez',
+                                        host: 'upi',
+                                        path: '/pay',
+                                        queryParameters: {
+                                          'pa': upiId,
+                                          'pn': controller.captainName.value,
+                                          'am': controller.finalFare
+                                              .toStringAsFixed(2),
+                                          'cu': 'INR',
+                                          'tn': 'Go Jatra Ride',
+                                        },
+                                      );
+                                      launchUrl(
+                                        uri,
+                                        mode: LaunchMode.externalApplication,
+                                      );
+                                    },
+                                    child: const Text('GPay'),
+                                  ),
+                                ),
+                                SizedBox(width: 8.w),
+                                Expanded(
+                                  child: OutlinedButton(
+                                    onPressed: () {
+                                      final uri = Uri(
+                                        scheme: 'phonepe',
+                                        host: 'pay',
+                                        queryParameters: {
+                                          'pa': upiId,
+                                          'pn': controller.captainName.value,
+                                          'am': controller.finalFare
+                                              .toStringAsFixed(2),
+                                          'cu': 'INR',
+                                          'tn': 'Go Jatra Ride',
+                                        },
+                                      );
+                                      launchUrl(
+                                        uri,
+                                        mode: LaunchMode.externalApplication,
+                                      );
+                                    },
+                                    child: const Text('PhonePe'),
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ],

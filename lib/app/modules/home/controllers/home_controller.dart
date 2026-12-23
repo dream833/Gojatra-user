@@ -30,7 +30,23 @@ class HomeController extends GetxController
   late final AnimationController mapVehiclesAnim;
 
   // 1. User Greeting & Current Pickup Location
-  final userName = 'SBS'.obs;
+  final userName = ''.obs;
+  final userPhone = ''.obs;
+  final userEmail = ''.obs;
+
+  String get formattedUserPhone {
+    final raw = userPhone.value.trim();
+    if (raw.isEmpty) return '';
+    final digits = raw.replaceAll(RegExp(r'\D'), '');
+    if (digits.length == 10) {
+      return '+91 ${digits.substring(0, 5)} ${digits.substring(5)}';
+    }
+    if (digits.length == 12 && digits.startsWith('91')) {
+      final local = digits.substring(2);
+      return '+91 ${local.substring(0, 5)} ${local.substring(5)}';
+    }
+    return raw;
+  }
   final pickupLocation = ''.obs;
   final destinationLocation = ''.obs;
   final pickupLat = RxnDouble();
@@ -115,9 +131,13 @@ class HomeController extends GetxController
     } else {
       mapVehiclesAnim.repeat();
       final storedUser = fn_cfg.getBox.read(fn_cfg.USER_DATA);
-      if (storedUser is Map && storedUser['name'] != null) {
-        final name = storedUser['name'].toString().trim();
+      if (storedUser is Map) {
+        final name = (storedUser['name'] ?? '').toString().trim();
         if (name.isNotEmpty) userName.value = name;
+        final phone = (storedUser['phone'] ?? '').toString().trim();
+        if (phone.isNotEmpty) userPhone.value = phone;
+        final email = (storedUser['email'] ?? '').toString().trim();
+        if (email.isNotEmpty) userEmail.value = email;
       }
     }
 
@@ -125,13 +145,19 @@ class HomeController extends GetxController
     _initLocationAfterLogin();
   }
 
-  /// Request location permission / GPS after login, then fetch live location
+  /// Request location & notification permissions after login, then fetch live location
   Future<void> _initLocationAfterLogin() async {
     final isTest = WidgetsBinding.instance.runtimeType.toString().contains(
       'Test',
     );
     if (isTest) return;
     await Future.delayed(const Duration(milliseconds: 350));
+    try {
+      final notifStatus = await Permission.notification.status;
+      if (notifStatus.isDenied) {
+        await Permission.notification.request();
+      }
+    } catch (_) {}
     await checkDeviceLocationStatus(showPromptIfOff: true);
     await fetchOriginalLocation();
   }

@@ -130,7 +130,9 @@ class UserRidesService {
             name: (v['vehicle_name'] ?? slug).toString(),
             description: (v['description'] ?? '').toString(),
             icon: isBike ? Iconsax.routing : Iconsax.car,
-            eta: '${v['eta_minutes'] ?? 3} min',
+            eta: (v['eta_is_realtime'] == true && v['eta_minutes'] != null)
+                ? '${v['eta_minutes']} min'
+                : '',
             price: double.tryParse('${v['estimated_fare'] ?? 0}') ?? 0,
             capacity: int.tryParse('${v['capacity'] ?? 4}') ?? 4,
             tripDurationMinutes:

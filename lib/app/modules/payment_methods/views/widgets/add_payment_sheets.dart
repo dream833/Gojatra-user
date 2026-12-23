@@ -293,42 +293,76 @@ class AddUpiSheet extends GetView<PaymentMethodsController> {
               ),
             ),
             SizedBox(height: 24.h),
-            ElevatedButton(
-              onPressed: () {
-                final upi = upiCtrl.text.trim();
-                if (upi.isEmpty || !upi.contains('@')) {
-                  Get.snackbar(
-                    'Invalid UPI ID',
-                    'Please enter a valid UPI ID (e.g. mobile@upi or name@okaxis).',
-                    snackPosition: SnackPosition.TOP,
-                    backgroundColor: Colors.red.shade700,
-                    colorText: Colors.white,
-                    margin: const EdgeInsets.all(16),
-                  );
-                  return;
-                }
-                controller.addUpi(
-                  upi,
-                  providerCtrl.text.trim().isEmpty ? 'Personal UPI' : providerCtrl.text.trim(),
-                );
-                Get.back();
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.deepForestGreen,
-                minimumSize: Size(double.infinity, 50.h),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-                elevation: 0,
-              ),
-              child: const Text(
-                'Verify & Save UPI',
-                style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
+            Obx(() {
+              final verifying = controller.isVerifyingUpi.value;
+              return ElevatedButton(
+                onPressed: verifying
+                    ? null
+                    : () async {
+                        final upi = upiCtrl.text.trim();
+                        final res = await controller.verifyUpiId(upi);
+                        if (res['verified'] != true) {
+                          Get.snackbar(
+                            'Verification Failed',
+                            (res['message'] ?? 'Invalid UPI ID.').toString(),
+                            snackPosition: SnackPosition.TOP,
+                            backgroundColor: Colors.red.shade700,
+                            colorText: Colors.white,
+                            margin: const EdgeInsets.all(16),
+                          );
+                          return;
+                        }
+                        final detectedProvider =
+                            (res['provider'] ?? 'UPI').toString();
+                        final holder = res['account_holder']?.toString();
+                        final label = providerCtrl.text.trim().isNotEmpty
+                            ? providerCtrl.text.trim()
+                            : (holder != null && holder.isNotEmpty
+                                  ? '$detectedProvider ($holder)'
+                                  : '$detectedProvider (Verified)');
+                        controller.addUpi(
+                          (res['upi_id'] ?? upi).toString(),
+                          label,
+                        );
+                        Get.back();
+                        Get.snackbar(
+                          'UPI Verified & Added',
+                          (res['message'] ?? '$detectedProvider UPI verified.')
+                              .toString(),
+                          snackPosition: SnackPosition.TOP,
+                          backgroundColor: AppColors.deepForestGreen,
+                          colorText: Colors.white,
+                          margin: const EdgeInsets.all(16),
+                        );
+                      },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.deepForestGreen,
+                  minimumSize: Size(double.infinity, 50.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16.r),
+                  ),
+                  elevation: 0,
                 ),
-              ),
-            ),
+                child: verifying
+                    ? SizedBox(
+                        width: 20.r,
+                        height: 20.r,
+                        child: const CircularProgressIndicator(
+                          strokeWidth: 2.2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Text(
+                        'Verify & Save UPI',
+                        style: TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      ),
+              );
+            }),
           ],
         ),
       ),

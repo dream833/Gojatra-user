@@ -170,15 +170,19 @@ class HomeProfileTab extends GetView<HomeController> {
                       ),
                     )),
                 SizedBox(height: 3.h),
-                Text(
-                  '+91 98765 43210',
-                  style: TextStyle(
-                    fontFamily: 'Manrope',
-                    fontSize: 13.5.sp,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.softSlate,
-                  ),
-                ),
+                Obx(() {
+                  final phoneText = controller.formattedUserPhone;
+                  if (phoneText.isEmpty) return const SizedBox.shrink();
+                  return Text(
+                    phoneText,
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 13.5.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.softSlate,
+                    ),
+                  );
+                }),
               ],
             ),
           ),

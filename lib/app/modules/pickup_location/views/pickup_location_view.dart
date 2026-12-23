@@ -175,7 +175,7 @@ class PickupLocationView extends GetView<PickupLocationController> {
     return Obx(() {
       final isSearching = controller.searchQuery.value.isNotEmpty;
       return Text(
-        isSearching ? 'Search Results' : 'Popular Pickup Spots in Kolkata',
+        isSearching ? 'Search Results' : 'Nearby Pickup Spots',
         style: TextStyle(
           fontFamily: 'Manrope',
           fontSize: 13.sp,
@@ -189,6 +189,24 @@ class PickupLocationView extends GetView<PickupLocationController> {
 
   Widget _buildPickupSpotsList() {
     return Obx(() {
+      if (controller.isLoadingSpots.value && controller.filteredSpots.isEmpty) {
+        return Container(
+          width: double.infinity,
+          padding: EdgeInsets.symmetric(vertical: 32.h, horizontal: 20.w),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(18.r),
+            border: Border.all(color: AppColors.warmBeige, width: 1.0),
+          ),
+          child: const Center(
+            child: CircularProgressIndicator(
+              strokeWidth: 2.5,
+              color: AppColors.deepForestGreen,
+            ),
+          ),
+        );
+      }
+
       final spots = controller.filteredSpots;
 
       if (spots.isEmpty) {
@@ -257,7 +275,7 @@ class PickupLocationView extends GetView<PickupLocationController> {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => controller.selectPickup(spot.title),
+        onTap: () => controller.selectSpot(spot),
         borderRadius: BorderRadius.circular(18.r),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),

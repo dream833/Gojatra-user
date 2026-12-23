@@ -9,6 +9,7 @@ import 'package:gojtrauser/app/data/services/user_offers_service.dart';
 import 'package:gojtrauser/app/data/services/user_rides_service.dart';
 import 'package:gojtrauser/app/modules/activity/controllers/activity_controller.dart';
 import 'package:gojtrauser/app/modules/home/controllers/home_controller.dart';
+import 'package:gojtrauser/app/routes/app_pages.dart';
 import '../../home/models/promo_offer_model.dart';
 import '../../home/models/ride_service_model.dart';
 import '../models/ride_booking_model.dart';
@@ -19,7 +20,7 @@ class BookingController extends GetxController {
   final dropoffAddress = 'New Town City Center 2, Action Area II'.obs;
 
   late final Rx<RideServiceModel> selectedService;
-  final paymentMethod = 'GoPay Balance / UPI'.obs;
+  final paymentMethod = 'Cash on Ride'.obs;
   final couponCode = ''.obs;
   final discountAmount = 0.0.obs;
   final isApplyingOffer = false.obs;
@@ -723,7 +724,8 @@ class BookingController extends GetxController {
     } else if (status == 'completed') {
       bookingStatus.value = RideBookingStatus.completed;
       _statusPollTimer?.cancel();
-      if (_lastNotifiedStatus != 'completed') {
+      final shouldNavigateHome = _lastNotifiedStatus != 'completed';
+      if (shouldNavigateHome) {
         _lastNotifiedStatus = 'completed';
         Get.snackbar(
           'Trip Completed!',
@@ -739,6 +741,16 @@ class BookingController extends GetxController {
           lat: dropLat.value,
           lng: dropLng.value,
         );
+      }
+      _refreshActivityTab();
+      if (shouldNavigateHome) {
+        Future.delayed(const Duration(seconds: 2), () {
+          if (Get.currentRoute == Routes.BOOKING) {
+            Get.until(
+              (route) => route.settings.name == Routes.HOME || route.isFirst,
+            );
+          }
+        });
       }
     } else if (status == 'cancelled') {
       bookingStatus.value = RideBookingStatus.idle;

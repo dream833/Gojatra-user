@@ -5,9 +5,9 @@ import '../../home/controllers/home_controller.dart';
 import '../views/widgets/photo_picker_sheet.dart';
 
 class EditProfileController extends GetxController {
-  final RxString name = 'SBS'.obs;
-  final RxString phone = '+91 98765 43210'.obs;
-  final RxString email = 'sbs@gojatra.com'.obs;
+  final RxString name = ''.obs;
+  final RxString phone = ''.obs;
+  final RxString email = ''.obs;
   final RxString profileImagePath = ''.obs;
 
   final ImagePicker _picker = ImagePicker();
@@ -23,6 +23,14 @@ class EditProfileController extends GetxController {
       final homeCtrl = Get.find<HomeController>();
       if (homeCtrl.userName.value.isNotEmpty) {
         name.value = homeCtrl.userName.value;
+      }
+      if (homeCtrl.formattedUserPhone.isNotEmpty) {
+        phone.value = homeCtrl.formattedUserPhone;
+      } else if (homeCtrl.userPhone.value.isNotEmpty) {
+        phone.value = homeCtrl.userPhone.value;
+      }
+      if (homeCtrl.userEmail.value.isNotEmpty) {
+        email.value = homeCtrl.userEmail.value;
       }
     }
     nameController = TextEditingController(text: name.value);

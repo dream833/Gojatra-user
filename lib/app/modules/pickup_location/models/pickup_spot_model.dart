@@ -9,6 +9,9 @@ class PickupSpotModel {
   final IconData icon;
   final bool isRecent;
   final bool isSaved;
+  final double? lat;
+  final double? lng;
+  final String? placeId;
 
   const PickupSpotModel({
     required this.id,
@@ -18,5 +21,8 @@ class PickupSpotModel {
     required this.icon,
     this.isRecent = false,
     this.isSaved = false,
+    this.lat,
+    this.lng,
+    this.placeId,
   });
 }

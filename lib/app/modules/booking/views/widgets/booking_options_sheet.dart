@@ -367,7 +367,9 @@ class BookingOptionsSheet extends GetView<BookingController> {
                     SizedBox(height: 2.h),
 
                     Text(
-                      '${service.eta} · ${service.capacity}s',
+                      service.eta.isNotEmpty
+                          ? '${service.eta} · ${service.capacity}s'
+                          : '${service.capacity} ${service.capacity == 1 ? 'seat' : 'seats'}',
                       style: TextStyle(
                         fontFamily: 'Manrope',
                         fontSize: 9.5.sp,
